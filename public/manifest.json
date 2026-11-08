@@ -1,0 +1,19 @@
+{
+  "name": "MCU Universe Tracker",
+  "short_name": "MCU Tracker",
+  "description": "Interactive checklist and watch-time calculator for the Marvel Cinematic Universe.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f0f13",
+  "theme_color": "#e23636",
+  "icons": [
+    {
+      "src": "assets/icons8-avengers.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

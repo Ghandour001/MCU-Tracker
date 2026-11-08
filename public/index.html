@@ -4,10 +4,11 @@
     <meta name="google-site-verification" content="w0baCh4EZOnmIfUu3CQuF94ruSnikbnTDSXwuygHmb4" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCU Universe Tracker - Track Every Marvel Movie by Phase</title>
-    <meta name="description" content="Track every Marvel Cinematic Universe movie you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.">
+    <title>MCU Universe Tracker - Track Every Marvel Movie & Series</title>
+    <meta name="description" content="Track every Marvel Cinematic Universe movie and series you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.">
     <link rel="icon" type="image/svg+xml" href="assets/icons8-avengers.svg">
-    <meta name="theme-color" content="#0f0f13">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e23636">
 
     <!-- ========================================================================= -->
     <!-- SITE_DOMAIN: إعداد النطاق الأساسي الموحد للموقع (قابل للتعديل بسهولة من هنا) -->
@@ -16,16 +17,16 @@
 
     <!-- Open Graph / social preview -->
     <meta property="og:site_name" content="MCU Universe Tracker">
-    <meta property="og:title" content="MCU Universe Tracker - Track Every Marvel Movie by Phase">
-    <meta property="og:description" content="Track every Marvel Cinematic Universe movie you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.">
+    <meta property="og:title" content="MCU Universe Tracker - Track Every Marvel Movie & Series">
+    <meta property="og:description" content="Track every Marvel Cinematic Universe movie and series you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mcu-tracker-4cfc3.web.app/">
     <meta property="og:image" content="https://mcu-tracker-4cfc3.web.app/assets/icons8-avengers.svg">
     
     <!-- Twitter Card tags -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="MCU Universe Tracker - Track Every Marvel Movie by Phase">
-    <meta name="twitter:description" content="Track every Marvel Cinematic Universe movie you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.">
+    <meta name="twitter:title" content="MCU Universe Tracker - Track Every Marvel Movie & Series">
+    <meta name="twitter:description" content="Track every Marvel Cinematic Universe movie and series you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.">
     <meta name="twitter:image" content="https://mcu-tracker-4cfc3.web.app/assets/icons8-avengers.svg">
 
     <!-- JSON-LD WebApplication schema -->
@@ -35,7 +36,7 @@
         "@type": "WebApplication",
         "name": "MCU Universe Tracker",
         "url": "https://mcu-tracker-4cfc3.web.app/",
-        "description": "Track every Marvel Cinematic Universe movie you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.",
+        "description": "Track every Marvel Cinematic Universe movie and series you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.",
         "applicationCategory": "EntertainmentApplication",
         "operatingSystem": "All",
         "offers": {
@@ -81,10 +82,10 @@
 <body class="min-h-screen flex flex-col antialiased">
 
     <!-- Header -->
-    <header class="sticky top-0 z-50 bg-darkbg/95 backdrop-blur-md border-b border-gray-800 shadow-lg">
+    <header class="sticky top-0 z-40 bg-darkbg/95 backdrop-blur-md border-b border-gray-800 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             
-            <!-- الصف الأول: الشعار وزر تسجيل الدخول -->
+            <!-- First Row: Logo, Settings & Auth -->
             <div class="flex justify-between items-center gap-4 mb-4">
                 <!-- Logo -->
                 <div class="flex items-center gap-2 m-0 select-none">
@@ -92,16 +93,24 @@
                     <span class="text-xl font-bold text-gray-200 tracking-wide">Tracker</span>
                 </div>
                 
-                <!-- Auth Button -->
-                <button id="auth-btn" class="flex items-center justify-center gap-2 text-sm font-semibold text-gray-300 hover:text-white bg-gray-900 hover:bg-gray-700 px-4 py-2 rounded-lg transition-all border border-gray-800 hover:border-gray-600 shadow-sm whitespace-nowrap">
-                    <i class="fab fa-google text-marvel"></i> Sign In
-                </button>
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2">
+                    <button id="settings-btn" aria-label="Open settings and data backup" class="px-3.5 py-2 rounded-lg bg-cardbg border border-gray-700 hover:border-marvel text-gray-300 hover:text-white transition duration-200 flex items-center gap-2 text-sm font-semibold shadow-sm">
+                        <i class="fas fa-sliders-h"></i>
+                        <span class="hidden sm:inline">Data</span>
+                    </button>
+
+                    <!-- Auth Button -->
+                    <button id="auth-btn" class="flex items-center justify-center gap-2 text-sm font-semibold text-gray-300 hover:text-white bg-gray-900 hover:bg-gray-700 px-4 py-2 rounded-lg transition-all border border-gray-800 hover:border-gray-600 shadow-sm whitespace-nowrap">
+                        <i class="fab fa-google text-marvel"></i> Sign In
+                    </button>
+                </div>
             </div>
 
-            <!-- الصف الثاني: شريط التقدم -->
+            <!-- Second Row: Dynamic Progress Bar & Watch Time -->
             <div class="w-full flex flex-col gap-1">
                 <div class="flex justify-between text-sm text-gray-400 font-medium">
-                    <span>Overall Progress</span>
+                    <span id="progress-label">Overall Progress</span>
                     <span id="progress-text">0%</span>
                 </div>
                 <div class="w-full bg-gray-800 rounded-full h-2.5 overflow-hidden shadow-inner">
@@ -117,14 +126,66 @@
 
     <!-- Main Content -->
     <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
-        <!-- Static Intro for SEO & Initial Content / مقدمة ثابتة لمحركات البحث والمستخدم -->
+        <!-- Static Intro for SEO & Initial Content -->
         <section class="mb-8 border-b border-gray-800 pb-6 text-center sm:text-left">
             <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
                 Marvel Cinematic Universe Tracker
             </h1>
             <p class="text-gray-400 text-sm sm:text-base max-w-3xl leading-relaxed">
-                Track every Marvel Cinematic Universe movie you've watched across Phase 1 through the Multiverse Saga. Monitor your overall progress and watch time, with your checklist automatically synced to the cloud.
+                Track every Marvel Cinematic Universe movie and series you've watched across Phase 1 through the Multiverse Saga. Monitor your overall progress and watch time, with your checklist automatically synced to the cloud.
             </p>
+        </section>
+
+        <!-- Media Filter & Search Control Bar -->
+        <section id="filter-controls" class="mb-10 flex flex-col gap-4">
+            <!-- Controls Row: Tabs & Status Pills -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                <!-- Media Type Tabs -->
+                <div class="flex items-center gap-1.5 p-1 bg-darkbg rounded-xl border border-gray-800/80 w-fit">
+                    <button id="tab-all" data-tab="all" class="media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-marvel text-white border-marvel shadow-sm">
+                        <span>All</span>
+                        <span id="count-tab-all" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
+                    </button>
+                    <button id="tab-movies" data-tab="movies" class="media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                        <span>Movies</span>
+                        <span id="count-tab-movies" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
+                    </button>
+                    <button id="tab-series" data-tab="series" class="media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                        <span>Series</span>
+                        <span id="count-tab-series" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
+                    </button>
+                </div>
+
+                <!-- Watch Status Filter Pills -->
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider mr-1 hidden md:inline">Status:</span>
+                    <button id="status-filter-all" data-status="all" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-gray-800 text-white border-marvel/60 shadow-sm">
+                        All Status
+                    </button>
+                    <button id="status-filter-unwatched" data-status="unwatched" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                        Unwatched
+                    </button>
+                    <button id="status-filter-watched" data-status="watched" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                        Watched
+                    </button>
+                </div>
+            </div>
+
+            <!-- Instant Search Bar -->
+            <div class="relative w-full">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-500">
+                    <i class="fas fa-search"></i>
+                </div>
+                <input id="search-input" type="text" autocomplete="off" spellcheck="false"
+                       placeholder="Search titles, years... (Press /)" 
+                       class="w-full pl-10 pr-20 py-2.5 bg-cardbg border border-gray-800 rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-marvel focus:ring-1 focus:ring-marvel transition duration-200 shadow-inner">
+                <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1.5">
+                    <button id="search-clear-btn" aria-label="Clear search" class="hidden text-gray-400 hover:text-white p-1 rounded-md text-sm transition">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono text-gray-400 bg-gray-900 border border-gray-800 rounded shadow-sm select-none">/</kbd>
+                </div>
+            </div>
         </section>
 
         <!-- Loading State -->
@@ -133,638 +194,150 @@
             <p class="text-lg font-medium">Assembling the Universe...</p>
         </div>
 
-        <!-- Movies Container -->
+        <!-- Movies & Series Container -->
         <div id="movies-container" class="hidden flex-col gap-14">
             <!-- Data will be injected here -->
         </div>
+
+        <!-- Empty Filter State -->
+        <div id="empty-filter-state" class="hidden text-center py-16 px-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cardbg border border-gray-800 text-gray-500 mb-4 shadow-lg">
+                <i class="fas fa-film text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-300 mb-2">No Titles Found</h3>
+            <p class="text-gray-500 text-sm max-w-md mx-auto mb-6">No Marvel titles matched your current search and filter settings.</p>
+            <button id="reset-filters-btn" class="px-5 py-2.5 rounded-lg bg-marvel hover:bg-red-700 text-white font-medium text-sm transition shadow-md">
+                Reset Filters
+            </button>
+        </div>
     </main>
 
+    <!-- Settings & Data Management Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+        <div class="bg-cardbg border border-gray-800 rounded-2xl w-full max-w-md p-6 shadow-2xl relative flex flex-col gap-6 text-gray-200">
+            <!-- Header -->
+            <div class="flex items-center justify-between border-b border-gray-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-marvel/20 border border-marvel/40 flex items-center justify-center text-marvel">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <div>
+                        <h3 id="settings-modal-title" class="text-lg font-bold text-white">Data Management</h3>
+                        <p class="text-xs text-gray-400">Backup, restore, and reset your watch progress</p>
+                    </div>
+                </div>
+                <button id="close-settings-btn" aria-label="Close modal" class="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body / Actions -->
+            <div class="flex flex-col gap-3.5">
+                <!-- Export Backup -->
+                <div class="bg-darkbg p-4 rounded-xl border border-gray-800 flex items-center justify-between gap-4">
+                    <div>
+                        <h4 class="text-sm font-semibold text-white">Export Backup</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">Download your progress as a JSON backup file</p>
+                    </div>
+                    <button id="export-json-btn" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-500 text-white font-medium text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
+                        <i class="fas fa-download text-marvel"></i> Export
+                    </button>
+                </div>
+
+                <!-- Import Backup -->
+                <div class="bg-darkbg p-4 rounded-xl border border-gray-800 flex items-center justify-between gap-4">
+                    <div>
+                        <h4 class="text-sm font-semibold text-white">Import Backup</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">Merge progress from a JSON file (non-destructive)</p>
+                    </div>
+                    <input type="file" id="import-json-file" accept=".json,application/json" class="hidden">
+                    <button id="import-json-btn" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-500 text-white font-medium text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
+                        <i class="fas fa-upload text-blue-400"></i> Import
+                    </button>
+                </div>
+
+                <!-- Reset Progress -->
+                <div class="bg-darkbg p-4 rounded-xl border border-red-950/40 flex items-center justify-between gap-4">
+                    <div>
+                        <h4 class="text-sm font-semibold text-red-300">Reset Progress</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">Clear all marked movies and series</p>
+                    </div>
+                    <button id="reset-progress-btn" class="px-3.5 py-2 rounded-lg bg-red-950/60 hover:bg-marvel border border-red-800/80 hover:border-marvel text-red-200 hover:text-white font-semibold text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
+                        <i class="fas fa-trash-alt"></i> <span>Reset Progress</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer / Cloud Sync Status -->
+            <div class="text-[11px] text-gray-500 border-t border-gray-800 pt-3 flex items-center gap-2">
+                <i class="fas fa-cloud-upload-alt text-marvel"></i>
+                <span>Changes automatically sync to Cloud Firestore when signed in.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Cloud Sync, Backup, and Status Updates -->
+    <div id="sync-toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-cardbg border border-marvel/50 text-gray-200 px-4 py-3 rounded-lg shadow-2xl transition-all duration-300 transform translate-y-8 opacity-0 pointer-events-none max-w-sm" role="alert" aria-live="assertive">
+        <i id="sync-toast-icon" class="fas fa-exclamation-circle text-marvel text-lg flex-shrink-0"></i>
+        <span id="sync-toast-msg" class="text-sm font-medium">Couldn't sync your progress to the cloud. It's saved locally.</span>
+    </div>
+
+    <!-- STAGE 1: Synchronous Standalone Master Dataset -->
+    <script src="js/data.js"></script>
+
+    <!-- STAGE 2: Synchronous Core UI, Filtering, Duration, and State Logic -->
     <script>
-        // النطاق الأساسي الحي للموقع (ثابت مركزي يمكن تعديله بسهولة)
         const SITE_DOMAIN = "https://mcu-tracker-4cfc3.web.app";
-
-        // قاعدة بيانات أفلام مارفل وسينما الأبطال الخارقين مقسمة حسب الساجا والمجموعات
-        const mcuData = [
-    {
-        "saga": "The Infinity Saga",
-        "subtitle": "",
-        "groups": [
-            {
-                "phase": "Phase 1",
-                "title": "Avengers Assembled",
-                "movies": [
-                    {
-                        "id": "im1",
-                        "title": "Iron Man",
-                        "year": "2008",
-                        "duration": "2h 6m",
-                        "imdb": "7.9",
-                        "poster": "images/iron-man-2008.webp"
-                    },
-                    {
-                        "id": "ih",
-                        "title": "The Incredible Hulk",
-                        "year": "2008",
-                        "duration": "1h 52m",
-                        "imdb": "6.6",
-                        "poster": "images/the-incredible-hulk-2008.webp"
-                    },
-                    {
-                        "id": "im2",
-                        "title": "Iron Man 2",
-                        "year": "2010",
-                        "duration": "2h 4m",
-                        "imdb": "6.9",
-                        "poster": "images/iron-man-2-2010.webp"
-                    },
-                    {
-                        "id": "th1",
-                        "title": "Thor",
-                        "year": "2011",
-                        "duration": "1h 55m",
-                        "imdb": "7.0",
-                        "poster": "images/thor-2011.webp"
-                    },
-                    {
-                        "id": "ca1",
-                        "title": "Captain America: The First Avenger",
-                        "year": "2011",
-                        "duration": "2h 4m",
-                        "imdb": "6.9",
-                        "poster": "images/captain-america-the-first-avenger-2011.webp"
-                    },
-                    {
-                        "id": "av1",
-                        "title": "The Avengers",
-                        "year": "2012",
-                        "duration": "2h 23m",
-                        "imdb": "8.0",
-                        "poster": "images/the-avengers-2012.webp"
-                    }
-                ]
-            },
-            {
-                "phase": "Phase 2",
-                "title": "Age of Miracles",
-                "movies": [
-                    {
-                        "id": "im3",
-                        "title": "Iron Man 3",
-                        "year": "2013",
-                        "duration": "2h 10m",
-                        "imdb": "7.1",
-                        "poster": "images/iron-man-3-2013.webp"
-                    },
-                    {
-                        "id": "th2",
-                        "title": "Thor: The Dark World",
-                        "year": "2013",
-                        "duration": "1h 52m",
-                        "imdb": "6.8",
-                        "poster": "images/thor-the-dark-world-2013.webp"
-                    },
-                    {
-                        "id": "ca2",
-                        "title": "Captain America: The Winter Soldier",
-                        "year": "2014",
-                        "duration": "2h 16m",
-                        "imdb": "7.8",
-                        "poster": "images/captain-america-the-winter-soldier-2014.webp"
-                    },
-                    {
-                        "id": "gotg1",
-                        "title": "Guardians of the Galaxy",
-                        "year": "2014",
-                        "duration": "2h 1m",
-                        "imdb": "8.0",
-                        "poster": "images/guardians-of-the-galaxy-2014.webp"
-                    },
-                    {
-                        "id": "av2",
-                        "title": "Avengers: Age of Ultron",
-                        "year": "2015",
-                        "duration": "2h 21m",
-                        "imdb": "7.3",
-                        "poster": "images/avengers-age-of-ultron-2015.webp"
-                    },
-                    {
-                        "id": "am1",
-                        "title": "Ant-Man",
-                        "year": "2015",
-                        "duration": "1h 57m",
-                        "imdb": "7.3",
-                        "poster": "images/ant-man-2015.webp"
-                    }
-                ]
-            },
-            {
-                "phase": "Phase 3",
-                "title": "The Infinity War",
-                "movies": [
-                    {
-                        "id": "ca3",
-                        "title": "Captain America: Civil War",
-                        "year": "2016",
-                        "duration": "2h 27m",
-                        "imdb": "7.8",
-                        "poster": "images/captain-america-civil-war-2016.webp"
-                    },
-                    {
-                        "id": "ds1",
-                        "title": "Doctor Strange",
-                        "year": "2016",
-                        "duration": "1h 55m",
-                        "imdb": "7.5",
-                        "poster": "images/doctor-strange-2016.webp"
-                    },
-                    {
-                        "id": "gotg2",
-                        "title": "Guardians of the Galaxy Vol. 2",
-                        "year": "2017",
-                        "duration": "2h 16m",
-                        "imdb": "7.6",
-                        "poster": "images/guardians-of-the-galaxy-vol-2-2017.webp"
-                    },
-                    {
-                        "id": "sm1",
-                        "title": "Spider-Man: Homecoming",
-                        "year": "2017",
-                        "duration": "2h 13m",
-                        "imdb": "7.4",
-                        "poster": "images/spider-man-homecoming-2017.webp"
-                    },
-                    {
-                        "id": "th3",
-                        "title": "Thor: Ragnarok",
-                        "year": "2017",
-                        "duration": "2h 10m",
-                        "imdb": "7.9",
-                        "poster": "images/thor-ragnarok-2017.webp"
-                    },
-                    {
-                        "id": "bp1",
-                        "title": "Black Panther",
-                        "year": "2018",
-                        "duration": "2h 14m",
-                        "imdb": "7.3",
-                        "poster": "images/black-panther-2018.webp"
-                    },
-                    {
-                        "id": "av3",
-                        "title": "Avengers: Infinity War",
-                        "year": "2018",
-                        "duration": "2h 29m",
-                        "imdb": "8.4",
-                        "poster": "images/avengers-infinity-war-2018.webp"
-                    },
-                    {
-                        "id": "am2",
-                        "title": "Ant-Man and the Wasp",
-                        "year": "2018",
-                        "duration": "1h 58m",
-                        "imdb": "7.0",
-                        "poster": "images/ant-man-and-the-wasp-2018.webp"
-                    },
-                    {
-                        "id": "cm1",
-                        "title": "Captain Marvel",
-                        "year": "2019",
-                        "duration": "2h 3m",
-                        "imdb": "6.8",
-                        "poster": "images/captain-marvel-2019.webp"
-                    },
-                    {
-                        "id": "av4",
-                        "title": "Avengers: Endgame",
-                        "year": "2019",
-                        "duration": "3h 1m",
-                        "imdb": "8.4",
-                        "poster": "images/avengers-endgame-2019.webp"
-                    },
-                    {
-                        "id": "sm2",
-                        "title": "Spider-Man: Far From Home",
-                        "year": "2019",
-                        "duration": "2h 9m",
-                        "imdb": "7.4",
-                        "poster": "images/spider-man-far-from-home-2019.webp"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "saga": "The Legacy Era",
-        "subtitle": "Foundations of the Multiverse",
-        "groups": [
-            {
-                "phase": "Spider-Man Series",
-                "title": "Classic & Amazing",
-                "movies": [
-                    {
-                        "id": "sm02",
-                        "title": "Spider-Man",
-                        "year": "2002",
-                        "duration": "2h 1m",
-                        "imdb": "7.4",
-                        "poster": "images/spider-man-2002.webp"
-                    },
-                    {
-                        "id": "sm04",
-                        "title": "Spider-Man 2",
-                        "year": "2004",
-                        "duration": "2h 7m",
-                        "imdb": "7.4",
-                        "poster": "images/spider-man-2-2004.webp"
-                    },
-                    {
-                        "id": "sm07",
-                        "title": "Spider-Man 3",
-                        "year": "2007",
-                        "duration": "2h 19m",
-                        "imdb": "6.3",
-                        "poster": "images/spider-man-3-2007.webp"
-                    },
-                    {
-                        "id": "tasm1",
-                        "title": "The Amazing Spider-Man",
-                        "year": "2012",
-                        "duration": "2h 16m",
-                        "imdb": "6.9",
-                        "poster": "images/the-amazing-spider-man-2012.webp"
-                    },
-                    {
-                        "id": "tasm2",
-                        "title": "The Amazing Spider-Man 2",
-                        "year": "2014",
-                        "duration": "2h 22m",
-                        "imdb": "6.6",
-                        "poster": "images/the-amazing-spider-man-2-2014.webp"
-                    }
-                ]
-            },
-            {
-                "phase": "Fantastic Four",
-                "title": "Original Timelines",
-                "movies": [
-                    {
-                        "id": "ff05",
-                        "title": "Fantastic 4",
-                        "year": "2005",
-                        "duration": "1h 46m",
-                        "imdb": "5.7",
-                        "poster": "images/fantastic-4-2005.webp"
-                    },
-                    {
-                        "id": "ff07",
-                        "title": "Fantastic 4: Rise of the Silver Surfer",
-                        "year": "2007",
-                        "duration": "1h 32m",
-                        "imdb": "5.6",
-                        "poster": "images/fantastic-4-rise-of-the-silver-surfer-2007.webp"
-                    }
-                ]
-            },
-            {
-                "phase": "X-Men Universe",
-                "title": "Mutant Saga",
-                "movies": [
-                    {
-                        "id": "xm00",
-                        "title": "X-Men",
-                        "year": "2000",
-                        "duration": "1h 44m",
-                        "imdb": "7.3",
-                        "poster": "images/x-men-2000.webp"
-                    },
-                    {
-                        "id": "x2",
-                        "title": "X2",
-                        "year": "2003",
-                        "duration": "2h 14m",
-                        "imdb": "7.4",
-                        "poster": "images/x2-2003.webp"
-                    },
-                    {
-                        "id": "xm06",
-                        "title": "X-Men: The Last Stand",
-                        "year": "2006",
-                        "duration": "1h 44m",
-                        "imdb": "6.6",
-                        "poster": "images/x-men-the-last-stand-2006.webp"
-                    },
-                    {
-                        "id": "xmow",
-                        "title": "X-Men Origins: Wolverine",
-                        "year": "2009",
-                        "duration": "1h 47m",
-                        "imdb": "6.5",
-                        "poster": "images/x-men-origins-wolverine-2009.webp"
-                    },
-                    {
-                        "id": "xmfc",
-                        "title": "X-Men: First Class",
-                        "year": "2011",
-                        "duration": "2h 12m",
-                        "imdb": "7.7",
-                        "poster": "images/x-men-first-class-2011.webp"
-                    },
-                    {
-                        "id": "twolv",
-                        "title": "The Wolverine",
-                        "year": "2013",
-                        "duration": "2h 6m",
-                        "imdb": "6.7",
-                        "poster": "images/the-wolverine-2013.webp"
-                    },
-                    {
-                        "id": "xmdofp",
-                        "title": "X-Men: Days of Future Past",
-                        "year": "2014",
-                        "duration": "2h 11m",
-                        "imdb": "7.9",
-                        "poster": "images/x-men-days-of-future-past-2014.webp"
-                    },
-                    {
-                        "id": "dp1",
-                        "title": "Deadpool",
-                        "year": "2016",
-                        "duration": "1h 48m",
-                        "imdb": "8.0",
-                        "poster": "images/deadpool-2016.webp"
-                    },
-                    {
-                        "id": "xmapoc",
-                        "title": "X-Men: Apocalypse",
-                        "year": "2016",
-                        "duration": "2h 24m",
-                        "imdb": "6.8",
-                        "poster": "images/x-men-apocalypse-2016.webp"
-                    },
-                    {
-                        "id": "logan",
-                        "title": "Logan",
-                        "year": "2017",
-                        "duration": "2h 17m",
-                        "imdb": "8.1",
-                        "poster": "images/logan-2017.webp"
-                    },
-                    {
-                        "id": "dp2",
-                        "title": "Deadpool 2",
-                        "year": "2018",
-                        "duration": "1h 59m",
-                        "imdb": "7.6",
-                        "poster": "images/deadpool-2-2018.webp"
-                    },
-                    {
-                        "id": "dkphnx",
-                        "title": "Dark Phoenix",
-                        "year": "2019",
-                        "duration": "1h 54m",
-                        "imdb": "5.7",
-                        "poster": "images/dark-phoenix-2019.webp"
-                    },
-                    {
-                        "id": "newmut",
-                        "title": "The New Mutants",
-                        "year": "2020",
-                        "duration": "1h 34m",
-                        "imdb": "5.3",
-                        "poster": "images/the-new-mutants-2020.webp"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "saga": "The Multiverse Saga",
-        "subtitle": "",
-        "groups": [
-            {
-                "phase": "Phase 4",
-                "title": "A New Universe",
-                "movies": [
-                    {
-                        "id": "bw",
-                        "title": "Black Widow",
-                        "year": "2021",
-                        "duration": "2h 14m",
-                        "imdb": "6.7",
-                        "poster": "images/black-widow-2021.webp"
-                    },
-                    {
-                        "id": "sc",
-                        "title": "Shang-Chi and the Legend of the Ten Rings",
-                        "year": "2021",
-                        "duration": "2h 12m",
-                        "imdb": "7.4",
-                        "poster": "images/shang-chi-and-the-legend-of-the-ten-rings-2021.webp"
-                    },
-                    {
-                        "id": "et",
-                        "title": "Eternals",
-                        "year": "2021",
-                        "duration": "2h 36m",
-                        "imdb": "6.3",
-                        "poster": "images/eternals-2021.webp"
-                    },
-                    {
-                        "id": "sm3",
-                        "title": "Spider-Man: No Way Home",
-                        "year": "2021",
-                        "duration": "2h 28m",
-                        "imdb": "8.2",
-                        "poster": "images/spider-man-no-way-home-2021.webp"
-                    },
-                    {
-                        "id": "ds2",
-                        "title": "Doctor Strange in the Multiverse of Madness",
-                        "year": "2022",
-                        "duration": "2h 6m",
-                        "imdb": "6.9",
-                        "poster": "images/doctor-strange-in-the-multiverse-of-madness-2022.webp"
-                    },
-                    {
-                        "id": "th4",
-                        "title": "Thor: Love and Thunder",
-                        "year": "2022",
-                        "duration": "1h 59m",
-                        "imdb": "6.2",
-                        "poster": "images/thor-love-and-thunder-2022.webp"
-                    },
-                    {
-                        "id": "bp2",
-                        "title": "Black Panther: Wakanda Forever",
-                        "year": "2022",
-                        "duration": "2h 41m",
-                        "imdb": "6.7",
-                        "poster": "images/black-panther-wakanda-forever-2022.webp"
-                    }
-                ]
-            },
-            {
-                "phase": "Phase 5",
-                "title": "The Multiverse Saga Begins",
-                "movies": [
-                    {
-                        "id": "am3",
-                        "title": "Ant-Man and the Wasp: Quantumania",
-                        "year": "2023",
-                        "duration": "2h 4m",
-                        "imdb": "6.1",
-                        "poster": "images/ant-man-and-the-wasp-quantumania-2023.webp"
-                    },
-                    {
-                        "id": "gotg3",
-                        "title": "Guardians of the Galaxy Vol. 3",
-                        "year": "2023",
-                        "duration": "2h 30m",
-                        "imdb": "7.9",
-                        "poster": "images/guardians-of-the-galaxy-vol-3-2023.webp"
-                    },
-                    {
-                        "id": "tm",
-                        "title": "The Marvels",
-                        "year": "2023",
-                        "duration": "1h 45m",
-                        "imdb": "5.5",
-                        "poster": "images/the-marvels-2023.webp"
-                    },
-                    {
-                        "id": "dw",
-                        "title": "Deadpool & Wolverine",
-                        "year": "2024",
-                        "duration": "2h 8m",
-                        "imdb": "8.0",
-                        "poster": "images/deadpool-and-wolverine-2024.webp"
-                    },
-                    {
-                        "id": "ca4",
-                        "title": "Captain America: Brave New World",
-                        "year": "2025",
-                        "duration": "1h 58m",
-                        "imdb": "5.7",
-                        "poster": "images/captain-america-brave-new-world-2025.webp"
-                    },
-                    {
-                        "id": "tb",
-                        "title": "Thunderbolts*",
-                        "year": "2025",
-                        "duration": "2h 7m",
-                        "imdb": "7.1",
-                        "poster": "images/thunderbolts-2025.webp"
-                    }
-                ]
-            },
-            {
-                "phase": "Phase 6",
-                "title": "Climax of the Multiverse",
-                "movies": [
-                    {
-                        "id": "ff",
-                        "title": "The Fantastic Four: First Steps",
-                        "year": "2025",
-                        "duration": "1h 54m",
-                        "imdb": "6.8",
-                        "poster": "images/the-fantastic-four-first-steps-2025.webp"
-                    },
-                    {
-                        "id": "sm4",
-                        "title": "Spider-Man: Brand New Day",
-                        "year": "2026",
-                        "duration": "2h 25m",
-                        "imdb": "8.2",
-                        "poster": "images/spider-man-brand-new-day-2026.webp"
-                    },
-                    {
-                        "id": "av5",
-                        "title": "Avengers: Doomsday",
-                        "year": "2026",
-                        "duration": "TBD",
-                        "imdb": "N/A",
-                        "poster": "images/avengers-doomsday-2026.webp"
-                    },
-                    {
-                        "id": "av6",
-                        "title": "Avengers: Secret Wars",
-                        "year": "2027",
-                        "duration": "TBD",
-                        "imdb": "N/A",
-                        "poster": ""
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "saga": "Future Films",
-        "subtitle": "Beyond the Multiverse",
-        "groups": [
-            {
-                "phase": "Future Releases",
-                "title": "Upcoming Projects",
-                "movies": [
-                    {
-                        "id": "bp3",
-                        "title": "Black Panther 3",
-                        "year": "2028",
-                        "duration": "TBD",
-                        "imdb": "N/A",
-                        "poster": ""
-                    },
-                    {
-                        "id": "aw",
-                        "title": "Armor Wars",
-                        "year": "TBD",
-                        "duration": "TBD",
-                        "imdb": "N/A",
-                        "poster": ""
-                    },
-                    {
-                        "id": "bl",
-                        "title": "Blade",
-                        "year": "TBD",
-                        "duration": "TBD",
-                        "imdb": "N/A",
-                        "poster": ""
-                    },
-                    {
-                        "id": "sc2",
-                        "title": "Untitled Shang-Chi Sequel",
-                        "year": "TBD",
-                        "duration": "TBD",
-                        "imdb": "N/A",
-                        "poster": ""
-                    },
-                    {
-                        "id": "xm",
-                        "title": "Untitled X-Men Film",
-                        "year": "TBD",
-                        "duration": "TBD",
-                        "imdb": "N/A",
-                        "poster": ""
-                    }
-                ]
-            }
-        ]
-    }
-];
-
-        // 💡 تم تغيير let لـ var عشان فايربيز يقدر يقرأ المتغير
-        var userProgress = {};
-        let totalMovies = 0;
         const STORAGE_KEY = 'mcu_tracker_progress';
+        const MEDIA_TAB_KEY = 'mcu_tracker_media_tab';
 
-        // حساب إجمالي عدد الأفلام عبر جميع الساجات والمجموعات
-        mcuData.forEach(saga => {
-            saga.groups.forEach(group => {
-                totalMovies += group.movies.length;
-            });
-        });
+        // State variables
+        window.userProgress = {};
+        var userProgress = window.userProgress;
+        let currentMediaTab = localStorage.getItem(MEDIA_TAB_KEY) || 'all';
+        let currentStatusFilter = 'all'; // 'all' | 'unwatched' | 'watched'
 
-        // Parse a duration string like "2h 6m" or "42m" into total minutes.
-        // Returns null for unreleased movies where duration is "TBD".
+        // Centralized Toast Notification
+        let toastTimeout = null;
+        function showToast(message, type = 'error', duration = 4000) {
+            const toast = document.getElementById('sync-toast');
+            const msgEl = document.getElementById('sync-toast-msg');
+            const iconEl = document.getElementById('sync-toast-icon');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+
+            // Reset accents
+            toast.classList.remove('border-marvel/50', 'border-emerald-500/60', 'border-gray-600/60');
+            
+            if (type === 'success') {
+                toast.classList.add('border-emerald-500/60');
+                if (iconEl) iconEl.className = 'fas fa-check-circle text-emerald-400 text-lg flex-shrink-0';
+            } else if (type === 'info') {
+                toast.classList.add('border-gray-600/60');
+                if (iconEl) iconEl.className = 'fas fa-info-circle text-cyan-400 text-lg flex-shrink-0';
+            } else {
+                toast.classList.add('border-marvel/50');
+                if (iconEl) iconEl.className = 'fas fa-exclamation-circle text-marvel text-lg flex-shrink-0';
+            }
+
+            toast.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                toast.classList.add('opacity-0', 'translate-y-8', 'pointer-events-none');
+            }, duration);
+        };
+
+        // Backwards compatibility alias for sync error toast
+        window.showToast = showToast;
+        window.showSyncErrorToast = function(msg) {
+            window.showToast(msg || "Couldn't sync your progress to the cloud. It's saved locally.", 'error');
+        };
+
+        // Parse duration string into total minutes ("2h 6m" -> 126; "TBD" -> null)
         function parseDuration(durationStr) {
             if (!durationStr || durationStr === "TBD") return null;
             const hMatch = durationStr.match(/(\d+)h/);
@@ -774,64 +347,51 @@
             return hours * 60 + mins;
         }
 
+        // Format minutes into human-readable duration ("126" -> "2h 6m")
         function formatMinutes(totalMins) {
             const h = Math.floor(totalMins / 60);
             const m = totalMins % 60;
             return m ? `${h}h ${m}m` : `${h}h`;
         }
 
-        // إجمالي وقت المشاهدة لجميع الأفلام التي صدرت رسمياً (استثناء الأفلام المستقبلية ذات المدة TBD)
-        let totalSagaMinutes = 0;
-        mcuData.forEach(saga => {
-            saga.groups.forEach(group => {
-                group.movies.forEach(movie => {
-                    const mins = parseDuration(movie.duration);
-                    if (mins) totalSagaMinutes += mins;
-                });
-            });
-        });
-
-        // Initialize App
-        function initApp() {
-            loadProgress();
-            renderUI();
-            updateUIState();
-        }
-
-        // Load progress from Local Storage
+        // Load progress from localStorage
         function loadProgress() {
             try {
                 const stored = localStorage.getItem(STORAGE_KEY);
                 if (stored) {
-                    userProgress = JSON.parse(stored);
+                    window.userProgress = JSON.parse(stored);
+                } else {
+                    window.userProgress = {};
                 }
             } catch (error) {
                 console.error("Error loading progress:", error);
-                userProgress = {};
+                window.userProgress = {};
             }
+            userProgress = window.userProgress;
         }
 
-        // Save progress to Local Storage
+        // Save progress to localStorage
         function saveProgress() {
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(window.userProgress));
             } catch (error) {
                 console.error("Error saving progress:", error);
             }
         }
 
-        // دالة رسم الواجهة مع تقسيم الساجات والمجموعات
+        // Render Catalogue UI from window.mcuData
         function renderUI() {
             const container = document.getElementById('movies-container');
             const loading = document.getElementById('loading-state');
+            if (!container || !window.mcuData) return;
             
             let html = '';
             let gIndex = 0;
 
-            mcuData.forEach(saga => {
+            window.mcuData.forEach((saga, sagaIdx) => {
                 html += `
-                    <section class="saga-section flex flex-col gap-8">
-                        <!-- عنوان الساجا الرئيسي -->
+                    <section class="saga-section flex flex-col gap-8" id="saga-${sagaIdx}">
+                        <!-- Saga Header -->
                         <div class="flex items-center gap-3 border-b-2 border-marvel pb-3 pt-2">
                             <span class="w-2.5 h-8 bg-marvel rounded-sm shadow-md shadow-marvel/30"></span>
                             <div>
@@ -843,9 +403,9 @@
                         <div class="flex flex-col gap-10">
                 `;
 
-                saga.groups.forEach(groupObj => {
+                saga.groups.forEach((groupObj) => {
                     html += `
-                        <div class="group-section">
+                        <div class="group-section" id="group-${gIndex}">
                             <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 border-b border-gray-800 pb-2">
                                 <div>
                                     <h3 class="text-xl md:text-2xl font-black text-white tracking-tight">${groupObj.phase}</h3>
@@ -860,11 +420,15 @@
                     `;
 
                     groupObj.movies.forEach(movie => {
-                        // Fallback local SVG for future movies without posters or failed image loads
                         const fallbackUrl = 'images/placeholder.svg';
                         const imageSrc = movie.poster ? movie.poster : fallbackUrl;
                         
-                        // IMDb Badge setup
+                        // Series badge
+                        const badgeHtml = movie.badge
+                            ? `<span class="absolute top-2 left-2 z-20 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-black/80 border border-gray-700 text-marvel backdrop-blur-sm shadow-md">${movie.badge}</span>`
+                            : '';
+
+                        // IMDb Badge
                         const imdbBadge = movie.imdb && movie.imdb !== "N/A" 
                             ? `<div class="absolute top-2 right-2 bg-black/80 text-yellow-500 text-xs font-bold px-2 py-1 rounded-md z-30 backdrop-blur-sm border border-yellow-500/30 shadow-lg flex items-center gap-1"><i class="fas fa-star"></i> ${movie.imdb}</div>` 
                             : '';
@@ -872,10 +436,15 @@
                         html += `
                             <div class="movie-card relative bg-cardbg rounded-xl overflow-hidden cursor-pointer group border border-gray-800 flex flex-col h-full shadow-md" 
                                  onclick="toggleMovie('${movie.id}')"
-                                 id="card-${movie.id}">
+                                 id="card-${movie.id}"
+                                 data-id="${movie.id}"
+                                 data-type="${movie.type || 'movie'}"
+                                 data-title="${movie.title.toLowerCase().replace(/"/g, '&quot;')}"
+                                 data-year="${movie.year}">
                                 
                                 <!-- Poster Area -->
                                 <div class="relative aspect-[2/3] w-full bg-gray-900 overflow-hidden flex items-center justify-center">
+                                    ${badgeHtml}
                                     ${imdbBadge}
                                     <!-- Image Tag with lazy loading & explicit dimensions to prevent layout shift -->
                                     <img src="${imageSrc}" 
@@ -883,7 +452,7 @@
                                          width="400"
                                          height="600"
                                          onerror="this.onerror=null; this.src='images/placeholder.svg';"
-                                         onload="document.getElementById('spinner-${movie.id}').style.display='none'"
+                                         onload="const sp = document.getElementById('spinner-${movie.id}'); if (sp) sp.style.display='none';"
                                          alt="${movie.title} poster" 
                                          class="poster-image w-full h-full object-cover opacity-80 group-hover:opacity-100 z-10 relative" 
                                          id="img-${movie.id}">
@@ -928,49 +497,73 @@
             });
 
             container.innerHTML = html;
-            loading.style.display = 'none';
+            if (loading) loading.style.display = 'none';
             container.style.display = 'flex';
         }
 
-        window.toggleMovie = function(movieId) {
-            const isWatched = !userProgress[movieId];
-            userProgress[movieId] = isWatched;
+        // Toggle Movie or Series Watched State
+        function toggleMovie(movieId) {
+            const isWatched = !window.userProgress[movieId];
+            window.userProgress[movieId] = isWatched;
             saveProgress();
             updateUIState();
+            if (currentStatusFilter !== 'all') {
+                filterUI();
+            }
         };
+        window.toggleMovie = toggleMovie;
 
-        // دالة تحديث حالة الواجهة وحساب النسب والأوقات لجميع الساجات
+        // Update UI State & Dynamically Scoped Statistics
         function updateUIState() {
-            let totalWatched = 0;
-            let watchedMinutes = 0;
+            if (!window.mcuData) return;
+
+            let allTotal = 0;
+            let moviesTotal = 0;
+            let seriesTotal = 0;
+
+            let scopedTotal = 0;
+            let scopedWatched = 0;
+            let scopedTotalMins = 0;
+            let scopedWatchedMins = 0;
+
             let gIndex = 0;
 
-            mcuData.forEach(saga => {
+            window.mcuData.forEach(saga => {
                 saga.groups.forEach(groupObj => {
+                    let groupTotal = 0;
                     let groupWatched = 0;
 
                     groupObj.movies.forEach(movie => {
-                        const isWatched = userProgress[movie.id];
+                        const isMovie = (movie.type === 'movie');
+                        const isSeries = (movie.type === 'series');
+
+                        allTotal++;
+                        if (isMovie) moviesTotal++;
+                        if (isSeries) seriesTotal++;
+
+                        const isItemInScope = (
+                            currentMediaTab === 'all' ||
+                            (currentMediaTab === 'movies' && isMovie) ||
+                            (currentMediaTab === 'series' && isSeries)
+                        );
+
+                        const isWatched = !!window.userProgress[movie.id];
                         const card = document.getElementById(`card-${movie.id}`);
                         const overlay = document.getElementById(`overlay-${movie.id}`);
                         const checkIcon = document.getElementById(`check-icon-${movie.id}`);
-                        
-                        if (card && overlay && checkIcon) {
-                            if (isWatched) {
-                                groupWatched++;
-                                totalWatched++;
-                                const mins = parseDuration(movie.duration);
-                                if (mins) watchedMinutes += mins;
-                                
-                                // Visuals for watched state
+                        const mins = parseDuration(movie.duration);
+
+                        if (isWatched) {
+                            if (card && overlay && checkIcon) {
                                 card.classList.add('border-marvel');
                                 card.classList.remove('border-gray-800');
                                 overlay.classList.remove('opacity-0');
                                 overlay.classList.add('opacity-100');
                                 checkIcon.classList.remove('scale-50');
                                 checkIcon.classList.add('scale-100');
-                            } else {
-                                // Visuals for unwatched state
+                            }
+                        } else {
+                            if (card && overlay && checkIcon) {
                                 card.classList.remove('border-marvel');
                                 card.classList.add('border-gray-800');
                                 overlay.classList.add('opacity-0');
@@ -979,37 +572,439 @@
                                 checkIcon.classList.remove('scale-100');
                             }
                         }
+
+                        // Scoped calculations
+                        if (isItemInScope) {
+                            groupTotal++;
+                            if (isWatched) groupWatched++;
+
+                            scopedTotal++;
+                            if (mins) scopedTotalMins += mins;
+                            if (isWatched) {
+                                scopedWatched++;
+                                if (mins) scopedWatchedMins += mins;
+                            }
+                        }
                     });
 
-                    // Update Group Progress
+                    // Update Group Progress badge
                     const groupProgressEl = document.getElementById(`group-progress-${gIndex}`);
                     if (groupProgressEl) {
-                        groupProgressEl.innerHTML = `<span class="${groupWatched === groupObj.movies.length ? 'text-marvel font-bold' : 'text-gray-200'}">${groupWatched}</span> / ${groupObj.movies.length} Watched`;
+                        groupProgressEl.innerHTML = `<span class="${groupWatched === groupTotal && groupTotal > 0 ? 'text-marvel font-bold' : 'text-gray-200'}">${groupWatched}</span> / ${groupTotal} Watched`;
                     }
                     gIndex++;
                 });
             });
 
-            // Update Overall Progress Bar
-            const progressPercent = totalMovies === 0 ? 0 : Math.round((totalWatched / totalMovies) * 100);
-            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
-            document.getElementById('progress-text').innerText = `${progressPercent}% (${totalWatched}/${totalMovies})`;
+            // Update Tab Count Badges
+            const tabAllCountEl = document.getElementById('count-tab-all');
+            const tabMoviesCountEl = document.getElementById('count-tab-movies');
+            const tabSeriesCountEl = document.getElementById('count-tab-series');
+            if (tabAllCountEl) tabAllCountEl.textContent = allTotal;
+            if (tabMoviesCountEl) tabMoviesCountEl.textContent = moviesTotal;
+            if (tabSeriesCountEl) tabSeriesCountEl.textContent = seriesTotal;
 
-            // Update Watch Time
+            // Update Overall Progress Bar scoped to active Media Tab
+            const progressPercent = scopedTotal === 0 ? 0 : Math.round((scopedWatched / scopedTotal) * 100);
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
             const watchtimeEl = document.getElementById('watchtime-text');
+            const progressLabel = document.getElementById('progress-label');
+
+            if (progressBar) progressBar.style.width = `${progressPercent}%`;
+            if (progressText) progressText.innerText = `${progressPercent}% (${scopedWatched}/${scopedTotal})`;
             if (watchtimeEl) {
-                watchtimeEl.innerHTML = `<i class="far fa-clock mr-1"></i>${formatMinutes(watchedMinutes)} watched of ${formatMinutes(totalSagaMinutes)}`;
+                watchtimeEl.innerHTML = `<i class="far fa-clock mr-1"></i>${formatMinutes(scopedWatchedMins)} watched of ${formatMinutes(scopedTotalMins)}`;
+            }
+            if (progressLabel) {
+                progressLabel.textContent = currentMediaTab === 'movies' ? 'Movies Progress' : (currentMediaTab === 'series' ? 'Series Progress' : 'Overall Progress');
+            }
+        };
+        window.updateUIState = updateUIState;
+
+        // Filter UI by Media Tab, Search Query, and Watch Status
+        function filterUI() {
+            if (!window.mcuData) return;
+            const searchInput = document.getElementById('search-input');
+            const searchQuery = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            const clearBtn = document.getElementById('search-clear-btn');
+            
+            if (clearBtn) {
+                if (searchQuery.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+            }
+
+            let totalVisibleCards = 0;
+            let gIndex = 0;
+
+            window.mcuData.forEach((saga, sagaIdx) => {
+                const sagaSection = document.getElementById(`saga-${sagaIdx}`);
+                let sagaVisibleGroups = 0;
+
+                saga.groups.forEach((groupObj) => {
+                    const groupSection = document.getElementById(`group-${gIndex}`);
+                    let groupVisibleCards = 0;
+
+                    groupObj.movies.forEach(movie => {
+                        const card = document.getElementById(`card-${movie.id}`);
+                        if (!card) return;
+
+                        // Media Tab filtering by item type
+                        const isMovie = (movie.type === 'movie');
+                        const isSeries = (movie.type === 'series');
+                        let matchesTab = true;
+                        if (currentMediaTab === 'movies') {
+                            matchesTab = isMovie;
+                        } else if (currentMediaTab === 'series') {
+                            matchesTab = isSeries;
+                        }
+
+                        if (!matchesTab) {
+                            card.style.display = 'none';
+                            return;
+                        }
+
+                        const isWatched = !!window.userProgress[movie.id];
+                        let matchesStatus = true;
+                        if (currentStatusFilter === 'watched') {
+                            matchesStatus = isWatched;
+                        } else if (currentStatusFilter === 'unwatched') {
+                            matchesStatus = !isWatched;
+                        }
+
+                        let matchesSearch = true;
+                        if (searchQuery) {
+                            const titleMatch = movie.title.toLowerCase().includes(searchQuery);
+                            const yearMatch = movie.year.toLowerCase().includes(searchQuery);
+                            matchesSearch = (titleMatch || yearMatch);
+                        }
+
+                        if (matchesStatus && matchesSearch) {
+                            card.style.display = '';
+                            groupVisibleCards++;
+                            totalVisibleCards++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    if (groupSection) {
+                        if (groupVisibleCards > 0) {
+                            groupSection.style.display = '';
+                            sagaVisibleGroups++;
+                        } else {
+                            groupSection.style.display = 'none';
+                        }
+                    }
+
+                    gIndex++;
+                });
+
+                if (sagaSection) {
+                    if (sagaVisibleGroups > 0) {
+                        sagaSection.style.display = '';
+                    } else {
+                        sagaSection.style.display = 'none';
+                    }
+                }
+            });
+
+            const emptyState = document.getElementById('empty-filter-state');
+            if (emptyState) {
+                if (totalVisibleCards === 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                }
+            }
+        };
+        window.filterUI = filterUI;
+
+        // Tab button styles
+        function applyTabStyles() {
+            ['all', 'movies', 'series'].forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (!btn) return;
+                if (tab === currentMediaTab) {
+                    btn.className = 'media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-marvel text-white border-marvel shadow-sm';
+                } else {
+                    btn.className = 'media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200';
+                }
+            });
+        }
+
+        // Status pill button styles
+        function applyStatusStyles() {
+            ['all', 'unwatched', 'watched'].forEach(st => {
+                const btn = document.getElementById(`status-filter-${st}`);
+                if (!btn) return;
+                if (st === currentStatusFilter) {
+                    btn.className = 'status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-gray-800 text-white border-marvel/60 shadow-sm';
+                } else {
+                    btn.className = 'status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200';
+                }
+            });
+        }
+
+        // Bind DOM event listeners
+        function setupEventListeners() {
+            // Media Type Tabs
+            ['all', 'movies', 'series'].forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        currentMediaTab = tab;
+                        localStorage.setItem(MEDIA_TAB_KEY, tab);
+                        applyTabStyles();
+                        updateUIState();
+                        filterUI();
+                    });
+                }
+            });
+
+            // Status Filter Pills
+            ['all', 'unwatched', 'watched'].forEach(st => {
+                const btn = document.getElementById(`status-filter-${st}`);
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        currentStatusFilter = st;
+                        applyStatusStyles();
+                        filterUI();
+                    });
+                }
+            });
+
+            // Search input & clear button
+            const searchInput = document.getElementById('search-input');
+            const searchClearBtn = document.getElementById('search-clear-btn');
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    filterUI();
+                });
+            }
+            if (searchClearBtn) {
+                searchClearBtn.addEventListener('click', () => {
+                    if (searchInput) {
+                        searchInput.value = '';
+                        searchInput.focus();
+                    }
+                    filterUI();
+                });
+            }
+
+            // Keyboard shortcut '/' and 'Escape'
+            window.addEventListener('keydown', (e) => {
+                const modal = document.getElementById('settings-modal');
+                const isModalOpen = modal && !modal.classList.contains('hidden');
+
+                if (e.key === 'Escape') {
+                    if (isModalOpen) {
+                        modal.classList.add('hidden');
+                        return;
+                    }
+                    if (searchInput && (document.activeElement === searchInput || searchInput.value)) {
+                        searchInput.value = '';
+                        searchInput.blur();
+                        filterUI();
+                    }
+                } else if (e.key === '/' && !isModalOpen) {
+                    const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+                    if (tag !== 'input' && tag !== 'textarea' && !document.activeElement?.isContentEditable) {
+                        e.preventDefault();
+                        if (searchInput) {
+                            searchInput.focus();
+                            searchInput.select();
+                        }
+                    }
+                }
+            });
+
+            // Reset filters button
+            const resetFiltersBtn = document.getElementById('reset-filters-btn');
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', () => {
+                    if (searchInput) searchInput.value = '';
+                    currentStatusFilter = 'all';
+                    currentMediaTab = 'all';
+                    localStorage.setItem(MEDIA_TAB_KEY, 'all');
+                    applyTabStyles();
+                    applyStatusStyles();
+                    updateUIState();
+                    filterUI();
+                });
+            }
+
+            // Data Modal Controls
+            const settingsBtn = document.getElementById('settings-btn');
+            const closeSettingsBtn = document.getElementById('close-settings-btn');
+            const settingsModal = document.getElementById('settings-modal');
+            const exportBtn = document.getElementById('export-json-btn');
+            const importBtn = document.getElementById('import-json-btn');
+            const importFile = document.getElementById('import-json-file');
+            const resetBtn = document.getElementById('reset-progress-btn');
+
+            if (settingsBtn && settingsModal) {
+                settingsBtn.addEventListener('click', () => {
+                    settingsModal.classList.remove('hidden');
+                });
+            }
+
+            if (closeSettingsBtn && settingsModal) {
+                closeSettingsBtn.addEventListener('click', () => {
+                    settingsModal.classList.add('hidden');
+                });
+            }
+
+            if (settingsModal) {
+                settingsModal.addEventListener('click', (e) => {
+                    if (e.target === settingsModal) {
+                        settingsModal.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Export JSON Backup
+            if (exportBtn) {
+                exportBtn.addEventListener('click', () => {
+                    try {
+                        const dateStr = new Date().toISOString().split('T')[0];
+                        const dataStr = JSON.stringify(window.userProgress, null, 2);
+                        const blob = new Blob([dataStr], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `mcu-tracker-backup-${dateStr}.json`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        window.showToast('Backup exported successfully!', 'success');
+                    } catch (err) {
+                        console.error('Export error:', err);
+                        window.showToast('Failed to export backup.', 'error');
+                    }
+                });
+            }
+
+            // Import JSON Backup
+            if (importBtn && importFile) {
+                importBtn.addEventListener('click', () => {
+                    importFile.click();
+                });
+
+                importFile.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+
+                    const reader = new FileReader();
+                    reader.onload = async function(evt) {
+                        try {
+                            const importedData = JSON.parse(evt.target.result);
+                            if (typeof importedData !== 'object' || importedData === null || Array.isArray(importedData)) {
+                                window.showToast('Invalid backup file: Expected a JSON object.', 'error');
+                                return;
+                            }
+
+                            // Non-destructive union merge
+                            let newItemsMerged = 0;
+                            Object.keys(importedData).forEach(key => {
+                                if (importedData[key]) {
+                                    if (!window.userProgress[key]) newItemsMerged++;
+                                    window.userProgress[key] = true;
+                                }
+                            });
+
+                            saveProgress();
+                            updateUIState();
+                            filterUI();
+
+                            if (typeof window.syncToCloud === 'function') {
+                                await window.syncToCloud();
+                            }
+
+                            window.showToast(`Backup restored! ${newItemsMerged} title(s) merged.`, 'success');
+                        } catch (err) {
+                            console.error('Import parsing error:', err);
+                            window.showToast('Error reading backup JSON file.', 'error');
+                        } finally {
+                            importFile.value = '';
+                        }
+                    };
+                    reader.readAsText(file);
+                });
+            }
+
+            // Double-confirmation Reset Progress
+            if (resetBtn) {
+                let resetPending = false;
+                let resetTimer = null;
+                const originalHtml = resetBtn.innerHTML;
+
+                resetBtn.addEventListener('click', async () => {
+                    if (!resetPending) {
+                        resetPending = true;
+                        resetBtn.classList.remove('bg-red-950/60', 'text-red-200');
+                        resetBtn.classList.add('bg-marvel', 'text-white', 'border-red-600');
+                        resetBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <span>Click again to confirm reset</span>';
+
+                        resetTimer = setTimeout(() => {
+                            resetPending = false;
+                            resetBtn.classList.add('bg-red-950/60', 'text-red-200');
+                            resetBtn.classList.remove('bg-marvel', 'text-white', 'border-red-600');
+                            resetBtn.innerHTML = originalHtml;
+                        }, 4000);
+                    } else {
+                        if (resetTimer) clearTimeout(resetTimer);
+                        resetPending = false;
+                        resetBtn.classList.add('bg-red-950/60', 'text-red-200');
+                        resetBtn.classList.remove('bg-marvel', 'text-white', 'border-red-600');
+                        resetBtn.innerHTML = originalHtml;
+
+                        window.userProgress = {};
+                        saveProgress();
+                        updateUIState();
+                        filterUI();
+
+                        if (typeof window.syncToCloud === 'function') {
+                            await window.syncToCloud();
+                        }
+
+                        if (settingsModal) settingsModal.classList.add('hidden');
+                        window.showToast('Watch progress has been reset.', 'info');
+                    }
+                });
             }
         }
 
-        // Initialize App
+        // Initialize Application
+        function initApp() {
+            loadProgress();
+            renderUI();
+            applyTabStyles();
+            applyStatusStyles();
+            updateUIState();
+            filterUI();
+            setupEventListeners();
+        }
+
         initApp();
+
+        // Register Service Worker for PWA Offline Support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => {
+                    console.error('Service Worker registration failed:', err);
+                });
+            });
+        }
     </script>
     
-    <!-- 💡 كود فايربيز الجديد والمعدل -->
+    <!-- STAGE 3: Deferred Firebase Auth & Cloud Firestore Module -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        // الاستيراد بقى لـ signInWithPopup بس
         import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1030,39 +1025,29 @@
         const authBtn = document.getElementById('auth-btn');
         let currentUser = null;
 
-        // دالة إظهار إشعار الخطأ عند تعذر المزامنة مع السحابة (تختفي تلقائياً بعد 4 ثوانٍ)
-        let toastTimeout = null;
-        function showSyncErrorToast(message = "Couldn't sync your progress to the cloud. It's saved locally.") {
-            const toast = document.getElementById('sync-toast');
-            const msgEl = document.getElementById('sync-toast-msg');
-            if (!toast) return;
-
-            if (msgEl) {
-                msgEl.textContent = message;
+        // Expose syncToCloud so Data Management Modal (Import & Reset) can sync to Firestore
+        window.syncToCloud = async function() {
+            if (!currentUser) return;
+            try {
+                await setDoc(doc(db, "users", currentUser.uid), {
+                    progress: window.userProgress
+                }, { merge: true });
+            } catch (error) {
+                console.error("Cloud synchronization error:", error);
+                if (typeof window.showToast === 'function') {
+                    window.showToast("Couldn't sync your progress to the cloud. It's saved locally.", 'error');
+                }
             }
-
-            toast.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
-            toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-
-            if (toastTimeout) {
-                clearTimeout(toastTimeout);
-            }
-
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-                toast.classList.add('opacity-0', 'translate-y-8', 'pointer-events-none');
-            }, 4000);
-        }
+        };
 
         authBtn.addEventListener('click', async () => {
             if (currentUser) {
                 await signOut(auth);
             } else {
                 try {
-                    // استخدام Popup هو الحل الوحيد المعتمد والآمن للموبايل والكمبيوتر حالياً
                     await signInWithPopup(auth, provider);
                 } catch (error) {
-                    console.error("خطأ في تسجيل الدخول:", error);
+                    console.error("Sign in error:", error);
                 }
             }
         });
@@ -1070,17 +1055,15 @@
         onAuthStateChanged(auth, async (user) => {
             currentUser = user;
             if (user) {
-                authBtn.innerHTML = `<i class="fas fa-sign-out-alt text-gray-400"></i> ${user.displayName.split(' ')[0]}`;
+                const displayName = user.displayName ? user.displayName.split(' ')[0] : 'User';
+                authBtn.innerHTML = `<i class="fas fa-sign-out-alt text-gray-400"></i> ${displayName}`;
                 authBtn.classList.add('bg-cardbg');
                 
                 try {
                     const docRef = doc(db, "users", user.uid);
                     const docSnap = await getDoc(docRef);
 
-                    // Merge cloud progress with whatever was tracked locally as a
-                    // guest, instead of overwriting one with the other — a movie
-                    // counts as watched if either source has it checked, so
-                    // sign-in never erases progress made before logging in.
+                    // Merge cloud progress with guest local storage (non-destructive union)
                     const localStored = localStorage.getItem('mcu_tracker_progress');
                     const localProgress = localStored ? JSON.parse(localStored) : {};
                     const cloudProgress = docSnap.exists() ? (docSnap.data().progress || {}) : {};
@@ -1092,15 +1075,17 @@
                     window.userProgress = mergedProgress;
                     await setDoc(docRef, { progress: mergedProgress }, { merge: true });
                     localStorage.setItem('mcu_tracker_progress', JSON.stringify(mergedProgress));
-                    window.updateUIState();
+                    if (typeof window.updateUIState === 'function') window.updateUIState();
+                    if (typeof window.filterUI === 'function') window.filterUI();
                 } catch (error) {
-                    // تسجيل الخطأ وإظهار إشعار للمستخدم بأن التقدم محفوظ محلياً
-                    console.error("خطأ في مزامنة بيانات السحابة:", error);
-                    showSyncErrorToast("Couldn't sync your progress to the cloud. It's saved locally.");
-                    // الحفاظ على التقدم المحلي المتاح وتحديث الواجهة
+                    console.error("Cloud sync error on auth change:", error);
+                    if (typeof window.showToast === 'function') {
+                        window.showToast("Couldn't sync your progress to the cloud. It's saved locally.", 'error');
+                    }
                     const localStored = localStorage.getItem('mcu_tracker_progress');
                     window.userProgress = localStored ? JSON.parse(localStored) : (window.userProgress || {});
-                    window.updateUIState();
+                    if (typeof window.updateUIState === 'function') window.updateUIState();
+                    if (typeof window.filterUI === 'function') window.filterUI();
                 }
             } else {
                 authBtn.innerHTML = `<i class="fab fa-google text-marvel"></i> Sign In`;
@@ -1108,32 +1093,21 @@
                 
                 const stored = localStorage.getItem('mcu_tracker_progress');
                 window.userProgress = stored ? JSON.parse(stored) : {};
-                window.updateUIState();
+                if (typeof window.updateUIState === 'function') window.updateUIState();
+                if (typeof window.filterUI === 'function') window.filterUI();
             }
         });
 
+        // Decorate window.toggleMovie with cloud synchronization
         const originalToggleMovie = window.toggleMovie;
         window.toggleMovie = async function(movieId) {
-            originalToggleMovie(movieId);
-            
+            if (typeof originalToggleMovie === 'function') {
+                originalToggleMovie(movieId);
+            }
             if (currentUser) {
-               try {
-                   await setDoc(doc(db, "users", currentUser.uid), {
-                       progress: window.userProgress
-                   }, { merge: true });
-               } catch (error) {
-                   console.error("خطأ في حفظ البيانات:", error);
-                   // إظهار تنبيه للمستخدم في حالة تعذر الحفظ السحابي
-                   showSyncErrorToast("Couldn't sync your progress to the cloud. It's saved locally.");
-               }
+                await window.syncToCloud();
             }
         };
     </script>
-
-    <!-- Toast Notification for Cloud Sync Errors / تنبيه فشل المزامنة السحابية -->
-    <div id="sync-toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-cardbg border border-marvel/50 text-gray-200 px-4 py-3 rounded-lg shadow-2xl transition-all duration-300 transform translate-y-8 opacity-0 pointer-events-none max-w-sm" role="alert" aria-live="assertive">
-        <i class="fas fa-exclamation-circle text-marvel text-lg flex-shrink-0"></i>
-        <span id="sync-toast-msg" class="text-sm font-medium">Couldn't sync your progress to the cloud. It's saved locally.</span>
-    </div>
 </body>
 </html>

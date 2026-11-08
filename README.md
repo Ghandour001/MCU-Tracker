@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <strong>A modern, zero-build Marvel Cinematic Universe and Legacy Marvel movie checklist.</strong><br>
-  Track every film across the Multiverse with live stats, runtime calculations, and seamless Google Cloud synchronization.
+  <strong>A modern, zero-build Marvel Cinematic Universe and Legacy Marvel tracker.</strong><br>
+  Track every film and essential television series across the Multiverse with live stats, runtime calculations, instant search, JSON backup, and seamless Google Cloud synchronization.
 </p>
 
 <p align="center">
@@ -14,37 +14,47 @@
   <img src="https://img.shields.io/badge/Vanilla%20JS-Zero%20Build-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="Vanilla JS" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-Dark_Mode-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Cloud%20Firestore-Synced-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firestore" />
+  <img src="https://img.shields.io/badge/PWA-Offline%20Ready-4285F4?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA" />
 </p>
 
 ---
 
 ## 🌟 Highlights & Features
 
-- **🎞️ Complete 65-Film Universe Catalogue:**
-  - **The Infinity Saga** (Phases 1–3: 23 movies from *Iron Man* to *Spider-Man: Far From Home*)
+- **🎞️ Complete 77-Title Universe Catalogue (65 Movies + 12 Essential Series Seasons):**
+  - **The Infinity Saga** (Phases 1–3: 23 movies + 5 series seasons interleaved in chronological watch order)
   - **The Legacy Era — Foundations of the Multiverse** (20 films across the Raimi/Webb *Spider-Man* series, classic *Fantastic Four*, and the Fox *X-Men* universe)
-  - **The Multiverse Saga** (Phases 4–6: 17 movies from *Black Widow* through *Avengers: Secret Wars*)
+  - **The Multiverse Saga** (Phases 4–6: 17 movies + 7 series seasons interleaved across the Post-Blip timeline through the Multiverse climax)
   - **Future Releases** (5 announced future titles including *Black Panther 3*, *Armor Wars*, *Blade*, and upcoming mutant films)
+  - **Chronological Interleaving:** Multi-season series (*Daredevil*, *The Punisher*, *Loki*) are split into distinct season cards placed exactly where they occur in the timeline.
+- **🗂️ Media Type Tab Navigation & Dynamically Scoped Statistics:**
+  - Dedicated tabs for **All (77)**, **Movies (65)**, and **Series (12)** with persistent selection stored in `localStorage`.
+  - Progress bar, completion percentage, and watch-time runtime calculations dynamically scope to the active tab.
+  - Smart container hiding: When the **Series** tab is active, phases or sagas without series (such as Phase 1 or The Legacy Era) are cleanly and automatically hidden.
+- **⚡ Instant Live Search & Status Filtering:**
+  - Real-time instant title and year search with **`/` keyboard shortcut** to quick-focus and `Escape` to clear.
+  - Quick watch-status pills (**All Status**, **Unwatched**, **Watched**).
+  - Clean animated empty state with a single-click **Reset Filters** button when no titles match.
+- **💾 Complete Data Management & Backup Modal:**
+  - **Export JSON Backup:** Download your watch progress to a timestamped JSON file (`mcu-tracker-backup-YYYY-MM-DD.json`).
+  - **Import JSON Backup:** Non-destructive union merge seamlessly combines imported progress with existing local and cloud data.
+  - **Double-Confirmation Reset:** 2-step confirmation with a 4-second safety timer prevents accidental progress wiping.
+- **📱 Progressive Web App (PWA) & Offline Shell:**
+  - Full PWA support with `manifest.json` and standalone app display.
+  - Service Worker (`sw.js`) provides offline caching for app shell and assets using cache-first for images and network-first for core code.
+  - **Explicit Cloud Bypass:** Service Worker strictly never intercepts Firebase Auth, Cloud Firestore, or Google API network requests.
 - **📊 Real-Time Watch Progress & Runtime Calculator:**
   - Interactive visual cards with custom checkmark overlays and Marvel-red active borders.
-  - Overall progress bar with percentage tracking.
   - Phase-by-phase / group-by-group counters (`X / Y Watched`).
   - Total watch-time calculator (`Xh Ym watched of Zh Zm`) automatically excluding unreleased ("TBD") titles.
 - **☁️ Cloud Sync with Non-Destructive Guest Merge:**
   - Works immediately offline or as a guest using `localStorage`.
   - 1-Click **Google Sign-In** via Firebase Authentication (`signInWithPopup`).
   - **Smart Merge Algorithm:** Signing in merges your local guest progress with existing cloud data (movies marked in either source remain checked; your progress is never wiped).
-- **🚀 Zero-Build & Maximum Speed:**
+- **🚀 Zero-Build Architecture & Performance:**
   - Single-page application requiring **zero npm build steps, compilers, or bundlers**.
-  - Local, high-performance WebP posters (<80KB each) with `loading="lazy"`, explicit dimensions to prevent Cumulative Layout Shift (CLS), and immutable HTTP caching headers.
-  - **100% Ad-Blocker Resilient:** Zero third-party placeholder dependencies. Built-in, self-contained SVG fallback handles unreleased films or offline states without getting blocked by Brave Shields or uBlock Origin.
-- **🛡️ Hardened Security & Resilience:**
-  - Production-ready Firestore Security Rules restricting read/write strictly to authenticated document owners (`users/{userId}`).
-  - Dark-themed, non-blocking toast notifications for network/sync disruptions while keeping local state responsive.
-- **🔍 SEO & Modern Web Standards:**
-  - Semantic HTML with a static intro that renders instantly before JavaScript execution.
-  - Structured JSON-LD `WebApplication` schema, Open Graph, and Twitter Cards.
-  - Full `robots.txt`, `sitemap.xml`, and a themed 404 page (*"Lost in the Multiverse"*).
+  - Local, high-performance WebP posters with `loading="lazy"`, explicit dimensions to prevent Cumulative Layout Shift (CLS), and immutable HTTP caching headers.
+  - **Image Resilience:** Native SVG fallback handles unreleased titles or missing posters without layout shifts or network errors.
 
 ---
 
@@ -55,18 +65,22 @@ MCU-Tracker/
 ├── .firebase/                      # Firebase CLI runtime cache
 ├── .firebaserc                     # Active Firebase project alias (mcu-tracker-4cfc3)
 ├── .gitignore                      # Git ignore file for logs, cache, and secrets
-├── firebase.json                   # Hosting headers, rewrites, and Firestore rules configuration
+├── firebase.json                   # Hosting headers, caching rules, and Firestore configuration
 ├── firestore.rules                 # Cloud Firestore security rules
 ├── public/                         # Production assets deployed to Firebase Hosting
 │   ├── 404.html                    # Dark-themed Marvel 404 page ("Lost in the Multiverse")
-│   ├── index.html                  # Single-Page Application (HTML + Tailwind + Dataset + Firebase)
+│   ├── index.html                  # Single-Page Application (HTML + Tailwind + Firebase)
+│   ├── manifest.json               # Progressive Web App (PWA) web manifest
+│   ├── sw.js                       # Service Worker for offline shell and image caching
 │   ├── robots.txt                  # Search engine crawler instructions pointing to sitemap
 │   ├── sitemap.xml                 # XML sitemap with canonical domain and lastmod timestamps
 │   ├── assets/
-│   │   └── icons8-avengers.svg     # Avengers SVG favicon
-│   └── images/
-│       ├── *.webp                  # 59 optimized local WebP movie posters (<80KB each)
-│       └── placeholder.svg         # Self-contained offline SVG placeholder
+│   │   └── icons8-avengers.svg     # Avengers SVG favicon & PWA app icon
+│   ├── images/
+│   │   ├── *.webp                  # Optimized local WebP posters (<80KB each)
+│   │   └── placeholder.svg         # Self-contained offline SVG placeholder
+│   └── js/
+│       └── data.js                 # Standalone master dataset for 77 Marvel titles (window.mcuData)
 └── _backup/                        # Safe historical archive (preserves old datasets & original images)
     ├── index.root.old.html
     ├── mcuData.old.js
@@ -75,23 +89,23 @@ MCU-Tracker/
 
 ---
 
-## 🗺️ Movie Catalog Breakdown
+## 🗺️ Master Catalog Breakdown
 
-```
-THE INFINITY SAGA (23 films)
+```text
+THE INFINITY SAGA (23 films + 5 series seasons)
   ├── Phase 1 — Avengers Assembled (6 films)
-  ├── Phase 2 — Age of Miracles (6 films)
-  └── Phase 3 — The Infinity War (11 films)
+  ├── Phase 2 — Age of Miracles (6 films + Daredevil S1)
+  └── Phase 3 — The Infinity War (11 films + Daredevil S2, Punisher S1, Daredevil S3, Punisher S2)
 
 THE LEGACY ERA — FOUNDATIONS OF THE MULTIVERSE (20 films)
   ├── Spider-Man Series (5 films: Raimi Trilogy + The Amazing Spider-Man 1 & 2)
   ├── Fantastic Four (2 films: Story duology)
   └── X-Men Universe (13 films: X-Men, Wolverine Trilogy, Prequels, Deadpool 1 & 2, Logan, New Mutants)
 
-THE MULTIVERSE SAGA (17 films)
-  ├── Phase 4 — A New Universe (7 films)
-  ├── Phase 5 — The Multiverse Saga Begins (6 films)
-  └── Phase 6 — Climax of the Multiverse (4 films)
+THE MULTIVERSE SAGA (17 films + 7 series seasons)
+  ├── Phase 4 — A New Universe (7 films + Loki S1, WandaVision, Hawkeye, Moon Knight)
+  ├── Phase 5 — The Multiverse Saga Begins (6 films + Loki S2, Daredevil: Born Again S1)
+  └── Phase 6 — Climax of the Multiverse (4 films + Vision Quest)
 
 FUTURE FILMS — BEYOND THE MULTIVERSE (5 films)
   └── Upcoming Projects (Black Panther 3, Armor Wars, Blade, Shang-Chi 2, X-Men)
@@ -99,17 +113,19 @@ FUTURE FILMS — BEYOND THE MULTIVERSE (5 films)
 
 ---
 
-## ⚡ Tech Stack & Tools
+## ⚡ Tech Stack & Architecture
 
 | Layer | Technology | Details |
 | :--- | :--- | :--- |
-| **Frontend Core** | Vanilla JavaScript | ES6+ and ES Modules, zero compilation |
-| **Styling** | Tailwind CSS | Tailwind Play CDN with custom Marvel theme extensions |
+| **Frontend Core** | Vanilla JavaScript (ES6+) | Native browser execution, Zero-Build, no bundlers |
+| **Dataset** | `public/js/data.js` | Synchronous standalone master catalog (`window.mcuData`) |
+| **Styling** | Tailwind CSS CDN | Custom Marvel theme extensions (`marvel: #e23636`, `darkbg: #0f0f13`, `cardbg: #1a1a24`) |
 | **Typography** | Google Fonts | [Inter](https://fonts.google.com/specimen/Inter) (`wght@400;500;700;900`) |
 | **Icons** | Font Awesome Free 6.4.0 | SVG/Webfont CDN |
+| **PWA & Offline** | Service Worker & Manifest | Standalone display, offline app shell cache, instant loads |
 | **Auth & Database** | Google Firebase v10.12.2 | Modular SDK (`firebase-auth`, `firebase-firestore`) |
-| **Hosting & CDN** | Firebase Hosting | HTTP/2, global SSL, immutable asset caching |
-| **Assets** | WebP & SVG | Pillow-compressed posters and zero-dependency SVG fallbacks |
+| **Hosting & CDN** | Firebase Hosting | HTTP/2, global SSL, immutable asset caching headers |
+| **Assets** | WebP & Vector SVG | Optimized WebP posters and zero-dependency SVG fallbacks |
 
 ---
 
@@ -124,7 +140,8 @@ All user progress is stored under the `users` collection keyed by the authentica
   "progress": {
     "im1": true,
     "ih": false,
-    "sm02": true,
+    "s_dd": true,
+    "s_wv": true,
     "logan": true
   }
 }
@@ -187,11 +204,13 @@ firebase deploy --only hosting
 
 ## 💡 Configuration Guide
 
-- **Live Canonical Domain:** Defined in [`public/index.html`](public/index.html) under the `SITE_DOMAIN` meta and script constant (`https://mcu-tracker-4cfc3.web.app/`). If you attach a custom domain in Firebase Hosting, simply update this URL in `public/index.html`, `public/robots.txt`, and `public/sitemap.xml`.
-- **Firebase Credentials:** Configured directly in the ES module script in [`public/index.html`](public/index.html). Remember to authorize any custom domains in the **Firebase Console > Authentication > Settings > Authorized domains**.
+- **Live Canonical Domain:** Defined in [`public/index.html`](public/index.html) under the `SITE_DOMAIN` meta and script constant (`https://mcu-tracker-4cfc3.web.app/`).
+- **Firebase Credentials:** Configured directly in the ES module script in [`public/index.html`](public/index.html).
+- **Offline & Service Worker:** Cache versioning is defined in [`public/sw.js`](public/sw.js) via `CACHE_NAME`.
+- **PWA Configuration:** Web app manifest metadata and icons are configured in [`public/manifest.json`](public/manifest.json).
 
 ---
 
 ## 📄 License
 
-This project is open-source and intended for educational and personal entertainment purposes. All movie titles, character names, and poster artworks are trademarks and copyright of Marvel Studios, Sony Pictures, 20th Century Studios, and their respective owners.
+This project is open-source and intended for educational and personal entertainment purposes. All movie and series titles, character names, and poster artworks are trademarks and copyright of Marvel Studios, Sony Pictures, 20th Century Studios, and their respective owners.
