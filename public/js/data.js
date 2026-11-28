@@ -85,7 +85,7 @@ window.mcuData = [
             "title": "Thor: The Dark World",
             "year": "2013",
             "duration": "1h 52m",
-            "imdb": "6.8",
+            "imdb": "6.7",
             "poster": "images/thor-the-dark-world-2013.webp",
             "type": "movie"
           },
@@ -131,7 +131,7 @@ window.mcuData = [
             "title": "Ant-Man",
             "year": "2015",
             "duration": "1h 57m",
-            "imdb": "7.3",
+            "imdb": "7.2",
             "poster": "images/ant-man-2015.webp",
             "type": "movie"
           }
@@ -170,16 +170,6 @@ window.mcuData = [
             "type": "movie"
           },
           {
-            "id": "s_pun_s1",
-            "type": "series",
-            "badge": "Season 1 • 13 Eps",
-            "title": "The Punisher (Season 1)",
-            "year": "2017",
-            "duration": "11h 25m",
-            "imdb": "8.5",
-            "poster": "images/the-punisher-s1.webp"
-          },
-          {
             "id": "gotg2",
             "title": "Guardians of the Galaxy Vol. 2",
             "year": "2017",
@@ -205,6 +195,16 @@ window.mcuData = [
             "imdb": "7.9",
             "poster": "images/thor-ragnarok-2017.webp",
             "type": "movie"
+          },
+          {
+            "id": "s_pun_s1",
+            "type": "series",
+            "badge": "Season 1 • 13 Eps",
+            "title": "The Punisher (Season 1)",
+            "year": "2017",
+            "duration": "11h 25m",
+            "imdb": "8.5",
+            "poster": "images/the-punisher-s1.webp"
           },
           {
             "id": "bp1",
@@ -244,15 +244,6 @@ window.mcuData = [
             "type": "movie"
           },
           {
-            "id": "cm1",
-            "title": "Captain Marvel",
-            "year": "2019",
-            "duration": "2h 3m",
-            "imdb": "6.8",
-            "poster": "images/captain-marvel-2019.webp",
-            "type": "movie"
-          },
-          {
             "id": "s_pun_s2",
             "type": "series",
             "badge": "Season 2 • 13 Eps",
@@ -261,6 +252,15 @@ window.mcuData = [
             "duration": "11h 25m",
             "imdb": "8.4",
             "poster": "images/the-punisher-s2.webp"
+          },
+          {
+            "id": "cm1",
+            "title": "Captain Marvel",
+            "year": "2019",
+            "duration": "2h 3m",
+            "imdb": "6.7",
+            "poster": "images/captain-marvel-2019.webp",
+            "type": "movie"
           },
           {
             "id": "av4",
@@ -306,7 +306,7 @@ window.mcuData = [
             "title": "Spider-Man 2",
             "year": "2004",
             "duration": "2h 7m",
-            "imdb": "7.4",
+            "imdb": "7.5",
             "poster": "images/spider-man-2-2004.webp",
             "type": "movie"
           },
@@ -324,7 +324,7 @@ window.mcuData = [
             "title": "The Amazing Spider-Man",
             "year": "2012",
             "duration": "2h 16m",
-            "imdb": "6.9",
+            "imdb": "7.0",
             "poster": "images/the-amazing-spider-man-2012.webp",
             "type": "movie"
           },
@@ -372,7 +372,7 @@ window.mcuData = [
             "title": "X-Men",
             "year": "2000",
             "duration": "1h 44m",
-            "imdb": "7.3",
+            "imdb": "7.4",
             "poster": "images/x-men-2000.webp",
             "type": "movie"
           },
@@ -497,16 +497,6 @@ window.mcuData = [
         "title": "A New Universe",
         "movies": [
           {
-            "id": "s_loki_s1",
-            "type": "series",
-            "badge": "Season 1 • 6 Eps",
-            "title": "Loki (Season 1)",
-            "year": "2021",
-            "duration": "4h 50m",
-            "imdb": "8.2",
-            "poster": "images/loki-s1.webp"
-          },
-          {
             "id": "s_wv",
             "type": "series",
             "badge": "Miniseries • 9 Eps",
@@ -515,6 +505,16 @@ window.mcuData = [
             "duration": "5h 50m",
             "imdb": "7.9",
             "poster": "images/wandavision-s1.webp"
+          },
+          {
+            "id": "s_loki_s1",
+            "type": "series",
+            "badge": "Seasons 1–2 • 12 Eps",
+            "title": "Loki (Seasons 1–2)",
+            "year": "2021–2023",
+            "duration": "9h 50m",
+            "imdb": "8.2",
+            "poster": "images/loki-s1.webp"
           },
           {
             "id": "bw",
@@ -530,7 +530,7 @@ window.mcuData = [
             "title": "Shang-Chi and the Legend of the Ten Rings",
             "year": "2021",
             "duration": "2h 12m",
-            "imdb": "7.4",
+            "imdb": "7.3",
             "poster": "images/shang-chi-and-the-legend-of-the-ten-rings-2021.webp",
             "type": "movie"
           },
@@ -539,7 +539,7 @@ window.mcuData = [
             "title": "Eternals",
             "year": "2021",
             "duration": "2h 36m",
-            "imdb": "6.3",
+            "imdb": "6.2",
             "poster": "images/eternals-2021.webp",
             "type": "movie"
           },
@@ -559,7 +559,7 @@ window.mcuData = [
             "title": "Hawkeye",
             "year": "2021",
             "duration": "4h 40m",
-            "imdb": "7.5",
+            "imdb": "7.4",
             "poster": "images/hawkeye-s1.webp"
           },
           {
@@ -567,7 +567,7 @@ window.mcuData = [
             "title": "Doctor Strange in the Multiverse of Madness",
             "year": "2022",
             "duration": "2h 6m",
-            "imdb": "6.9",
+            "imdb": "6.8",
             "poster": "images/doctor-strange-in-the-multiverse-of-madness-2022.webp",
             "type": "movie"
           },
@@ -576,7 +576,7 @@ window.mcuData = [
             "title": "Thor: Love and Thunder",
             "year": "2022",
             "duration": "1h 59m",
-            "imdb": "6.2",
+            "imdb": "6.1",
             "poster": "images/thor-love-and-thunder-2022.webp",
             "type": "movie"
           },
@@ -633,21 +633,11 @@ window.mcuData = [
             "type": "movie"
           },
           {
-            "id": "s_loki_s2",
-            "type": "series",
-            "badge": "Season 2 • 6 Eps",
-            "title": "Loki (Season 2)",
-            "year": "2023",
-            "duration": "5h 0m",
-            "imdb": "8.2",
-            "poster": "images/loki-s2.webp"
-          },
-          {
             "id": "dw",
             "title": "Deadpool & Wolverine",
             "year": "2024",
             "duration": "2h 8m",
-            "imdb": "8.0",
+            "imdb": "7.5",
             "poster": "images/deadpool-and-wolverine-2024.webp",
             "type": "movie"
           },
@@ -695,6 +685,16 @@ window.mcuData = [
             "type": "movie"
           },
           {
+            "id": "s_ddba_s2",
+            "type": "series",
+            "badge": "TV Series",
+            "title": "Daredevil: Born Again (Season 2)",
+            "year": "2026",
+            "duration": "6h 29m",
+            "imdb": "8.5",
+            "poster": "images/daredevil-born-again-s2.webp"
+          },
+          {
             "id": "sm4",
             "title": "Spider-Man: Brand New Day",
             "year": "2026",
@@ -706,11 +706,11 @@ window.mcuData = [
           {
             "id": "s_vq",
             "type": "series",
-            "badge": "Season 1 • TBD",
+            "badge": "Season 1 • 8 Eps",
             "title": "Vision Quest",
             "year": "2026",
-            "duration": "TBD",
-            "imdb": "N/A",
+            "duration": "7h 8m",
+            "imdb": "7.8",
             "poster": "images/vision-quest-s1.webp"
           },
           {

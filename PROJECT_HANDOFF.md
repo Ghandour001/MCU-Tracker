@@ -1,9 +1,9 @@
 # MCU Universe Tracker — Project Handoff Document
 
-> **Document Version:** 1.0.0  
+> **Document Version:** 2.1.0 (Updated November 28, 2026)  
 > **Workspace Path:** `c:\D Folder\Mohamed\Projects\MCU Tracker`  
 > **Target Audience:** Incoming AI Assistants & Developers (Zero Prior Knowledge Required)  
-> **Primary Technology:** Vanilla JavaScript (ES6+), HTML5, Tailwind CSS, Google Firebase v10.12.2 (Auth & Cloud Firestore), Firebase Hosting  
+> **Primary Technology:** Vanilla JavaScript (ES6+), HTML5, Tailwind CSS, Google Firebase v10.12.2 (Auth & Cloud Firestore), Service Worker (PWA), Firebase Hosting  
 > **Live Production URL:** [https://mcu-tracker-4cfc3.web.app/](https://mcu-tracker-4cfc3.web.app/)  
 > **GitHub Repository:** [https://github.com/Ghandour001/MCU-Tracker.git](https://github.com/Ghandour001/MCU-Tracker.git)
 
@@ -12,45 +12,56 @@
 ## 1. Project Overview
 
 ### 1.1 What the Project Is & Purpose
-**MCU Universe Tracker** is a zero-build, responsive web application designed as an interactive checklist and watch-time monitor for fans and completionists following the Marvel Cinematic Universe (MCU) and related legacy Marvel cinematic franchises.
+**MCU Universe Tracker** is a zero-build, responsive Progressive Web Application (PWA) designed as an interactive checklist, search engine, and watch-time monitor for fans and completionists following the Marvel Cinematic Universe (MCU) and related legacy Marvel cinematic franchises.
 
 The application allows users to:
-1. Browse a comprehensive catalogue of 65 Marvel movies organized by Saga and Phase/Group.
-2. Track watch progress with real-time percentage indicators and visual card checkmarks.
-3. Automatically calculate total watch time (hours and minutes) accumulated versus total released saga duration, automatically omitting unreleased or unannounced ("TBD") films.
-4. Seamlessly use the app offline or as a guest using browser `localStorage`.
-5. Synchronize their watch checklist to Google Cloud Firestore with 1-click Google Sign-In, using a non-destructive smart union merge algorithm that guarantees guest progress is never overwritten or lost.
+1. Browse a comprehensive, chronological catalogue of **77 Marvel titles** (65 feature films + 12 essential television series entries) organized by Saga and Phase/Group.
+2. Filter the catalogue dynamically across media types (**All**, **Movies**, **Series**) and watch statuses (**All Status**, **Unwatched**, **Watched**).
+3. Search instantly across titles and release years with real-time DOM filtering and keyboard shortcuts (`/` to focus, `Escape` to clear).
+4. Track watch progress with real-time completion percentages, visual card checkmarks, and dynamically scoped runtime calculations (`Xh Ym watched of Zh Zm`), automatically omitting unreleased or unannounced ("TBD") titles.
+5. Manage data backup and restore via a dedicated **Data Management Modal**, supporting timestamped JSON exports, non-destructive JSON backup imports, and double-confirmation progress resets.
+6. Seamlessly run as an installable, offline-capable Progressive Web App (PWA) powered by a customized Service Worker and web manifest.
+7. Operate immediately in guest mode via browser `localStorage` (`mcu_tracker_progress`) or synchronize across devices to Google Cloud Firestore with 1-click Google Sign-In (`signInWithPopup`), using a non-destructive smart union merge algorithm that guarantees progress is never overwritten or lost.
 
 ### 1.2 Target Users
-- Marvel fans conducting comprehensive rewatches or preparing for new cinematic releases.
-- Film enthusiasts tracking total hours invested across the Multiverse.
-- Casual moviegoers wanting a clean, fast, ad-free reference checklist without account creation barriers.
+- Marvel fans conducting comprehensive rewatches or preparing for upcoming cinema and streaming releases.
+- Film and television enthusiasts tracking total hours invested across the Multiverse.
+- Casual viewers wanting an ad-free, blazing-fast reference checklist without forced account creation.
 
 ### 1.3 Key Features
-- **Curated 65-Film Multiverse Catalogue:** Divided into 4 Sagas and 8 Phases/Groups spanning the MCU Infinity Saga, Legacy Era (Raimi/Webb Spider-Man, Story Fantastic Four, Fox X-Men/Deadpool/Wolverine), Multiverse Saga, and upcoming Future Films.
-- **Dual-Layer Persistence & Smart Merge:** Operates immediately in guest mode via `localStorage` (`mcu_tracker_progress`). When a user signs in via Google (`signInWithPopup`), local progress and Firestore cloud document progress (`users/{userId}`) are union-merged non-destructively.
-- **Dynamic Watch Time Calculator:** Real-time duration parser that aggregates viewing minutes (`parseDuration`) and formats them into readable strings (`formatMinutes`), ignoring unreleased films.
-- **Zero-Build & Extreme Performance:** Zero compilation, bundling, or npm dependencies required for running or deploying. All posters are local, Pillow-compressed WebP images (<80KB each) with lazy loading (`loading="lazy"`), explicit aspect ratios (2:3), and immutable HTTP caching headers.
-- **Ad-Blocker & Offline Resilience:** Employs a self-contained SVG fallback (`placeholder.svg`) for unreleased titles and network image failures, avoiding third-party placeholder services blocked by ad-blockers.
-- **Toast Notification Alert System:** Non-blocking floating toast notification alerting users when cloud synchronization fails while keeping local updates intact.
-- **SEO & Web Standards Compliant:** Pre-rendered static semantic introductory HTML, Open Graph, Twitter Cards, JSON-LD `WebApplication` schema, `robots.txt`, XML sitemap (`sitemap.xml`), and custom 404 page (`404.html` - *"Lost in the Multiverse"*).
+- **Curated 77-Title Multiverse Catalogue:** Divided into 4 Sagas and 8 Phases/Groups spanning the Infinity Saga, Legacy Era (Raimi/Webb *Spider-Man*, classic *Fantastic Four*, Fox *X-Men*/*Deadpool*/*Wolverine*), Multiverse Saga, and announced Future Films.
+- **Chronological Television Series Interleaving:** Essential Marvel Television and Disney+ series seasons (*Daredevil* S1–S3, *The Punisher* S1–S2, *WandaVision*, *Loki* Seasons 1–2, *Hawkeye*, *Moon Knight*, *Daredevil: Born Again* S1–S2, and *Vision Quest*) are placed exactly where they occur in the timeline, with *Loki* (Seasons 1–2) unified as a single 12-episode arc in Phase 4.
+- **Media Type Tab Navigation with Scoped Statistics:** Dedicated tabs for **All (77)**, **Movies (65)**, and **Series (12)** with persistent selection in `localStorage`. Completion percentages, progress bar width, and watch times recalculate dynamically to match the active tab. Empty groups or sagas automatically hide when filtered.
+- **Instant Search & Status Filters:** Substring search on title and year with `/` hotkey, quick status pills (**All Status**, **Unwatched**, **Watched**), and an empty state card with a 1-click **Reset Filters** button.
+- **Data Management & Backup Modal:** 
+  - **Export JSON Backup:** Downloads timestamped watch state (`mcu-tracker-backup-YYYY-MM-DD.json`).
+  - **Import JSON Backup:** Non-destructively merges uploaded JSON data with current local and cloud progress.
+  - **Double-Confirmation Reset:** 2-step button with a 4-second safety countdown (`Click again to confirm reset`).
+- **Progressive Web App (PWA) & Service Worker:** Standalone display support via `manifest.json`. `sw.js` caches static assets and posters (cache-first) while network-fetching core logic (network-first), explicitly bypassing Firebase Auth and Firestore network requests.
+- **Dual-Layer Persistence & Smart Merge:** Works offline or as guest in `localStorage` (`mcu_tracker_progress`). When signing in with Google, guest progress and Firestore cloud documents (`users/{userId}`) are union-merged non-destructively.
+- **Multi-Tone Toast Notification System:** Non-blocking floating alerts for errors (red Marvel accent), backup successes (emerald accent), and status notices (slate accent).
+- **Zero-Build Architecture & Performance:** No bundlers, compilers, or npm scripts required. Local Pillow-compressed WebP posters (<80KB each) with lazy loading (`loading="lazy"`), explicit 2:3 aspect ratios, and immutable HTTP caching headers.
+- **SEO & Web Standards Compliant:** Pre-rendered static semantic intro, Open Graph, Twitter Cards, JSON-LD `WebApplication` schema, `robots.txt`, XML sitemap (`sitemap.xml`), and custom 404 page (`404.html` - *"Lost in the Multiverse"*).
 
 ### 1.4 Current State
-- **Working:** 
-  - Complete catalogue rendering of all 65 movies.
-  - LocalStorage toggle, card selection animations, checkmark overlays.
-  - Overall progress calculation, group progress counters (`X / Y Watched`), and runtime counters.
+- **Working & Production Ready:** 
+  - Complete catalogue rendering of 77 items across 4 sagas from `public/js/data.js`.
+  - Media tabs (**All**, **Movies**, **Series**) with persistent local storage and dynamically scoped statistics.
+  - Instant search input with `/` shortcut and status filter pills.
+  - Data management modal: JSON export, non-destructive JSON import, and 2-step safety reset.
+  - PWA web app manifest and Service Worker (`sw.js`) with cache-first poster caching and cloud API bypass.
   - Google Authentication via popup (`signInWithPopup`) and Cloud Firestore synchronization.
-  - Non-destructive union merge between guest state and cloud state.
-  - Dark-mode responsive styling across desktop, tablet, and mobile browsers.
-  - Fallback error handling for image loading.
-  - Firebase Hosting and Firestore security rules deployed and active.
+  - Non-destructive union merge between guest state, imported state, and cloud state.
+  - Multi-type toast alerts (`showToast`).
+  - Dark-mode responsive styling across mobile, tablet, and desktop.
+  - All 71 titles with configured posters have verified local WebP files on disk (including `daredevil-born-again-s2.webp`); 6 future titles (`av6`, `bp3`, `aw`, `bl`, `sc2`, `xm`) have empty poster paths and fall back cleanly to `placeholder.svg` (77 titles total; ~227.3 hours of released/scheduled runtime).
+  - Firebase Hosting (last deployed 2026-11-19 per `.firebase/hosting.cHVibGlj.cache`) and Firestore security rules active in production.
 - **Partially Done / Future Scope:**
-  - Search and filter bar (e.g., search by title, filter unwatched/watched, sort by release year or IMDb rating).
-  - PWA capabilities (Service Worker and `manifest.json` for home-screen installation and full offline caching).
-  - Expansion to Marvel television series (Disney+ MCU series like *WandaVision*, *Loki*, *Daredevil: Born Again*).
+  - **Git Repo Sync Pending:** Local working tree contains uncommitted edits (`public/js/data.js`, `public/sw.js`, `README.md`, `PROJECT_HANDOFF.md`) and untracked `public/images/daredevil-born-again-s2.webp` that need to be staged and committed.
+  - Additional Marvel series (e.g., *Jessica Jones*, *Luke Cage*, *Agatha All Along*, *Ironheart*, *What If...?*) can be incorporated using the established `type: "series"` pattern.
+  - Optional friend list comparison or social sharing.
 - **Broken / Missing:**
-  - None in core functionality. The app is fully operational in production.
+  - None in runtime functionality (local and hosted app are operational). Note minor housekeeping debt: `public/images/loki-s2.webp` remains unreferenced on disk after merging *Loki* Seasons 1–2 into a single entry.
 
 ---
 
@@ -62,18 +73,20 @@ The project strictly follows a **Zero-Build Architecture**: there is no Node.js 
 | Layer | Technology | Version | Delivery Method | Role |
 | :--- | :--- | :--- | :--- | :--- |
 | **Markup & Semantics** | HTML5 | Living Standard | Native | Application layout, SEO metadata, JSON-LD schema |
-| **Logic & Scripting** | Vanilla JavaScript | ES6+ / ES Modules | Native Browser | DOM manipulation, state management, duration math, Firebase client |
+| **Dataset** | Vanilla JavaScript | ES6+ | Native Script (`public/js/data.js`) | Synchronous master catalog (`window.mcuData`) |
+| **Logic & Scripting** | Vanilla JavaScript | ES6+ / ES Modules | Native Browser | DOM filtering, state management, duration math, Firebase client |
+| **PWA & Caching** | Service Worker & Manifest | Cache API / Manifest v1 | Native Browser (`sw.js`, `manifest.json`) | App shell caching, offline poster caching, standalone mobile installation |
 | **CSS Framework** | Tailwind CSS | Latest (Play CDN) | CDN (`https://cdn.tailwindcss.com`) | Utility-first styling with custom theme color configuration |
-| **Icons** | Font Awesome Free | 6.4.0 | CDN (`cdnjs.cloudflare.com`) | UI icons (Google logo, checkmarks, clocks, stars, spinners) |
-| **Typography** | Google Fonts (Inter) | `400, 500, 600, 700, 900` | CDN (`fonts.googleapis.com`) | Primary sans-serif font family |
+| **Icons** | Font Awesome Free | 6.4.0 | CDN (`cdnjs.cloudflare.com`) | UI icons (Google logo, checkmarks, clocks, stars, sliders, trash, spinners) |
+| **Typography** | Google Fonts (Inter) | `400, 500, 700, 900` | CDN (`fonts.googleapis.com`) | Primary sans-serif font family |
 | **Auth & Database** | Firebase Modular SDK | **10.12.2** | ESM CDN (`https://www.gstatic.com/firebasejs/10.12.2/`) | Google Authentication & Cloud Firestore client SDK |
 | **Asset Formats** | WebP & SVG | WebP / SVG 1.1 | Local static files | Optimized posters (<80KB) and vector icons/placeholders |
 
 ### 2.2 Installed Local Tools & Development Environment
 The following tooling is installed and verified in this development environment:
-- **Node.js:** `v24.18.0` (can be used for local static server e.g. `npx serve`)
+- **Node.js:** `v24.18.0` (used for local static server e.g. `npx serve`)
 - **npm:** `11.16.0`
-- **Python:** `3.14.6` (used for `python -m http.server` and image processing)
+- **Python:** `3.14.6` (used for `python -m http.server` and offline asset conversions)
 - **Firebase CLI:** `15.34.1` (`firebase-tools` for hosting and rule deployments)
 - **Git:** `2.54.0.windows.1`
 - **Pillow (Python PIL):** Used offline during development to convert raw JPEG assets in `_backup/images-original/` into optimized WebP posters in `public/images/`.
@@ -87,7 +100,7 @@ The following tooling is installed and verified in this development environment:
    - Used for storing user checklists under collection `users` with document ID equal to the Firebase Auth `UID`.
 3. **Google Firebase Hosting:**
    - Global CDN hosting with HTTP/2 and automated SSL certificates.
-   - Provides immutable asset caching (`Cache-Control: public, max-age=31536000, immutable` for `/images/**`).
+   - Provides immutable asset caching (`Cache-Control: public, max-age=31536000, immutable` for `/images/**`), no-cache for `/sw.js`, and hourly revalidation for `/js/**`.
 4. **Google Search Console & Schema.org:**
    - Site verification code: `w0baCh4EZOnmIfUu3CQuF94ruSnikbnTDSXwuygHmb4`.
    - Structured JSON-LD metadata for `WebApplication`.
@@ -102,24 +115,29 @@ Below is the complete project tree (excluding `.git`, local caches, and scratch 
 MCU-Tracker/
 ├── .firebaserc                     # Firebase CLI project alias mapping
 ├── .gitignore                      # Git ignore file for logs, build files, and local caches
-├── firebase.json                   # Firebase Hosting headers, cache control, and Firestore rules config
+├── firebase.json                   # Firebase Hosting headers, caching rules, and Firestore configuration
 ├── firestore.rules                 # Cloud Firestore declarative security rules
+├── PROJECT_HANDOFF.md              # Comprehensive master handoff document
 ├── README.md                       # High-level overview and developer documentation
 ├── .firebase/
 │   └── hosting.cHVibGlj.cache      # Internal Firebase CLI deployment cache
 ├── public/                         # Public web root directory deployed to Firebase Hosting
 │   ├── 404.html                    # Dark-themed Marvel 404 page ("Lost in the Multiverse")
-│   ├── index.html                  # Single-Page Application (HTML, Tailwind config, dataset, logic)
+│   ├── index.html                  # Single-Page Application (HTML + Tailwind + Firebase)
+│   ├── manifest.json               # Progressive Web App (PWA) web manifest
+│   ├── sw.js                       # Service Worker for offline shell and image caching
 │   ├── robots.txt                  # Search engine crawler permissions pointing to sitemap
-│   ├── sitemap.xml                 # XML sitemap specifying canonical URL and last modified date
+│   ├── sitemap.xml                 # XML sitemap specifying canonical URL and lastmod timestamps
 │   ├── assets/
-│   │   └── icons8-avengers.svg     # Avengers emblem SVG icon (site favicon and social share preview)
-│   └── images/
-│       ├── placeholder.svg         # Self-contained SVG clapperboard fallback for unreleased/missing posters
-│       └── *.webp                  # 59 Pillow-compressed movie posters (400x600, <80KB each)
+│   │   └── icons8-avengers.svg     # Avengers SVG favicon & PWA app icon
+│   ├── images/
+│   │   ├── placeholder.svg         # Self-contained SVG clapperboard fallback for unreleased/missing posters
+│   │   └── *.webp                  # 72 local WebP files on disk (71 active posters + 1 unused legacy loki-s2.webp)
+│   └── js/
+│       └── data.js                 # Standalone master dataset for 77 Marvel titles (window.mcuData)
 └── _backup/                        # Historical development reference and raw asset archive
-    ├── index.root.old.html         # Early monolithic prototype before refactor
-    ├── mcuData.old.js              # Original raw array before saga groupings and Legacy Era additions
+    ├── index.root.old.html         # Early monolithic prototype before modular refactor
+    ├── mcuData.old.js              # Original raw array before saga groupings and series additions
     └── images-original/            # 62 original uncompressed JPEG/JPG source movie posters
 ```
 
@@ -127,16 +145,20 @@ MCU-Tracker/
 
 - **`.firebaserc`**: Stores Firebase project aliases (`default: "mcu-tracker-4cfc3"`).
 - **`.gitignore`**: Excludes system logs, Firebase debug logs, `node_modules`, `.env`, and local caches from version control.
-- **`firebase.json`**: Configures Firebase deployment parameters; maps `public` as web root, sets 1-year immutable caching on `/images/**`, and references `firestore.rules`.
+- **`firebase.json`**: Configures Firebase deployment parameters; maps `public` as web root, sets 1-year immutable caching on `/images/**`, `no-cache` on `/sw.js`, 1-hour caching on `/js/**`, and references `firestore.rules`.
 - **`firestore.rules`**: Production security rules enforcing that users can only read and write their own document in `/users/{userId}` where `request.auth.uid == userId`.
-- **`README.md`**: Project documentation covering features, architecture, catalogue overview, run commands, and security schema.
+- **`PROJECT_HANDOFF.md`**: Complete, standalone project documentation and architectural specifications for incoming developers and AI assistants.
+- **`README.md`**: Comprehensive project documentation covering features, architecture, catalogue overview, run commands, and security schema.
 - **`public/404.html`**: Themed fallback page for invalid URLs featuring Marvel styling, an error badge, and a return button.
-- **`public/index.html`**: The complete single-page application containing head metadata, static SEO content, the 65-movie dataset, UI rendering loops, progress calculations, and Firebase Auth/Firestore synchronization.
+- **`public/index.html`**: The main application view containing head metadata, static SEO content, filter/search controls, data management modal, rendering loops, duration math, and Firebase integration.
+- **`public/manifest.json`**: PWA manifest declaring application name, start URL (`/`), standalone display mode, background color (`#0f0f13`), theme color (`#e23636`), and icon definitions.
+- **`public/sw.js`**: Service Worker implementation handling asset pre-caching, cache-first poster serving with SVG fallback, network-first logic fetching, and explicit cloud API bypass.
 - **`public/robots.txt`**: Standard robots instruction allowing all crawlers access to `/` and referencing the canonical `sitemap.xml`.
 - **`public/sitemap.xml`**: XML document listing canonical URL `https://mcu-tracker-4cfc3.web.app/` with weekly change frequency and priority 1.0.
-- **`public/assets/icons8-avengers.svg`**: Vector graphic of the Avengers "A" insignia used as favicon and Open Graph preview image.
+- **`public/assets/icons8-avengers.svg`**: Vector graphic of the Avengers "A" insignia used as favicon and PWA app icon.
 - **`public/images/placeholder.svg`**: Standalone vector graphic of a Marvel-red clapperboard displaying *"Poster coming soon"*, used when movie artwork is unavailable.
-- **`public/images/*.webp` (59 files)**: Optimized posters for released and officially previewed Marvel titles.
+- **`public/images/*.webp` (72 files on disk)**: Optimized posters for released and officially previewed Marvel movies and series (71 actively referenced in `data.js`, including untracked `daredevil-born-again-s2.webp`, plus 1 unused legacy `loki-s2.webp`).
+- **`public/js/data.js`**: Synchronous JavaScript file declaring `window.mcuData` containing the complete 77-title dataset with metadata (`id`, `title`, `year`, `duration`, `imdb`, `poster`, `type`, `badge`).
 - **`_backup/index.root.old.html`**: Archive of the initial codebase featuring legacy Wikipedia image hotlinks and unstable Firebase SDK imports.
 - **`_backup/mcuData.old.js`**: Archive of the original 27-movie MCU dataset before catalogue restructuring into 4 sagas.
 - **`_backup/images-original/*.jpg`**: Original uncompressed poster files retained for future asset regeneration.
@@ -147,120 +169,126 @@ MCU-Tracker/
 
 > [!NOTE]
 > **Clarification regarding Prompt Template Placeholders:**  
-> This repository is a client-side static web application with Google Firebase cloud synchronization. It does **not** contain a Telegram bot, Python monitor, Playwright reserver, or SQLite database. Any reference to those technologies in earlier prompt templates originates from a different project. The true architecture is detailed below.
+> This repository is a client-side Progressive Web Application (PWA) with Cloud Firestore cloud synchronization. It does **not** contain a Telegram bot, Python monitor, Playwright reserver, or SQLite database. Any reference to those technologies in earlier prompt templates originates from a different project. The true architecture is detailed below.
 
 ### 4.1 System Component Diagram
 
 ```mermaid
 flowchart TD
-    User["User Browser / Client"]
-    LocalStorage[("Browser LocalStorage\n(Key: 'mcu_tracker_progress')")]
-    FirebaseCDN["Firebase Hosting CDN\n(Static Assets & WebP Images)"]
+    User["User Browser / Mobile PWA"]
+    ServiceWorker["Service Worker (sw.js)\n- Cache-First (Images/Assets)\n- Network-First (App Shell/JS)\n- Bypass (Firebase/Google APIs)"]
+    LocalStorage[("Browser LocalStorage\n- 'mcu_tracker_progress'\n- 'mcu_tracker_media_tab'")]
+    DataJS["Master Dataset (public/js/data.js)\nwindow.mcuData (77 Titles)"]
+    DataModal["Data Management Modal\n- JSON Export\n- JSON Import (Union Merge)\n- Double-Confirm Reset"]
+    FirebaseCDN["Firebase Hosting CDN\n(Static Assets, WebP, SW, Manifest)"]
     FirebaseAuth["Google Firebase Auth\n(GoogleAuthProvider & signInWithPopup)"]
     Firestore[("Google Cloud Firestore\nDocument: users/{userId}")]
 
-    User -->|"1. Requests static assets"| FirebaseCDN
-    FirebaseCDN -->|"2. Returns HTML, SVG, WebP"| User
-    User -->|"3. Loads guest checklist"| LocalStorage
-    LocalStorage -->|"4. Hydrates UI State"| User
-    User -->|"5. Clicks Sign In"| FirebaseAuth
-    FirebaseAuth -->|"6. Returns Auth Credential & UID"| User
-    User -->|"7. Fetches remote progress"| Firestore
-    User -->|"8. Non-Destructive Union Merge"| User
-    User -->|"9. Writes merged progress"| Firestore
-    User -->|"10. Caches merged progress"| LocalStorage
-    User -->|"11. Toggle Movie Card"| LocalStorage
-    User -.->|"12. Real-time background sync (if authenticated)"| Firestore
+    User -->|"1. Requests static assets"| ServiceWorker
+    ServiceWorker -->|"2. Serves cached shell or fetches"| FirebaseCDN
+    User -->|"3. Loads data.js into window.mcuData"| DataJS
+    User -->|"4. Hydrates guest state & media tab"| LocalStorage
+    User -->|"5. Search & Status Filtering"| User
+    User -->|"6. Backup / Restore / Reset"| DataModal
+    User -->|"7. Clicks Sign In"| FirebaseAuth
+    FirebaseAuth -->|"8. Returns Auth Credential & UID"| User
+    User -->|"9. Fetches remote progress"| Firestore
+    User -->|"10. Non-Destructive Union Merge"| User
+    User -->|"11. Writes merged progress"| Firestore
+    User -->|"12. Caches merged progress"| LocalStorage
+    User -->|"13. Toggle Card"| LocalStorage
+    User -.->|"14. Real-time background sync (syncToCloud)"| Firestore
 ```
 
 ### 4.2 Script Execution & Lifecycle Stages
 
-`public/index.html` employs a two-stage script lifecycle to ensure fast initial page load and graceful degradation:
+`public/index.html` employs a clean three-stage architecture:
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Browser
-    participant S1 as Script 1 (Standard JS)
+    participant SW as Service Worker (sw.js)
+    participant S1 as Stage 1 (public/js/data.js)
+    participant S2 as Stage 2 (Core UI & State Script)
     participant DOM as HTML DOM
     participant LS as LocalStorage
-    participant S2 as Script 2 (ES Module)
-    participant FB as Firebase Auth & Firestore
+    participant S3 as Stage 3 (Firebase ES Module)
+    participant FB as Cloud Firestore & Auth
 
-    Browser->>S1: Executes synchronous script
-    S1->>S1: Initializes mcuData (65 movies)
-    S1->>S1: Calculates totalMovies (65) & totalSagaMinutes
-    S1->>LS: loadProgress() retrieves 'mcu_tracker_progress'
-    S1->>DOM: renderUI() builds movie cards, posters, checkmarks
-    S1->>DOM: updateUIState() updates percentage, counts, watch time
-    S1->>DOM: Hides #loading-state, shows #movies-container
+    Browser->>SW: Registers sw.js on window 'load'
+    Browser->>S1: Synchronously loads data.js
+    S1->>S1: Populates window.mcuData (77 titles)
     
-    Browser->>S2: Executes deferred ES Module script
-    S2->>FB: initializeApp(firebaseConfig)
-    S2->>FB: Attaches onAuthStateChanged listener
-    S2->>S1: Wraps window.toggleMovie with Firestore setDoc
+    Browser->>S2: Synchronously executes core script
+    S2->>LS: loadProgress() retrieves 'mcu_tracker_progress'
+    S2->>DOM: renderUI() builds all 77 title cards, badges, spinners
+    S2->>DOM: applyTabStyles() & applyStatusStyles()
+    S2->>DOM: updateUIState() computes scoped percentages, counts, watch times
+    S2->>DOM: filterUI() filters by media tab, status, and search query
+    S2->>DOM: setupEventListeners() binds search, tabs, shortcuts, modal
+    
+    Browser->>S3: Executes deferred Firebase ES Module
+    S3->>FB: initializeApp(firebaseConfig)
+    S3->>S3: Defines window.syncToCloud()
+    S3->>S2: Decorates window.toggleMovie with window.syncToCloud()
+    S3->>FB: onAuthStateChanged listener triggers
     
     opt When User Signs In
-        S2->>FB: signInWithPopup(auth, provider)
-        FB-->>S2: user credentials (UID, displayName)
-        S2->>FB: getDoc(users/{uid})
-        S2->>S2: Performs non-destructive union merge
-        S2->>FB: setDoc(users/{uid}, mergedProgress)
-        S2->>LS: Saves mergedProgress to local storage
-        S2->>DOM: Updates UI and changes #auth-btn text
+        S3->>FB: signInWithPopup(auth, provider)
+        FB-->>S3: user credentials (UID, displayName)
+        S3->>FB: getDoc(users/{uid})
+        S3->>S3: Non-destructive union merge (local + cloud)
+        S3->>FB: setDoc(users/{uid}, mergedProgress)
+        S3->>LS: Updates local storage
+        S3->>DOM: updateUIState() & filterUI()
     end
 ```
 
 ### 4.3 Data Models & Schemas
 
-#### 1. In-Memory Movie Object (`mcuData`)
-The catalog is defined as an array of Saga objects:
+#### 1. In-Memory Title Object (`public/js/data.js`)
 ```typescript
-interface Movie {
-  id: string;          // Unique slug e.g. "im1", "sm02", "av5"
-  title: string;       // Display title e.g. "Iron Man"
-  year: string;        // Release year e.g. "2008" or "TBD"
-  duration: string;    // Runtime e.g. "2h 6m" or "TBD"
-  imdb: string;        // Rating e.g. "7.9" or "N/A"
+interface MarvelTitle {
+  id: string;          // Unique slug e.g. "im1", "s_dd_s1", "s_wv", "s_loki_s1", "av5"
+  title: string;       // Display title e.g. "Iron Man", "Daredevil (Season 1)"
+  year: string;        // Release year e.g. "2008", "2021–2023", "2026", or "TBD"
+  duration: string;    // Runtime e.g. "2h 6m", "11h 22m", or "TBD"
+  imdb: string;        // Rating e.g. "7.9", "8.6", or "N/A"
   poster: string;      // Relative path e.g. "images/iron-man-2008.webp" or ""
+  type: "movie" | "series"; // Media classification
+  badge?: string;      // Optional overlay badge e.g. "Season 1 • 13 Eps", "Miniseries • 9 Eps", "TV Series"
 }
 
-interface MovieGroup {
-  phase: string;       // Group label e.g. "Phase 1", "Spider-Man Series"
-  title: string;       // Subtitle e.g. "Avengers Assembled", "Classic & Amazing"
-  movies: Movie[];
+interface TitleGroup {
+  phase: string;       // Group label e.g. "Phase 1", "Phase 2", "Spider-Man Series"
+  title: string;       // Subtitle e.g. "Avengers Assembled", "Age of Miracles"
+  movies: MarvelTitle[];
 }
 
 interface Saga {
   saga: string;        // Saga title e.g. "The Infinity Saga"
-  subtitle: string;    // Optional subtitle e.g. "Foundations of the Multiverse"
-  groups: MovieGroup[];
+  subtitle: string;    // Subtitle e.g. "Phase 1 to Phase 3 (2008 - 2019)"
+  groups: TitleGroup[];
 }
 ```
 
-#### 2. Local Storage Schema
-- **Key:** `'mcu_tracker_progress'`
-- **Type:** Stringified JSON object
-- **Format:**
-  ```json
-  {
-    "im1": true,
-    "ih": false,
-    "sm02": true,
-    "av5": false
-  }
-  ```
+#### 2. Local Storage Schemas
+- **Watch Progress:** Key `'mcu_tracker_progress'` -> JSON object `{ [id: string]: boolean }`
+- **Active Media Tab:** Key `'mcu_tracker_media_tab'` -> String `'all' | 'movies' | 'series'`
 
 #### 3. Cloud Firestore Schema
-- **Path:** `users/{userId}`
-- **Security Rule:** Enforced ownership (`request.auth.uid == userId`)
+- **Collection:** `users`
+- **Document Path:** `users/{userId}` (where `userId` == `request.auth.uid`)
 - **Document Payload:**
   ```json
   {
     "progress": {
       "im1": true,
       "ih": false,
-      "sm02": true,
+      "s_dd_s1": true,
+      "s_wv": true,
+      "s_loki_s1": true,
       "logan": true
     }
   }
@@ -270,120 +298,188 @@ interface Saga {
 
 ## 5. Key Code Details
 
-### 5.1 Movie Duration Parser & Formatter (`public/index.html`)
+### 5.1 Service Worker Caching Strategy (`public/sw.js`)
 
-`parseDuration` extracts hours and minutes using regular expressions. It specifically treats unreleased movies marked with `"TBD"` or empty strings as `null`, ensuring they are excluded from the total minute calculation:
-
-```javascript
-// Lines 768-775
-function parseDuration(durationStr) {
-    if (!durationStr || durationStr === "TBD") return null;
-    const hMatch = durationStr.match(/(\d+)h/);
-    const mMatch = durationStr.match(/(\d+)m/);
-    const hours = hMatch ? parseInt(hMatch[1], 10) : 0;
-    const mins = mMatch ? parseInt(mMatch[1], 10) : 0;
-    return hours * 60 + mins;
-}
-
-// Lines 777-781
-function formatMinutes(totalMins) {
-    const h = Math.floor(totalMins / 60);
-    const m = totalMins % 60;
-    return m ? `${h}h ${m}m` : `${h}h`;
-}
-```
-
-### 5.2 Dynamic UI Rendering (`renderUI`)
-- **Lines 824-933:** Traverses `mcuData`, creating semantic `<section>` and grid containers (`grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5`).
-- **Image Fallback Strategy:** If `movie.poster` is empty, it assigns `images/placeholder.svg`. Furthermore, an `onerror` handler protects against failed loads:
-  ```html
-  <img src="${imageSrc}" 
-       loading="lazy" 
-       width="400" 
-       height="600" 
-       onerror="this.onerror=null; this.src='images/placeholder.svg';" 
-       onload="document.getElementById('spinner-${movie.id}').style.display='none'" 
-       alt="${movie.title} poster" 
-       class="poster-image w-full h-full object-cover opacity-80 group-hover:opacity-100 z-10 relative" 
-       id="img-${movie.id}">
-  ```
-
-### 5.3 UI State Updates & Runtime Aggregation (`updateUIState`)
-- **Lines 943-1003:** Iterates over all movie cards to apply active styles:
-  - Adds `border-marvel`, removes `border-gray-800`.
-  - Removes `opacity-0`, adds `opacity-100` to overlay.
-  - Transforms checkmark icon from `scale-50` to `scale-100`.
-  - Aggregates `totalWatched` and `watchedMinutes`.
-  - Computes overall percentage: `Math.round((totalWatched / totalMovies) * 100)`.
-  - Updates progress bar width: `style.width = '${progressPercent}%'`.
-  - Updates runtime badge: `${formatMinutes(watchedMinutes)} watched of ${formatMinutes(totalSagaMinutes)}`.
-
-### 5.4 Smart Non-Destructive Cloud Merge Algorithm (`public/index.html`)
-
-When a user logs in, the app must not overwrite the cloud with guest progress (which might be empty), nor overwrite local guest work with outdated cloud data. It executes a mathematical union:
+`sw.js` enforces a dual caching strategy while explicitly protecting Firebase authentication and Firestore sync traffic from interception:
 
 ```javascript
-// Lines 1084-1094
-const localStored = localStorage.getItem('mcu_tracker_progress');
-const localProgress = localStored ? JSON.parse(localStored) : {};
-const cloudProgress = docSnap.exists() ? (docSnap.data().progress || {}) : {};
-const mergedProgress = { ...localProgress, ...cloudProgress };
+// Lines 32-64
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
 
-// A movie counts as watched if either source marked it true
-Object.keys(localProgress).forEach(id => {
-    if (localProgress[id]) mergedProgress[id] = true;
-});
-
-window.userProgress = mergedProgress;
-await setDoc(docRef, { progress: mergedProgress }, { merge: true });
-localStorage.setItem('mcu_tracker_progress', JSON.stringify(mergedProgress));
-window.updateUIState();
-```
-
-### 5.5 Monkey-Patching / Decorator on `toggleMovie`
-
-To allow the synchronous script to declare `window.toggleMovie` while the modular Firebase script adds asynchronous cloud synchronization, the module decorates the function:
-
-```javascript
-// Lines 1115-1130
-const originalToggleMovie = window.toggleMovie;
-window.toggleMovie = async function(movieId) {
-    originalToggleMovie(movieId); // 1. Instant local state update & UI redraw
-    
-    if (currentUser) {            // 2. Background cloud persistence
-       try {
-           await setDoc(doc(db, "users", currentUser.uid), {
-               progress: window.userProgress
-           }, { merge: true });
-       } catch (error) {
-           console.error("خطأ في حفظ البيانات:", error);
-           showSyncErrorToast("Couldn't sync your progress to the cloud. It's saved locally.");
-       }
-    }
-};
-```
-
-### 5.6 Toast Notification System (`showSyncErrorToast`)
-- **Lines 1034-1055 & 1134-1137:** Manages a non-blocking toast alert (`#sync-toast`) in the bottom-right corner.
-- Resets previous timeouts via `clearTimeout(toastTimeout)` if multiple errors occur.
-- Automatically hides after 4000 milliseconds using Tailwind transitions (`translate-y-8 opacity-0 pointer-events-none`).
-
-### 5.7 Cloud Firestore Security Rules (`firestore.rules`)
-```javascript
-// Lines 1-11
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-    match /{document=**} {
-      allow read, write: if false;
-    }
+  // CRITICAL: NEVER intercept Firebase Auth, Cloud Firestore, Google APIs, or non-GET requests
+  if (
+    event.request.method !== 'GET' ||
+    url.hostname.includes('firestore.googleapis.com') ||
+    url.hostname.includes('identitytoolkit.googleapis.com') ||
+    url.hostname.includes('securetoken.googleapis.com') ||
+    url.hostname.includes('apis.google.com') ||
+    url.hostname.includes('gstatic.com/firebasejs')
+  ) {
+    return;
   }
+
+  // Cache-First for static poster images and icons
+  if (url.pathname.startsWith('/images/') || url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        return (
+          cached ||
+          fetch(event.request).then((res) => {
+            if (res.ok) {
+              const resClone = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, resClone));
+            }
+            return res;
+          }).catch(() => caches.match('/images/placeholder.svg'))
+        );
+      })
+    );
+    return;
+  }
+
+  // Network-First with Cache Fallback for HTML, JavaScript, and core assets
+  event.respondWith(
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse.ok) {
+          const resClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, resClone));
+        }
+        return networkResponse;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
+```
+
+### 5.2 Dynamically Scoped Statistics (`updateUIState`)
+
+When a user switches between **All**, **Movies**, or **Series**, `updateUIState()` dynamically computes progress scoped to that active tab:
+
+```javascript
+// Lines 544-588
+const isItemInScope = (
+    currentMediaTab === 'all' ||
+    (currentMediaTab === 'movies' && isMovie) ||
+    (currentMediaTab === 'series' && isSeries)
+);
+
+// Scoped calculations
+if (isItemInScope) {
+    groupTotal++;
+    if (isWatched) groupWatched++;
+
+    scopedTotal++;
+    if (mins) scopedTotalMins += mins;
+    if (isWatched) {
+        scopedWatched++;
+        if (mins) scopedWatchedMins += mins;
+    }
 }
 ```
-- **Rule Analysis:** Authenticated users can only read and write their own document matching their UID. Unauthenticated access and traversal of arbitrary collections are completely blocked.
+
+- Progress percentage and bar width: `Math.round((scopedWatched / scopedTotal) * 100)`.
+- Watch time label: `${formatMinutes(scopedWatchedMins)} watched of ${formatMinutes(scopedTotalMins)}`.
+- Dynamic header title: switches between `Overall Progress`, `Movies Progress`, or `Series Progress`.
+
+### 5.3 Live Search & Status Filtering (`filterUI`)
+
+`filterUI()` evaluates three criteria simultaneously:
+1. **Media Tab:** Checks `movie.type === 'movie'` or `'series'`.
+2. **Watch Status:** Checks `isWatched` vs `currentStatusFilter` (`'watched'` or `'unwatched'`).
+3. **Search Query:** Performs case-insensitive matching on `movie.title` and `movie.year`.
+
+Sections and groups with 0 visible cards are cleanly hidden (`style.display = 'none'`). If the entire catalog yields 0 matches, `#empty-filter-state` is displayed with a **Reset Filters** button.
+
+### 5.4 Data Management Modal Logic
+
+#### 1. JSON Export
+```javascript
+// Lines 871-889
+const dateStr = new Date().toISOString().split('T')[0];
+const dataStr = JSON.stringify(window.userProgress, null, 2);
+const blob = new Blob([dataStr], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `mcu-tracker-backup-${dateStr}.json`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+window.showToast('Backup exported successfully!', 'success');
+```
+
+#### 2. Non-Destructive JSON Import
+```javascript
+// Lines 911-928
+let newItemsMerged = 0;
+Object.keys(importedData).forEach(key => {
+    if (importedData[key]) {
+        if (!window.userProgress[key]) newItemsMerged++;
+        window.userProgress[key] = true;
+    }
+});
+saveProgress();
+updateUIState();
+filterUI();
+if (typeof window.syncToCloud === 'function') {
+    await window.syncToCloud();
+}
+window.showToast(`Backup restored! ${newItemsMerged} title(s) merged.`, 'success');
+```
+
+#### 3. Double-Confirmation Reset Progress
+```javascript
+// Lines 946-977
+if (!resetPending) {
+    resetPending = true;
+    resetBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <span>Click again to confirm reset</span>';
+    resetTimer = setTimeout(() => {
+        resetPending = false;
+        resetBtn.innerHTML = originalHtml;
+    }, 4000);
+} else {
+    clearTimeout(resetTimer);
+    window.userProgress = {};
+    saveProgress();
+    updateUIState();
+    filterUI();
+    if (typeof window.syncToCloud === 'function') await window.syncToCloud();
+    window.showToast('Watch progress has been reset.', 'info');
+}
+```
+
+### 5.5 Multi-Tone Toast Notification System (`showToast`)
+
+```javascript
+// Lines 302-332
+function showToast(message, type = 'error', duration = 4000) {
+    const toast = document.getElementById('sync-toast');
+    const msgEl = document.getElementById('sync-toast-msg');
+    const iconEl = document.getElementById('sync-toast-icon');
+    if (!toast || !msgEl) return;
+
+    msgEl.textContent = message;
+    toast.classList.remove('border-marvel/50', 'border-emerald-500/60', 'border-gray-600/60');
+    
+    if (type === 'success') {
+        toast.classList.add('border-emerald-500/60');
+        if (iconEl) iconEl.className = 'fas fa-check-circle text-emerald-400 text-lg flex-shrink-0';
+    } else if (type === 'info') {
+        toast.classList.add('border-gray-600/60');
+        if (iconEl) iconEl.className = 'fas fa-info-circle text-cyan-400 text-lg flex-shrink-0';
+    } else {
+        toast.classList.add('border-marvel/50');
+        if (iconEl) iconEl.className = 'fas fa-exclamation-circle text-marvel text-lg flex-shrink-0';
+    }
+
+    toast.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
+    toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    // Auto-dismiss after duration...
+}
+```
 
 ---
 
@@ -391,30 +487,30 @@ service cloud.firestore {
 
 ### 6.1 Visual Design System
 - **Background Palette:** `#0f0f13` (Main background `darkbg`), `#1a1a24` (Card container `cardbg`), `#272733` (Card borders).
-- **Brand Accents:** `#e23636` (Marvel Red), with hover state `#c52b2b`.
-- **Typography:** Google Fonts *Inter* with weights 400 (Body), 500/600 (Meta), 700 (Headings), and 900 (Logo and emphasis).
+- **Brand Accents:** `#e23636` (Marvel Red), hover state `#c52b2b`, and emerald accent `#10b981` for successful backups.
+- **Typography:** Google Fonts *Inter* with weights 400 (Body), 500/600 (Meta), 700 (Headings), and 900 (Logo and badges).
 - **Component Geometry:** 
-  - Movie cards: 2:3 aspect ratio (`aspect-[2/3]`), `rounded-xl`, subtle border (`border-gray-800`).
-  - Overlay: Backdrop blur (`backdrop-blur-[2px]`), dark vignette (`bg-black/65`), central red circular badge with checkmark (`w-14 h-14`).
-  - Progress bar: Pill-shaped (`rounded-full`), smooth duration transition (`duration-700 ease-out`).
+  - Cards: 2:3 aspect ratio (`aspect-[2/3]`), `rounded-xl`, subtle border (`border-gray-800`).
+  - Series Badges: High-contrast black/80 overlay with red text (`text-marvel`) in the top-left corner.
+  - IMDb Badges: Gold star icon and text on a backdrop-blurred dark pill in the top-right corner.
+  - Overlay: Dark vignette (`bg-black/65`), central red circular badge with animated checkmark (`w-14 h-14`).
+  - Progress bar: Pill-shaped (`rounded-full`), smooth transition (`duration-700 ease-out`).
 
 ### 6.2 User Interaction Flow
-1. **Landing:** User opens the site. The static header and intro text render instantly. The loading spinner `#loading-state` spins briefly until `renderUI()` generates the cards and reveals `#movies-container`.
-2. **Checking Movies:** Clicking a card triggers `toggleMovie(id)`. The card smoothly scales up (`scale(1.03)`), the border illuminates Marvel red, and the checkmark overlay pops in (`scale-100 opacity-100`). The header progress bar animates forward, and the watch-time updates.
-3. **Authentication:** 
-   - Clicking `#auth-btn` opens a Google OAuth popup.
-   - Upon authentication, `#auth-btn` updates to show a sign-out icon and the user's first name (e.g., `<i class="fas fa-sign-out-alt"></i> Mohamed`).
-   - Progress is automatically merged and synced.
-4. **Network Interruptions:** If a user loses connectivity or Firestore throws an error, the floating toast alert slides in for 4 seconds stating: *"Couldn't sync your progress to the cloud. It's saved locally."* Local progress remains fully interactive.
+1. **Landing & Offline Shell:** The app shell and cached posters load instantly via the Service Worker.
+2. **Filtering by Media Type:** Clicking **Movies** or **Series** instantly recalculates overall progress, updates the progress label, and hides irrelevant phases. Tab preference persists across visits.
+3. **Search & Keyboard Navigation:** Pressing `/` focuses the search bar instantly. Typing filters cards in real time without latency. Pressing `Escape` clears the query.
+4. **Data Management:** Clicking the **Data** button (`#settings-btn`) opens the modal to export timestamped JSON files, import external progress files, or safely reset.
+5. **Card Selection:** Clicking a title toggles its state with active border illumination, checkmark scale-in animation, and background cloud persistence via `window.syncToCloud()`.
 
 ---
 
 ## 7. Configuration & Environment
 
 ### 7.1 Environment Variables & Secret Handling
-Because MCU Tracker is a **client-side static single-page application**, it has **no server-side `.env` runtime dependencies**. 
+Because MCU Tracker is a **client-side static Progressive Web Application**, it has **no server-side `.env` runtime dependencies**. 
 
-The Firebase credentials in `public/index.html` are standard client identifiers required by the Firebase Web SDK to route requests to the Google Cloud backend:
+The Firebase credentials in `public/index.html` are standard client identifiers required by the Firebase Web SDK to route requests to Google Cloud:
 - `apiKey`: Google Cloud API key for Firebase Authentication.
 - `authDomain`: Domain for OAuth redirects and auth handlers (`mcu-tracker-4cfc3.firebaseapp.com`).
 - `projectId`: Google Cloud project identifier (`mcu-tracker-4cfc3`).
@@ -425,11 +521,13 @@ The Firebase credentials in `public/index.html` are standard client identifiers 
 > [!IMPORTANT]
 > In Firebase Web applications, client API keys are public by design. Application security is enforced by:
 > 1. **Firestore Security Rules** (`firestore.rules`) requiring `request.auth.uid == userId`.
-> 2. **Firebase Console Authorized Domains:** Only whitelisted domains can execute OAuth sign-in with this app ID.
+> 2. **Firebase Console Authorized Domains:** Only whitelisted domains can execute OAuth sign-in.
 
 ### 7.2 Application Constants
-- `SITE_DOMAIN` (`public/index.html`, line 144): Base canonical domain string (`"https://mcu-tracker-4cfc3.web.app"`). If moving to a custom domain, update this constant, `public/robots.txt`, and `public/sitemap.xml`.
-- `STORAGE_KEY` (`public/index.html`, line 757): Key for browser storage (`'mcu_tracker_progress'`).
+- `SITE_DOMAIN` (`public/index.html`, line 290): Base canonical domain string (`"https://mcu-tracker-4cfc3.web.app"`).
+- `STORAGE_KEY` (`public/index.html`, line 291): Key for browser progress storage (`'mcu_tracker_progress'`).
+- `MEDIA_TAB_KEY` (`public/index.html`, line 292): Key for active tab persistence (`'mcu_tracker_media_tab'`).
+- `CACHE_NAME` (`public/sw.js`, line 1): Cache version identifier (`'mcu-tracker-cache-v5'`).
 
 ### 7.3 Firebase Hosting Configuration (`firebase.json`)
 ```json
@@ -453,6 +551,24 @@ The Firebase credentials in `public/index.html` are standard client identifiers 
             "value": "public, max-age=31536000, immutable"
           }
         ]
+      },
+      {
+        "source": "/sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/js/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
       }
     ]
   }
@@ -464,11 +580,11 @@ The Firebase credentials in `public/index.html` are standard client identifiers 
 ## 8. How to Run, Build & Deploy
 
 ### 8.1 Prerequisites
-Any standard modern web browser (Chrome, Firefox, Edge, Safari, Brave) and at least one local HTTP server tool.
+Any standard modern web browser and at least one local HTTP server tool.
 
 ### 8.2 Running Locally
 
-Because the project uses ES Modules, opening `public/index.html` directly via `file:///` is restricted by browser CORS security policies. Use one of the following methods:
+Because the project uses ES Modules and Service Workers, serving over HTTP/HTTPS is required:
 
 #### Method A: Python Built-in Server (Recommended - Quickest)
 In PowerShell / Windows Terminal from project root:
@@ -497,12 +613,7 @@ firebase emulators:start
 Ensure you are logged into Firebase CLI:
 ```powershell
 firebase login
-```
-
-Verify active project:
-```powershell
-firebase use default
-# Should output: Active project: mcu-tracker-4cfc3
+firebase use default # Active project: mcu-tracker-4cfc3
 ```
 
 Deploy both Hosting and Firestore Security Rules:
@@ -515,97 +626,101 @@ Deploy Hosting only:
 firebase deploy --only hosting
 ```
 
-Deploy Firestore Rules only:
-```powershell
-firebase deploy --only firestore:rules
-```
-
 ---
 
 ## 9. History & Recent Architectural Decisions
 
-1. **Migration from Remote Wikipedia Hotlinks to Local WebP Posters:**
-   - *Previous state:* Posters were referenced using dynamic Wikipedia image URLs (`wikiBase + "..." + wikiEnd`).
-   - *Issue:* High failure rate, hotlink blocking, slow image loading, rate limiting, and ad-blocker blocking.
-   - *Fix:* Downloaded all source posters into `_backup/images-original/`, converted them to WebP using Python Pillow (dimensions 400x600, quality 80, file sizes <80KB), stored in `public/images/`, and configured 1-year immutable caching headers in `firebase.json`.
-2. **Resolution of Firebase Modular SDK Version Mismatch:**
-   - *Previous state:* Code in `_backup/index.root.old.html` imported mismatched Firebase versions (`12.17.0` for core app and `10.x.x` for auth/firestore), causing initialization failures.
-   - *Fix:* Standardized all Firebase imports to official stable release `10.12.2`.
-3. **Switch to Popup Authentication (`signInWithPopup`):**
-   - *Previous state:* Early prototypes tested redirect authentication.
-   - *Issue:* Redirecting caused full page reloads, wiping out local in-memory states and disrupting mobile user experiences.
-   - *Fix:* Standardized on `signInWithPopup(auth, provider)` across all devices.
-4. **Introduction of the Smart Union Merge:**
-   - *Previous state:* Logging in would either overwrite guest progress or ignore cloud progress.
-   - *Fix:* Developed a mathematical union merge on `onAuthStateChanged`. Movies marked as watched in either the local storage or the Firestore document remain checked.
-5. **Catalogue Restructuring & Legacy Era Expansion:**
-   - *Previous state:* Only tracked core MCU films (27 movies).
-   - *Fix:* Expanded dataset to 65 movies across 4 Sagas, incorporating the Legacy Era (Tobey Maguire / Andrew Garfield Spider-Man movies, classic Fantastic Four, and the complete Fox X-Men / Deadpool universe) leading into *Deadpool & Wolverine* and *Avengers: Secret Wars*.
-6. **Robust Duration Math & TBD Handling:**
-   - Added regex-based `parseDuration` and `formatMinutes` with explicit safeguards returning `null` on `"TBD"` entries to prevent `NaN` in runtime counters.
-7. **Ad-Blocker Proof Fallback (`placeholder.svg`):**
-   - Created a local vector SVG placeholder to prevent broken image states when tracking unreleased films or when running under strict privacy shields (Brave, uBlock Origin).
+1. **Extraction of Master Dataset into `public/js/data.js`:**
+   - *Previous state:* The entire catalogue array was embedded in `public/index.html`.
+   - *Fix:* Extracted the catalogue to `public/js/data.js` as `window.mcuData`. HTML is cleaner and dataset updates can occur independently.
+2. **Television Series Integration (77 Titles):**
+   - *Previous state:* Tracked only 65 movies.
+   - *Fix:* Expanded dataset to 77 titles by chronologically interleaving essential Marvel Television and Disney+ series seasons (*Daredevil* S1–S3, *The Punisher* S1–S2, *WandaVision*, *Loki* Seasons 1–2 unified, *Hawkeye*, *Moon Knight*, *Daredevil: Born Again* S1–S2, and *Vision Quest*).
+3. **Tabbed Navigation with Scoped Metrics:**
+   - *Previous state:* Single unified list with static progress metrics.
+   - *Fix:* Added **All**, **Movies**, and **Series** tabs with persistent local storage. Runtime and completion percentages recalculate dynamically for the selected tab.
+4. **Full PWA Support & Service Worker (`sw.js`, `manifest.json`):**
+   - *Previous state:* Basic HTTP browser caching without offline app shell or installability.
+   - *Fix:* Added `manifest.json` and `sw.js` (cache version `mcu-tracker-cache-v5`) with cache-first poster caching, network-first shell loading, and strict cloud API bypass.
+5. **Instant Search & Status Filtering:**
+   - *Previous state:* Required manual scrolling to locate titles.
+   - *Fix:* Added real-time search input with `/` shortcut, status filter pills, and a dedicated empty filter state with a 1-click reset button.
+6. **Data Management Modal & Backup/Restore:**
+   - *Previous state:* Progress was tied strictly to browser storage or Google login with no manual backup options.
+   - *Fix:* Added export/import JSON functionality with non-destructive union merging and a double-confirmation reset button.
+7. **Multi-Tone Toast System:**
+   - *Previous state:* Single error-only toast notification.
+   - *Fix:* Refactored into a general-purpose `showToast(msg, type)` supporting error, success, and info styles.
+8. **November 19, 2026 Catalogue Refresh, Series Consolidation & Cache Bump:**
+   - *Changes in `public/js/data.js`, `public/sw.js`, `README.md`:*
+     - Consolidated *Loki (Season 1)* (`s_loki_s1`) and *Loki (Season 2)* (`s_loki_s2`) into a single Phase 4 entry: `s_loki_s1` (**Loki (Seasons 1–2)**, `2021–2023`, `9h 50m`, `Seasons 1–2 • 12 Eps`, `images/loki-s1.webp`).
+     - Added **Daredevil: Born Again (Season 2)** (`s_ddba_s2`, `2026`, `6h 29m`, IMDb `8.5`, `images/daredevil-born-again-s2.webp`) to Phase 6.
+     - Updated **Vision Quest** (`s_vq`) from `"TBD"` to confirmed metadata (`Season 1 • 8 Eps`, `7h 8m`, IMDb `7.8`).
+     - Adjusted chronological placement of *The Punisher* Seasons 1–2 in Phase 3 (`s_pun_s1` moved after *Thor: Ragnarok*; `s_pun_s2` moved before *Captain Marvel*) and refreshed IMDb ratings across 13 titles.
+     - Bumped Service Worker cache version in `public/sw.js` from `mcu-tracker-cache-v2` to `mcu-tracker-cache-v5` and deployed to Firebase Hosting (`2026-11-19`).
 
 ---
 
 ## 10. Known Issues, Bugs & TODO
 
 ### 10.1 Known Limitations & Code Smells
-1. **Catalog Hardcoded in HTML:**
-   - `mcuData` resides directly inside `<script>` in `public/index.html` (lines 147–752). Updating a release date or adding a film requires editing HTML and redeploying.
-2. **Global Variable Bridging:**
-   - To bridge the classic `<script>` (which renders the DOM immediately) with the `<script type="module">` (which connects to Firebase), variables and functions (`window.userProgress`, `window.toggleMovie`, `window.updateUIState`) are bound to the `window` object.
-3. **Single Firestore Document Scale:**
-   - All movie IDs are stored in a single map in `users/{userId}`. While perfectly fine for 65 movies (~2 KB payload), if user ratings, notes, or reviews are added later, document size limits (1MB) should be considered.
-4. **Absence of Service Worker / PWA Manifest:**
-   - While assets cache via HTTP headers, the site lacks an offline service worker and `manifest.json`, preventing home-screen installation as a native-like PWA.
-5. **Absence of Movie Search & Filter Controls:**
-   - Currently, users must scroll through the entire page. There is no instant title search, phase filter, or toggle to hide already-watched films.
+1. **Uncommitted Working Tree & Untracked Asset:**
+   - Changes deployed on 2026-11-19 (`public/js/data.js`, `public/sw.js`, `README.md`, `PROJECT_HANDOFF.md`) remain uncommitted in Git, and `public/images/daredevil-born-again-s2.webp` is currently **untracked**. A fresh `git clone` would miss the Season 2 poster until committed.
+2. **Orphaned Poster File (`public/images/loki-s2.webp`):**
+   - Merging *Loki* Seasons 1–2 into `s_loki_s1` left `public/images/loki-s2.webp` (25,940 bytes) unreferenced in `data.js`.
+3. **Legacy Progress Key (`s_loki_s2`):**
+   - Users who previously marked `s_loki_s2` as watched before the 2026-11-19 update retain `"s_loki_s2": true` in `localStorage` and Cloud Firestore. `updateUIState()` safely ignores unknown keys (counts remain accurate out of 77), though exported JSON backups may include the stale key.
+4. **Inconsistent Series Badge Wording:**
+   - 11 of 12 series entries use episode-count badges (e.g., `"Season 1 • 13 Eps"`, `"Miniseries • 9 Eps"`), whereas `s_ddba_s2` (*Daredevil: Born Again (Season 2)*) uses `"badge": "TV Series"`.
+5. **Global Variable Bridging:**
+   - To bridge the synchronous script with the deferred Firebase ES module, variables and helper functions (`window.mcuData`, `window.userProgress`, `window.toggleMovie`, `window.updateUIState`, `window.filterUI`, `window.syncToCloud`, `window.showToast`) are attached to the `window` object.
+6. **Single Firestore Document Scale:**
+   - All title IDs are stored in a single map in `users/{userId}`. At 77 items (~2.6 KB payload), this is well below Firestore's 1MB limit.
 
 ### 10.2 Prioritized Suggested Next Steps
 
 | Priority | Task | Description | File(s) Affected |
 | :---: | :--- | :--- | :--- |
-| **P1** | **Extract `mcuData` into separate module** | Move catalog array to `public/js/data.js` or `public/data/movies.json` to keep HTML lean and allow easy content updates. | `public/index.html`, `public/js/data.js` |
-| **P2** | **Add Search & Filter Controls** | Add a search bar in the header to filter titles dynamically, plus toggle buttons: `All`, `Unwatched Only`, and `Filter by Saga`. | `public/index.html` |
-| **P3** | **Implement PWA Support** | Add `manifest.json`, icons (192px/512px), and a lightweight Service Worker for offline availability. | `public/manifest.json`, `public/sw.js`, `public/index.html` |
-| **P4** | **Add Data Export / Import** | Provide a settings modal allowing users to download their progress as a `.json` backup file or restore from one. | `public/index.html` |
-| **P5** | **Optional Disney+ Series Toggle** | Add an optional section or tab for Marvel Studios Disney+ series (*WandaVision*, *Loki*, *Moon Knight*, etc.). | `public/index.html` |
+| **P1** | **Commit Working Tree & Clean Up Assets** | Stage and commit pending changes (including `public/images/daredevil-born-again-s2.webp`), delete orphaned `public/images/loki-s2.webp`, and align `s_ddba_s2` badge to `"Season 2 • X Eps"` if episode count is confirmed. | `public/js/data.js`, `public/images/*`, Git |
+| **P2** | **Add PWA Install Banner** | Listen to `beforeinstallprompt` and display an in-app "Install App" button for mobile and desktop users. | `public/index.html` |
+| **P3** | **Expand Television Catalog (Optional)** | Add toggleable options for additional Marvel series (*Jessica Jones*, *Luke Cage*, *Agatha All Along*, *Ironheart*). | `public/js/data.js`, `public/index.html` |
+| **P4** | **Add Sorting Controls** | Add a dropdown to sort cards by Release Date (Oldest/Newest), IMDb Rating, or Runtime. | `public/index.html` |
+| **P5** | **Automated CI/CD GitHub Action** | Create a GitHub Action workflow to automatically run linter/validation and deploy to Firebase Hosting on push to `main`. | `.github/workflows/deploy.yml` |
 
 ---
 
 ## 11. Conventions & Gotchas
 
 1. **Zero-Build Rule:**
-   - Never add an `npm build` or compilation step unless explicitly authorized by the project owner. The deployment pipeline expects static assets directly in `public/`.
+   - Never introduce an `npm build` or bundler step without authorization. The deployment pipeline expects static assets directly in `public/`.
 2. **Script Execution Sequence:**
-   - Do not merge the two `<script>` tags in `public/index.html` without care. The first tag renders the DOM synchronously before Firebase initializes, ensuring fast First Contentful Paint (FCP). The second tag is an ES Module (`type="module"`) that handles auth asynchronously.
-3. **Image Dimensions & Aspect Ratios:**
-   - Always maintain the `2:3` aspect ratio for movie posters (`width="400" height="600"`). When adding new posters, compress them to WebP below 80KB to maintain sub-second load times.
-4. **Duration Parsing Syntax:**
-   - Movie durations must follow the format `"<hours>h <minutes>m"` (e.g., `"2h 14m"`) or `"TBD"`. Any other syntax may fail regex matching in `parseDuration`.
-5. **Firebase Domain Whitelisting:**
-   - If deploying to a new custom domain, that domain **must** be added to the Google Firebase Console under **Authentication > Settings > Authorized domains**; otherwise, `signInWithPopup` will reject the request with `auth/unauthorized-domain`.
-6. **Date & Timezone Reference:**
-   - Release years are strings (`"2008"`, `"2026"`, `"TBD"`). No time-zone specific offsets are required for movie tracking.
-7. **Color Scheme Integrity:**
-   - Custom Tailwind colors (`marvel: '#e23636'`, `darkbg: '#0f0f13'`, `cardbg: '#1a1a24'`) must be respected across all new components to maintain visual cohesion.
+   - Stage 1: `public/js/data.js` synchronously populates `window.mcuData`.
+   - Stage 2: Core script builds DOM, binds event listeners, and registers Service Worker.
+   - Stage 3: Deferred ES Module initializes Firebase, exposes `window.syncToCloud()`, and decorates `window.toggleMovie()`.
+3. **Service Worker Cloud Bypass:**
+   - Never allow `sw.js` to intercept Firebase Auth (`identitytoolkit`, `securetoken`) or Firestore endpoints (`firestore.googleapis.com`). Caching auth endpoints causes silent login failures.
+4. **Image Dimensions & Aspect Ratios:**
+   - Always maintain the `2:3` aspect ratio for posters (`width="400" height="600"`). Compress new images to WebP below 80KB.
+5. **Duration Parsing Syntax:**
+   - Durations must follow `"<hours>h <minutes>m"` (e.g. `"2h 14m"`, `"11h 22m"`) or `"TBD"`.
+6. **Firebase Domain Whitelisting:**
+   - Any new domain must be whitelisted in the Firebase Console under **Authentication > Settings > Authorized domains** to prevent `auth/unauthorized-domain` errors.
 
 ---
 
 ## 12. Quick-Start Summary
 
 ```markdown
-1. Project: MCU Universe Tracker (Zero-build Marvel movie checklist & watch-time calculator).
-2. Stack: Vanilla JavaScript (ES6+), HTML5, Tailwind CSS (Play CDN), Font Awesome 6.4.0, Google Fonts Inter.
-3. Cloud & DB: Firebase Auth (Google Sign-In via popup) and Cloud Firestore (users/{userId}), Firebase Hosting.
-4. Dataset: 65 films across 4 Sagas (The Infinity Saga, The Legacy Era, The Multiverse Saga, Future Films).
-5. State: Dual-layer persistence (localStorage 'mcu_tracker_progress' + Firestore cloud sync with non-destructive union merge).
-6. Assets: 59 local Pillow-compressed WebP posters (<80KB each) + offline SVG fallback ('placeholder.svg').
-7. Run Locally: 'python -m http.server 5000 --directory public' then open http://localhost:5000.
-8. Deploy: 'firebase deploy --only hosting,firestore:rules'.
-9. Security: Strict owner-only firestore.rules ('request.auth.uid == userId').
-10. Note: No Telegram bot or Playwright reserver exists here; this is a pure web-based movie tracker.
+1. Project: MCU Universe Tracker (Zero-build PWA Marvel movie & series checklist & watch-time calculator).
+2. Stack: Vanilla JS (ES6+), HTML5, Tailwind CSS (Play CDN), Font Awesome 6.4.0, Google Fonts Inter.
+3. Dataset: 77 titles (65 movies + 12 essential series entries) across 4 Sagas in 'public/js/data.js'.
+4. Cloud & DB: Firebase Auth (Google Sign-In popup) and Cloud Firestore ('users/{userId}'), Firebase Hosting.
+5. PWA & Offline: Service Worker ('public/sw.js', cache 'mcu-tracker-cache-v5') + 'manifest.json' (cache-first posters, network-first shell).
+6. UI Controls: Media Tabs (All/Movies/Series), Status Pills (All/Unwatched/Watched), Search with '/' shortcut.
+7. Data Management: Settings modal for timestamped JSON export, non-destructive import, and 2-step reset.
+8. State Sync: Dual persistence ('localStorage' + Firestore cloud sync with non-destructive union merge).
+9. Run Locally: 'python -m http.server 5000 --directory public' then open http://localhost:5000.
+10. Deploy: 'firebase deploy --only hosting,firestore:rules'.
 ```
 
 ---
@@ -613,20 +728,14 @@ firebase deploy --only firestore:rules
 ## 13. Audit Verification & Uncertainties
 
 - **Files Read & Audited:**
-  - `README.md` (Fully read and verified)
-  - `firebase.json` (Fully read and verified)
-  - `.firebaserc` (Fully read and verified)
+  - `README.md` (Fully read and verified against working tree)
+  - `firebase.json` (Fully read and verified with updated cache headers)
+  - `public/manifest.json` (Fully read and verified)
+  - `public/sw.js` (Fully read and verified - cache version `mcu-tracker-cache-v5`)
+  - `public/js/data.js` (Fully read, validated via Node script: 77 titles = 65 movies + 12 series; 0 duplicate IDs; 0 malformed durations; 71 active posters + 6 blank future posters)
+  - `public/index.html` (Fully read and verified - 1,113 lines)
   - `firestore.rules` (Fully read and verified)
-  - `.gitignore` (Fully read and verified)
-  - `public/robots.txt` (Fully read and verified)
-  - `public/sitemap.xml` (Fully read and verified)
-  - `public/404.html` (Fully read and verified)
-  - `public/index.html` (All 1,139 lines fully read and analyzed)
-  - `public/images/placeholder.svg` (Fully read and verified)
-  - `public/assets/icons8-avengers.svg` (Fully read and verified)
-  - `public/images/*.webp` (All 59 image files verified on disk against `mcuData`)
-  - `_backup/index.root.old.html` & `_backup/mcuData.old.js` (Historical comparison conducted)
-- **Unread Files:**
-  - Binary JPEG files in `_backup/images-original/` were not parsed as text, as they are raw historical image files.
+  - `public/images/*.webp` (72 `.webp` files verified on disk: 71 referenced in `data.js` including untracked `daredevil-born-again-s2.webp`, plus 1 unused `loki-s2.webp`)
+  - `_backup/` (Verified as historical archive; binary JPEGs in `_backup/images-original/` not read as text)
 - **Uncertainties / Clarifications:**
-  - None. All code paths, schemas, and assets have been verified directly against disk and Git version history.
+  - None. All code paths, schemas, asset counts, and Git working tree state have been verified directly against disk and Git history as of November 28, 2026.

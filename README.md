@@ -21,12 +21,12 @@
 
 ## 🌟 Highlights & Features
 
-- **🎞️ Complete 77-Title Universe Catalogue (65 Movies + 12 Essential Series Seasons):**
+- **🎞️ Complete 77-Title Universe Catalogue (65 Movies + 12 Essential Series Entries):**
   - **The Infinity Saga** (Phases 1–3: 23 movies + 5 series seasons interleaved in chronological watch order)
   - **The Legacy Era — Foundations of the Multiverse** (20 films across the Raimi/Webb *Spider-Man* series, classic *Fantastic Four*, and the Fox *X-Men* universe)
-  - **The Multiverse Saga** (Phases 4–6: 17 movies + 7 series seasons interleaved across the Post-Blip timeline through the Multiverse climax)
+  - **The Multiverse Saga** (Phases 4–6: 17 movies + 7 series entries interleaved across the Post-Blip timeline through the Multiverse climax)
   - **Future Releases** (5 announced future titles including *Black Panther 3*, *Armor Wars*, *Blade*, and upcoming mutant films)
-  - **Chronological Interleaving:** Multi-season series (*Daredevil*, *The Punisher*, *Loki*) are split into distinct season cards placed exactly where they occur in the timeline.
+  - **Chronological Interleaving:** Multi-season series (*Daredevil*, *The Punisher*, *Daredevil: Born Again*) are split into distinct season cards placed exactly where they occur in the timeline, with *Loki* (Seasons 1–2) unified as a complete 12-episode arc in Phase 4.
 - **🗂️ Media Type Tab Navigation & Dynamically Scoped Statistics:**
   - Dedicated tabs for **All (77)**, **Movies (65)**, and **Series (12)** with persistent selection stored in `localStorage`.
   - Progress bar, completion percentage, and watch-time runtime calculations dynamically scope to the active tab.
@@ -77,7 +77,7 @@ MCU-Tracker/
 │   ├── assets/
 │   │   └── icons8-avengers.svg     # Avengers SVG favicon & PWA app icon
 │   ├── images/
-│   │   ├── *.webp                  # Optimized local WebP posters (<80KB each)
+│   │   ├── *.webp                  # 72 optimized local WebP posters (<80KB each)
 │   │   └── placeholder.svg         # Self-contained offline SVG placeholder
 │   └── js/
 │       └── data.js                 # Standalone master dataset for 77 Marvel titles (window.mcuData)
@@ -102,10 +102,10 @@ THE LEGACY ERA — FOUNDATIONS OF THE MULTIVERSE (20 films)
   ├── Fantastic Four (2 films: Story duology)
   └── X-Men Universe (13 films: X-Men, Wolverine Trilogy, Prequels, Deadpool 1 & 2, Logan, New Mutants)
 
-THE MULTIVERSE SAGA (17 films + 7 series seasons)
-  ├── Phase 4 — A New Universe (7 films + Loki S1, WandaVision, Hawkeye, Moon Knight)
-  ├── Phase 5 — The Multiverse Saga Begins (6 films + Loki S2, Daredevil: Born Again S1)
-  └── Phase 6 — Climax of the Multiverse (4 films + Vision Quest)
+THE MULTIVERSE SAGA (17 films + 7 series entries)
+  ├── Phase 4 — A New Universe (7 films + WandaVision, Loki Seasons 1–2, Hawkeye, Moon Knight)
+  ├── Phase 5 — The Multiverse Saga Begins (6 films + Daredevil: Born Again S1)
+  └── Phase 6 — Climax of the Multiverse (4 films + Daredevil: Born Again S2, Vision Quest)
 
 FUTURE FILMS — BEYOND THE MULTIVERSE (5 films)
   └── Upcoming Projects (Black Panther 3, Armor Wars, Blade, Shang-Chi 2, X-Men)
