@@ -4,28 +4,28 @@
     <meta name="google-site-verification" content="w0baCh4EZOnmIfUu3CQuF94ruSnikbnTDSXwuygHmb4" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCU Universe Tracker - Track Every Marvel Movie & Series</title>
+    <title>MCU Universe Tracker - Track Every Marvel Movie &amp; Series</title>
     <meta name="description" content="Track every Marvel Cinematic Universe movie and series you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.">
     <link rel="icon" type="image/svg+xml" href="assets/icons8-avengers.svg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#e23636">
 
     <!-- ========================================================================= -->
-    <!-- SITE_DOMAIN: إعداد النطاق الأساسي الموحد للموقع (قابل للتعديل بسهولة من هنا) -->
+    <!-- SITE_DOMAIN: Canonical production URL                                     -->
     <!-- ========================================================================= -->
     <link rel="canonical" href="https://mcu-tracker-4cfc3.web.app/">
 
     <!-- Open Graph / social preview -->
     <meta property="og:site_name" content="MCU Universe Tracker">
-    <meta property="og:title" content="MCU Universe Tracker - Track Every Marvel Movie & Series">
+    <meta property="og:title" content="MCU Universe Tracker - Track Every Marvel Movie &amp; Series">
     <meta property="og:description" content="Track every Marvel Cinematic Universe movie and series you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mcu-tracker-4cfc3.web.app/">
     <meta property="og:image" content="https://mcu-tracker-4cfc3.web.app/assets/icons8-avengers.svg">
-    
+
     <!-- Twitter Card tags -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="MCU Universe Tracker - Track Every Marvel Movie & Series">
+    <meta name="twitter:title" content="MCU Universe Tracker - Track Every Marvel Movie &amp; Series">
     <meta name="twitter:description" content="Track every Marvel Cinematic Universe movie and series you've watched, organized by phase, with posters, runtime, and ratings. Sync your MCU progress to the cloud.">
     <meta name="twitter:image" content="https://mcu-tracker-4cfc3.web.app/assets/icons8-avengers.svg">
 
@@ -46,7 +46,12 @@
     }
     </script>
 
-    <!-- Tailwind CSS for styling -->
+    <!-- Google Fonts: Newsreader (Editorial Display), Instrument Sans (UI), JetBrains Mono (Telemetry) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -54,424 +59,555 @@
                 extend: {
                     colors: {
                         marvel: '#e23636',
-                        darkbg: '#0f0f13',
-                        cardbg: '#1a1a24'
+                        darkbg: '#0b0b0e',
+                        surface: '#121216',
+                        cardbg: '#16161b',
+                        raised: '#1e1e26'
                     }
                 }
             }
         }
     </script>
-    
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
-    <style>
-        body { background-color: #0f0f13; color: white; font-family: 'Inter', sans-serif; }
-        .movie-card { transition: all 0.3s ease; }
-        .movie-card:hover { transform: scale(1.03) translateY(-5px); box-shadow: 0 15px 30px -5px rgba(226, 54, 54, 0.4); border-color: #e23636; }
-        .check-overlay { transition: opacity 0.2s ease; }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #0f0f13; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #e23636; }
-        dialog:modal { overscroll-behavior: contain; }
-        dialog::backdrop { background-color: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col antialiased">
 
-    <!-- Header -->
-    <header class="sticky top-0 z-40 bg-darkbg/95 backdrop-blur-md border-b border-gray-800 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            
-            <!-- First Row: Logo, Settings & Auth -->
-            <div class="flex justify-between items-center gap-4 mb-4">
-                <!-- Logo -->
-                <div class="flex items-center gap-2 m-0 select-none">
-                    <span class="bg-marvel text-white font-black tracking-tighter px-2 py-1 text-2xl uppercase rounded-sm shadow-md shadow-marvel/30">MCU</span>
-                    <span class="text-xl font-bold text-gray-200 tracking-wide">Tracker</span>
+    <!-- Design System Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[#0b0b0e] text-[#ededf0]">
+
+    <!-- Sticky Screening Room Header -->
+    <header class="sticky top-0 z-40 bg-[#0b0b0e]/95 backdrop-blur-md border-b border-[var(--border-hairline)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Top Bar: Wordmark & Account Controls -->
+            <div class="h-14 flex items-center justify-between gap-4">
+                <!-- Wordmark -->
+                <div class="flex items-center gap-2.5 select-none">
+                    <span class="bg-[#c92a2a] text-white font-semibold tracking-[0.04em] px-2 py-0.5 text-xs rounded-[4px] border border-white/15">MCU</span>
+                    <span class="font-display text-lg sm:text-xl font-medium text-[#ededf0] tracking-[-0.01em]">Tracker</span>
                 </div>
-                
-                <!-- Action Controls -->
+
+                <!-- Header Actions -->
                 <div class="flex items-center gap-2">
-                    <button id="settings-btn" aria-label="Open settings and data backup" class="px-3.5 py-2 rounded-lg bg-cardbg border border-gray-700 hover:border-marvel text-gray-300 hover:text-white transition duration-200 flex items-center gap-2 text-sm font-semibold shadow-sm">
-                        <i class="fas fa-sliders-h"></i>
+                    <button id="settings-btn" type="button" aria-label="Open settings and data backup" class="btn-secondary h-9 px-3 rounded-lg flex items-center gap-2 text-xs sm:text-sm font-medium">
+                        <svg class="w-4 h-4 text-[#a4a4b0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" y1="21" x2="4" y2="14"></line>
+                            <line x1="4" y1="10" x2="4" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12" y2="3"></line>
+                            <line x1="20" y1="21" x2="20" y2="16"></line>
+                            <line x1="20" y1="12" x2="20" y2="3"></line>
+                            <line x1="2" y1="14" x2="6" y2="14"></line>
+                            <line x1="10" y1="8" x2="14" y2="8"></line>
+                            <line x1="18" y1="16" x2="22" y2="16"></line>
+                        </svg>
                         <span class="hidden sm:inline">Data</span>
                     </button>
 
                     <!-- Auth Button -->
-                    <button id="auth-btn" class="flex items-center justify-center gap-2 text-sm font-semibold text-gray-300 hover:text-white bg-gray-900 hover:bg-gray-700 px-4 py-2 rounded-lg transition-all border border-gray-800 hover:border-gray-600 shadow-sm whitespace-nowrap">
-                        <i class="fab fa-google text-marvel"></i> Sign In
+                    <button id="auth-btn" type="button" class="btn-secondary h-9 px-3.5 rounded-lg flex items-center justify-center gap-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+                        <svg class="w-4 h-4 text-[#e23636]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"></path>
+                        </svg>
+                        <span>Sign In</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Second Row: Dynamic Progress Bar & Watch Time -->
-            <div class="w-full flex flex-col gap-1">
-                <div class="flex justify-between text-sm text-gray-400 font-medium">
-                    <span id="progress-label">Overall Progress</span>
-                    <span id="progress-text">0%</span>
+            <!-- Scoped Progress Telemetry & Rail -->
+            <div class="pb-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
+                    <span id="progress-label" class="font-medium text-[#a4a4b0]">Overall Progress</span>
+                    <div class="flex items-center gap-3 font-mono-meta">
+                        <span id="progress-text" class="text-[#ededf0] font-medium">0%</span>
+                        <span class="text-[#343440]" aria-hidden="true">|</span>
+                        <span id="watchtime-text" class="text-[#868692] inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-[#868692]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>0h watched of 0h</span>
+                        </span>
+                    </div>
                 </div>
-                <div class="w-full bg-gray-800 rounded-full h-2.5 overflow-hidden shadow-inner">
-                    <div id="progress-bar" class="bg-marvel h-2.5 rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
-                </div>
-                <div class="flex justify-end text-xs text-gray-500 font-medium mt-0.5">
-                    <span id="watchtime-text"><i class="far fa-clock mr-1"></i>0h watched of 0h</span>
+                <div class="progress-track w-full h-1 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="progress-fill h-full rounded-full" style="width: 0%"></div>
                 </div>
             </div>
 
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
-        <!-- Static Intro for SEO & Initial Content -->
-        <section class="mb-8 border-b border-gray-800 pb-6 text-center sm:text-left">
-            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+    <!-- Main Archive Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
+
+        <!-- Editorial Masthead -->
+        <section class="pb-6 sm:pb-8 mb-6 border-b border-[var(--border-hairline)]">
+            <p class="font-mono-meta text-xs text-[#868692] mb-2">Chronological film &amp; series archive · 1998 – Future</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-medium text-[#ededf0] tracking-[-0.02em] leading-[1.08] mb-3">
                 Marvel Cinematic Universe Tracker
             </h1>
-            <p class="text-gray-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[#a4a4b0] text-sm sm:text-base max-w-2xl leading-relaxed">
                 Track every Marvel Cinematic Universe movie and series you've watched across Phase 1 through the Multiverse Saga. Monitor your overall progress and watch time, with your checklist automatically synced to the cloud.
             </p>
         </section>
 
-        <!-- Media Filter & Search Control Bar -->
-        <section id="filter-controls" class="mb-10 flex flex-col gap-4">
-            <!-- Controls Row: Tabs & Status Pills -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <!-- Media Filter, Custom Lists & Search Controls -->
+        <section id="filter-controls" class="mb-8 sm:mb-10 flex flex-col gap-3">
+            <!-- Row 1: Media Tabs & Watch Status Filter -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <!-- Media Type Tabs -->
-                <div class="flex items-center flex-wrap gap-1.5 p-1 bg-darkbg rounded-xl border border-gray-800/80 w-fit">
-                    <button id="tab-all" data-tab="all" class="media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-marvel text-white border-marvel shadow-sm">
+                <div class="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-[#121216] rounded-[10px] border border-[var(--border-hairline)] w-full sm:w-auto">
+                    <button id="tab-all" data-tab="all" type="button" class="media-tab">
                         <span>All</span>
-                        <span id="count-tab-all" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
+                        <span id="count-tab-all" class="font-mono-meta text-xs px-1.5 py-0.5 rounded bg-black/30">0</span>
                     </button>
-                    <button id="tab-movies" data-tab="movies" class="media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                    <button id="tab-movies" data-tab="movies" type="button" class="media-tab">
                         <span>Movies</span>
-                        <span id="count-tab-movies" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
+                        <span id="count-tab-movies" class="font-mono-meta text-xs px-1.5 py-0.5 rounded bg-black/30">0</span>
                     </button>
-                    <button id="tab-series" data-tab="series" class="media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                    <button id="tab-series" data-tab="series" type="button" class="media-tab">
                         <span>Series</span>
-                        <span id="count-tab-series" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
+                        <span id="count-tab-series" class="font-mono-meta text-xs px-1.5 py-0.5 rounded bg-black/30">0</span>
                     </button>
-                    <button id="tab-lists" data-tab="lists" class="media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
-                        <i class="fas fa-bookmark text-[11px]"></i>
+                    <button id="tab-lists" data-tab="lists" type="button" class="media-tab">
+                        <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+                        </svg>
                         <span>My Lists</span>
-                        <span id="count-tab-lists" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
+                        <span id="count-tab-lists" class="font-mono-meta text-xs px-1.5 py-0.5 rounded bg-black/30">0</span>
                     </button>
                 </div>
 
                 <!-- Watch Status Filter Pills -->
-                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider mr-1 hidden md:inline">Status:</span>
-                    <button id="status-filter-all" data-status="all" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-gray-800 text-white border-marvel/60 shadow-sm">
+                <div class="inline-flex items-center p-1 bg-[#121216] rounded-[10px] border border-[var(--border-hairline)] gap-1 w-full md:w-auto">
+                    <button id="status-filter-all" data-status="all" type="button" class="status-filter-btn">
                         All Status
                     </button>
-                    <button id="status-filter-unwatched" data-status="unwatched" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                    <button id="status-filter-unwatched" data-status="unwatched" type="button" class="status-filter-btn">
                         Unwatched
                     </button>
-                    <button id="status-filter-watched" data-status="watched" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                    <button id="status-filter-watched" data-status="watched" type="button" class="status-filter-btn">
                         Watched
                     </button>
                 </div>
             </div>
 
-            <!-- Custom Watchlists Control Bar (Shown when My Lists tab is active) -->
-            <div id="my-lists-bar" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-cardbg/90 border border-gray-800 rounded-xl shadow-inner">
+            <!-- Custom Watchlists Bar (Shown when My Lists tab is active) -->
+            <div id="my-lists-bar" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-[#121216] border border-[var(--border-hairline)] rounded-xl">
                 <div id="my-lists-pills" class="flex items-center gap-2 flex-wrap">
                     <!-- Dynamic list pills rendered by JS -->
                 </div>
                 <div id="my-lists-actions" class="flex items-center gap-2 flex-wrap">
-                    <button id="create-list-btn" type="button" class="px-3 py-1.5 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
-                        <i class="fas fa-plus"></i> New List
+                    <button id="create-list-btn" type="button" class="btn-primary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>New List</span>
                     </button>
-                    <button id="edit-list-titles-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i class="fas fa-list-check text-marvel"></i> Edit Titles
+                    <button id="edit-list-titles-btn" type="button" class="hidden btn-secondary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#e23636]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m3 17 2 2 4-4"></path>
+                            <path d="m3 7 2 2 4-4"></path>
+                            <path d="M13 6h8"></path>
+                            <path d="M13 12h8"></path>
+                            <path d="M13 18h8"></path>
+                        </svg>
+                        <span>Edit Titles</span>
                     </button>
-                    <button id="rename-list-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i class="fas fa-pen text-gray-400"></i> Rename
+                    <button id="rename-list-btn" type="button" class="hidden btn-secondary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#a4a4b0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                        </svg>
+                        <span>Rename</span>
                     </button>
-                    <button id="delete-list-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-red-950/50 hover:bg-marvel border border-red-900/60 hover:border-marvel text-red-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i class="fas fa-trash-alt"></i> Delete
+                    <button id="delete-list-btn" type="button" class="hidden h-8 px-3 rounded-lg bg-[#e23636]/10 hover:bg-[#c92a2a] border border-[#e23636]/30 hover:border-[#c92a2a] text-[#fca5a5] hover:text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 6h18"></path>
+                            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                        </svg>
+                        <span>Delete</span>
                     </button>
                 </div>
             </div>
 
             <!-- Instant Search Bar -->
             <div class="relative w-full">
-                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-500">
-                    <i class="fas fa-search"></i>
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#868692]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
                 </div>
                 <input id="search-input" type="text" autocomplete="off" spellcheck="false"
-                       placeholder="Search titles, years... (Press /)" 
-                       class="w-full pl-10 pr-20 py-2.5 bg-cardbg border border-gray-800 rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-marvel focus:ring-1 focus:ring-marvel transition duration-200 shadow-inner">
-                <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1.5">
-                    <button id="search-clear-btn" aria-label="Clear search" class="hidden text-gray-400 hover:text-white p-1 rounded-md text-sm transition">
-                        <i class="fas fa-times"></i>
+                       aria-label="Search titles or release years"
+                       placeholder="Search titles or years"
+                       class="w-full h-11 pl-10 pr-16 bg-[#121216] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] rounded-xl text-sm text-[#ededf0] placeholder-[#868692] focus:outline-none focus:border-[#e23636]/75 transition-colors">
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-2">
+                    <button id="search-clear-btn" type="button" aria-label="Clear search" class="hidden text-[#868692] hover:text-[#ededf0] p-1 rounded-md transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
                     </button>
-                    <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono text-gray-400 bg-gray-900 border border-gray-800 rounded shadow-sm select-none">/</kbd>
+                    <kbd class="hidden sm:inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-mono-meta text-[#868692] bg-[#1e1e26] border border-[var(--border-hairline)] rounded-[4px] select-none">/</kbd>
                 </div>
             </div>
         </section>
 
         <!-- Loading State -->
-        <div id="loading-state" class="flex flex-col items-center justify-center py-20 text-gray-400">
-            <i class="fas fa-circle-notch fa-spin text-4xl text-marvel mb-4"></i>
-            <p class="text-lg font-medium">Assembling the Universe...</p>
+        <div id="loading-state" class="flex flex-col items-center justify-center py-20 text-[#a4a4b0]">
+            <svg class="w-8 h-8 text-[#e23636] icon-spin mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+            </svg>
+            <p class="text-sm font-medium">Assembling the archive</p>
         </div>
 
         <!-- Movies & Series Container -->
-        <div id="movies-container" class="hidden flex-col gap-14">
+        <div id="movies-container" class="hidden flex-col gap-12 sm:gap-14">
             <!-- Data will be injected here -->
         </div>
 
         <!-- Empty Filter State -->
         <div id="empty-filter-state" class="hidden text-center py-16 px-4">
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cardbg border border-gray-800 text-gray-500 mb-4 shadow-lg">
-                <i class="fas fa-film text-2xl"></i>
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#121216] border border-[var(--border-hairline)] text-[#868692] mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                    <path d="M7 3v18"></path>
+                    <path d="M3 7.5h4"></path>
+                    <path d="M3 12h18"></path>
+                    <path d="M3 16.5h4"></path>
+                    <path d="M17 3v18"></path>
+                    <path d="M17 7.5h4"></path>
+                    <path d="M17 16.5h4"></path>
+                </svg>
             </div>
-            <h3 class="text-xl font-bold text-gray-300 mb-2">No Titles Found</h3>
-            <p class="text-gray-500 text-sm max-w-md mx-auto mb-6">No Marvel titles matched your current search and filter settings.</p>
-            <button id="reset-filters-btn" class="px-5 py-2.5 rounded-lg bg-marvel hover:bg-red-700 text-white font-medium text-sm transition shadow-md">
+            <h3 class="font-display text-2xl font-medium text-[#ededf0] mb-2">No Titles Found</h3>
+            <p class="text-[#a4a4b0] text-sm max-w-md mx-auto mb-6">No Marvel titles matched your current search and filter settings.</p>
+            <button id="reset-filters-btn" type="button" class="btn-primary h-10 px-5 rounded-lg font-medium text-sm">
                 Reset Filters
             </button>
         </div>
 
         <!-- Empty My Lists State (No lists created yet) -->
         <div id="empty-lists-state" class="hidden text-center py-16 px-4">
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cardbg border border-gray-800 text-marvel mb-4 shadow-lg">
-                <i class="fas fa-bookmark text-2xl"></i>
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#121216] border border-[var(--border-hairline)] text-[#e23636] mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+                </svg>
             </div>
-            <h3 class="text-xl font-bold text-gray-200 mb-2">No Custom Watchlists Yet</h3>
-            <p class="text-gray-400 text-sm max-w-md mx-auto mb-6">Create custom watchlists like <span class="text-gray-200 font-medium">"Road to Doomsday"</span> or <span class="text-gray-200 font-medium">"Spider-Man Marathon"</span> using titles from the catalog.</p>
-            <button id="empty-create-list-btn" type="button" class="px-5 py-2.5 rounded-lg bg-marvel hover:bg-red-700 text-white font-semibold text-sm transition shadow-md inline-flex items-center gap-2">
-                <i class="fas fa-plus"></i> Create Your First List
+            <h3 class="font-display text-2xl font-medium text-[#ededf0] mb-2">No Custom Watchlists Yet</h3>
+            <p class="text-[#a4a4b0] text-sm max-w-md mx-auto mb-6">Create custom watchlists like <span class="text-[#ededf0] font-medium">"Road to Doomsday"</span> or <span class="text-[#ededf0] font-medium">"Spider-Man Marathon"</span> using titles from the catalog.</p>
+            <button id="empty-create-list-btn" type="button" class="btn-primary h-10 px-5 rounded-lg font-medium text-sm inline-flex items-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Create Your First List</span>
             </button>
         </div>
 
         <!-- Empty Active List State (List exists but has 0 items) -->
         <div id="empty-list-items-state" class="hidden text-center py-16 px-4">
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cardbg border border-gray-800 text-gray-400 mb-4 shadow-lg">
-                <i class="fas fa-list-ul text-2xl"></i>
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#121216] border border-[var(--border-hairline)] text-[#a4a4b0] mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
             </div>
-            <h3 id="empty-list-items-title" class="text-xl font-bold text-gray-200 mb-2">This List Is Empty</h3>
-            <p class="text-gray-400 text-sm max-w-md mx-auto mb-6">Add movies and series from the catalog or use the bookmark icon on any card.</p>
-            <button id="empty-edit-list-titles-btn" type="button" class="px-5 py-2.5 rounded-lg bg-marvel hover:bg-red-700 text-white font-semibold text-sm transition shadow-md inline-flex items-center gap-2">
-                <i class="fas fa-list-check"></i> Edit List Titles
+            <h3 id="empty-list-items-title" class="font-display text-2xl font-medium text-[#ededf0] mb-2">This List Is Empty</h3>
+            <p class="text-[#a4a4b0] text-sm max-w-md mx-auto mb-6">Add movies and series from the catalog or use the bookmark button on any poster card.</p>
+            <button id="empty-edit-list-titles-btn" type="button" class="btn-primary h-10 px-5 rounded-lg font-medium text-sm inline-flex items-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 17 2 2 4-4"></path>
+                    <path d="m3 7 2 2 4-4"></path>
+                    <path d="M13 6h8"></path>
+                    <path d="M13 12h8"></path>
+                    <path d="M13 18h8"></path>
+                </svg>
+                <span>Edit List Titles</span>
             </button>
         </div>
     </main>
 
     <!-- Settings & Data Management Modal -->
-    <div id="settings-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
-        <div class="bg-cardbg border border-gray-800 rounded-2xl w-full max-w-md p-6 shadow-2xl relative flex flex-col gap-6 text-gray-200">
+    <div id="settings-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050508]/80 backdrop-blur-sm hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+        <div class="bg-[#121216] border border-[var(--border-strong)] rounded-2xl w-full max-w-md p-6 shadow-2xl relative flex flex-col gap-5 text-[#ededf0]">
             <!-- Header -->
-            <div class="flex items-center justify-between border-b border-gray-800 pb-4">
+            <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-marvel/20 border border-marvel/40 flex items-center justify-center text-marvel">
-                        <i class="fas fa-sliders-h"></i>
+                    <div class="w-9 h-9 rounded-lg bg-[#e23636]/15 border border-[#e23636]/30 flex items-center justify-center text-[#e23636]">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" y1="21" x2="4" y2="14"></line>
+                            <line x1="4" y1="10" x2="4" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12" y2="3"></line>
+                            <line x1="20" y1="21" x2="20" y2="16"></line>
+                            <line x1="20" y1="12" x2="20" y2="3"></line>
+                            <line x1="2" y1="14" x2="6" y2="14"></line>
+                            <line x1="10" y1="8" x2="14" y2="8"></line>
+                            <line x1="18" y1="16" x2="22" y2="16"></line>
+                        </svg>
                     </div>
                     <div>
-                        <h3 id="settings-modal-title" class="text-lg font-bold text-white">Data Management</h3>
-                        <p class="text-xs text-gray-400">Backup, restore, and reset your watch progress</p>
+                        <h3 id="settings-modal-title" class="font-display text-xl font-medium text-[#ededf0]">Data Management</h3>
+                        <p class="text-xs text-[#868692]">Backup, restore, and reset your watch progress</p>
                     </div>
                 </div>
-                <button id="close-settings-btn" aria-label="Close modal" class="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition">
-                    <i class="fas fa-times text-lg"></i>
+                <button id="close-settings-btn" type="button" aria-label="Close modal" class="text-[#868692] hover:text-[#ededf0] p-1.5 rounded-lg hover:bg-white/[0.06] transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
             </div>
 
             <!-- Modal Body / Actions -->
-            <div class="flex flex-col gap-3.5">
+            <div class="flex flex-col gap-3">
                 <!-- Export Backup -->
-                <div class="bg-darkbg p-4 rounded-xl border border-gray-800 flex items-center justify-between gap-4">
+                <div class="bg-[#0b0b0e] p-4 rounded-xl border border-[var(--border-hairline)] flex items-center justify-between gap-4">
                     <div>
-                        <h4 class="text-sm font-semibold text-white">Export Backup</h4>
-                        <p class="text-xs text-gray-400 mt-0.5">Download watched progress &amp; custom lists (JSON v2)</p>
+                        <h4 class="text-sm font-medium text-[#ededf0]">Export Backup</h4>
+                        <p class="text-xs text-[#868692] mt-0.5">Download watched progress &amp; custom lists (JSON v2)</p>
                     </div>
-                    <button id="export-json-btn" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-500 text-white font-medium text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
-                        <i class="fas fa-download text-marvel"></i> Export
+                    <button id="export-json-btn" type="button" class="btn-secondary h-9 px-3.5 rounded-lg font-medium text-xs inline-flex items-center gap-2 whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5 text-[#e23636]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Export</span>
                     </button>
                 </div>
 
                 <!-- Import Backup -->
-                <div class="bg-darkbg p-4 rounded-xl border border-gray-800 flex items-center justify-between gap-4">
+                <div class="bg-[#0b0b0e] p-4 rounded-xl border border-[var(--border-hairline)] flex items-center justify-between gap-4">
                     <div>
-                        <h4 class="text-sm font-semibold text-white">Import Backup</h4>
-                        <p class="text-xs text-gray-400 mt-0.5">Merge v1 or v2 JSON backup (non-destructive)</p>
+                        <h4 class="text-sm font-medium text-[#ededf0]">Import Backup</h4>
+                        <p class="text-xs text-[#868692] mt-0.5">Merge v1 or v2 JSON backup (non-destructive)</p>
                     </div>
                     <input type="file" id="import-json-file" accept=".json,application/json" class="hidden">
-                    <button id="import-json-btn" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-500 text-white font-medium text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
-                        <i class="fas fa-upload text-blue-400"></i> Import
+                    <button id="import-json-btn" type="button" class="btn-secondary h-9 px-3.5 rounded-lg font-medium text-xs inline-flex items-center gap-2 whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5 text-[#a4a4b0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Import</span>
                     </button>
                 </div>
 
                 <!-- Reset Progress -->
-                <div class="bg-darkbg p-4 rounded-xl border border-red-950/40 flex items-center justify-between gap-4">
+                <div class="bg-[#0b0b0e] p-4 rounded-xl border border-[#e23636]/20 flex items-center justify-between gap-4">
                     <div>
-                        <h4 class="text-sm font-semibold text-red-300">Reset Watch Progress</h4>
-                        <p class="text-xs text-gray-400 mt-0.5">Clear watched statuses (keeps custom lists)</p>
+                        <h4 class="text-sm font-medium text-[#fca5a5]">Reset Watch Progress</h4>
+                        <p class="text-xs text-[#868692] mt-0.5">Clear watched statuses (keeps custom lists)</p>
                     </div>
-                    <button id="reset-progress-btn" class="px-3.5 py-2 rounded-lg bg-red-950/60 hover:bg-marvel border border-red-800/80 hover:border-marvel text-red-200 hover:text-white font-semibold text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
-                        <i class="fas fa-trash-alt"></i> <span>Reset Progress</span>
+                    <button id="reset-progress-btn" type="button" class="h-9 px-3.5 rounded-lg bg-[#e23636]/15 hover:bg-[#c92a2a] border border-[#e23636]/35 hover:border-[#c92a2a] text-[#fca5a5] hover:text-white font-medium text-xs inline-flex items-center gap-2 transition-colors whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 6h18"></path>
+                            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                        </svg>
+                        <span>Reset Progress</span>
                     </button>
                 </div>
 
                 <!-- Clear Custom Lists -->
-                <div class="bg-darkbg p-4 rounded-xl border border-red-950/40 flex items-center justify-between gap-4">
+                <div class="bg-[#0b0b0e] p-4 rounded-xl border border-[#e23636]/20 flex items-center justify-between gap-4">
                     <div>
-                        <h4 class="text-sm font-semibold text-red-300">Clear Custom Lists</h4>
-                        <p class="text-xs text-gray-400 mt-0.5">Delete all custom watchlists (keeps watched statuses)</p>
+                        <h4 class="text-sm font-medium text-[#fca5a5]">Clear Custom Lists</h4>
+                        <p class="text-xs text-[#868692] mt-0.5">Delete all custom watchlists (keeps watched statuses)</p>
                     </div>
-                    <button id="reset-lists-btn" class="px-3.5 py-2 rounded-lg bg-red-950/60 hover:bg-marvel border border-red-800/80 hover:border-marvel text-red-200 hover:text-white font-semibold text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
-                        <i class="fas fa-bookmark"></i> <span>Clear Lists</span>
+                    <button id="reset-lists-btn" type="button" class="h-9 px-3.5 rounded-lg bg-[#e23636]/15 hover:bg-[#c92a2a] border border-[#e23636]/35 hover:border-[#c92a2a] text-[#fca5a5] hover:text-white font-medium text-xs inline-flex items-center gap-2 transition-colors whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+                        </svg>
+                        <span>Clear Lists</span>
                     </button>
                 </div>
             </div>
 
             <!-- Footer / Cloud Sync Status -->
-            <div class="text-[11px] text-gray-500 border-t border-gray-800 pt-3 flex items-center gap-2">
-                <i class="fas fa-cloud-upload-alt text-marvel"></i>
+            <div class="text-xs text-[#868692] border-t border-[var(--border-hairline)] pt-3 flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#e23636] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+                    <path d="M12 12v9"></path>
+                    <path d="m16 16-4-4-4 4"></path>
+                </svg>
                 <span>Changes automatically sync to Cloud Firestore when signed in.</span>
             </div>
         </div>
     </div>
 
     <!-- Custom List Create / Rename Modal (Native Dialog) -->
-    <dialog id="list-crud-modal" closedby="any" aria-labelledby="list-crud-title" class="m-auto w-[calc(100%-2rem)] max-w-md bg-cardbg border border-gray-800 rounded-2xl p-0 shadow-2xl text-gray-200">
+    <dialog id="list-crud-modal" closedby="any" aria-labelledby="list-crud-title" class="m-auto w-[calc(100%-2rem)] max-w-md bg-[#121216] border border-[var(--border-strong)] rounded-2xl p-0 shadow-2xl text-[#ededf0]">
         <form id="list-crud-form" class="p-6 flex flex-col gap-5">
-            <div class="flex items-center justify-between border-b border-gray-800 pb-3.5">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-marvel/20 border border-marvel/40 flex items-center justify-center text-marvel">
-                        <i class="fas fa-bookmark"></i>
+            <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-[#e23636]/15 border border-[#e23636]/30 flex items-center justify-center text-[#e23636]">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+                        </svg>
                     </div>
-                    <h1 id="list-crud-title" class="text-lg font-bold text-white">Create Watchlist</h1>
+                    <h1 id="list-crud-title" class="font-display text-xl font-medium text-[#ededf0]">Create Watchlist</h1>
                 </div>
-                <button type="button" id="close-list-crud-btn" aria-label="Close modal" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-gray-800 transition">
-                    <i class="fas fa-times"></i>
+                <button type="button" id="close-list-crud-btn" aria-label="Close modal" class="text-[#868692] hover:text-[#ededf0] p-1.5 rounded-lg hover:bg-white/[0.06] transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
             </div>
             <div>
-                <label for="list-crud-input" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Watchlist Name</label>
+                <label for="list-crud-input" class="block text-xs font-medium text-[#a4a4b0] mb-2">Watchlist name</label>
                 <input id="list-crud-input" type="text" maxlength="60" required autofocus autocomplete="off"
-                       placeholder="e.g., Road to Doomsday"
-                       class="w-full px-3.5 py-2.5 bg-darkbg border border-gray-700 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-marvel focus:ring-1 focus:ring-marvel transition">
+                       placeholder="Road to Doomsday"
+                       class="w-full h-10 px-3.5 bg-[#0b0b0e] border border-[var(--border-hairline)] rounded-lg text-sm text-[#ededf0] placeholder-[#868692] focus:outline-none focus:border-[#e23636]/75 transition-colors">
             </div>
-            <div class="flex items-center justify-end gap-2.5 pt-1">
-                <button type="button" id="cancel-list-crud-btn" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold transition">Cancel</button>
-                <button type="submit" id="save-list-crud-btn" class="px-4 py-2 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">Save List</button>
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" id="cancel-list-crud-btn" class="btn-secondary h-9 px-4 rounded-lg text-xs font-medium">Cancel</button>
+                <button type="submit" id="save-list-crud-btn" class="btn-primary h-9 px-4 rounded-lg text-xs font-medium">Save List</button>
             </div>
         </form>
     </dialog>
 
     <!-- Custom List Delete Confirmation Modal (Native Dialog) -->
-    <dialog id="list-delete-modal" closedby="any" aria-labelledby="list-delete-title" class="m-auto w-[calc(100%-2rem)] max-w-md bg-cardbg border border-gray-800 rounded-2xl p-0 shadow-2xl text-gray-200">
+    <dialog id="list-delete-modal" closedby="any" aria-labelledby="list-delete-title" class="m-auto w-[calc(100%-2rem)] max-w-md bg-[#121216] border border-[var(--border-strong)] rounded-2xl p-0 shadow-2xl text-[#ededf0]">
         <div class="p-6 flex flex-col gap-5">
-            <div class="flex items-center gap-3 border-b border-gray-800 pb-3.5">
-                <div class="w-9 h-9 rounded-lg bg-red-950/80 border border-red-800/80 flex items-center justify-center text-marvel">
-                    <i class="fas fa-exclamation-triangle"></i>
+            <div class="flex items-center gap-3 border-b border-[var(--border-hairline)] pb-4">
+                <div class="w-9 h-9 rounded-lg bg-[#e23636]/15 border border-[#e23636]/35 flex items-center justify-center text-[#e23636]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
                 </div>
                 <div>
-                    <h1 id="list-delete-title" class="text-lg font-bold text-white">Delete Watchlist?</h1>
-                    <p class="text-xs text-gray-400">Your global watched progress will remain intact.</p>
+                    <h1 id="list-delete-title" class="font-display text-xl font-medium text-[#ededf0]">Delete Watchlist?</h1>
+                    <p class="text-xs text-[#868692]">Your global watched progress will remain intact.</p>
                 </div>
             </div>
-            <p class="text-sm text-gray-300">Are you sure you want to delete <strong id="list-delete-name" class="text-white">this list</strong>?</p>
-            <div class="flex items-center justify-end gap-2.5 pt-1">
-                <button type="button" id="cancel-list-delete-btn" autofocus class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold transition">Cancel</button>
-                <button type="button" id="confirm-list-delete-btn" class="px-4 py-2 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">Delete List</button>
+            <p class="text-sm text-[#a4a4b0]">Are you sure you want to delete <strong id="list-delete-name" class="text-[#ededf0] font-medium">this list</strong>?</p>
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" id="cancel-list-delete-btn" autofocus class="btn-secondary h-9 px-4 rounded-lg text-xs font-medium">Cancel</button>
+                <button type="button" id="confirm-list-delete-btn" class="btn-primary h-9 px-4 rounded-lg text-xs font-medium">Delete List</button>
             </div>
         </div>
     </dialog>
 
     <!-- Bulk Picker Modal: Edit List Titles (Native Dialog) -->
-    <dialog id="list-picker-modal" closedby="any" aria-labelledby="list-picker-title" class="m-auto w-[calc(100%-1.5rem)] max-w-2xl max-h-[88vh] bg-cardbg border border-gray-800 rounded-2xl p-0 shadow-2xl text-gray-200 overflow-hidden">
+    <dialog id="list-picker-modal" closedby="any" aria-labelledby="list-picker-title" class="m-auto w-[calc(100%-1.5rem)] max-w-2xl max-h-[88vh] bg-[#121216] border border-[var(--border-strong)] rounded-2xl p-0 shadow-2xl text-[#ededf0] overflow-hidden">
         <div class="flex flex-col max-h-[88vh]">
             <!-- Header -->
-            <div class="flex items-center justify-between px-5 py-4 border-b border-gray-800 bg-cardbg">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border-hairline)] bg-[#121216]">
                 <div class="min-w-0 pr-3">
-                    <h1 id="list-picker-title" class="text-lg font-bold text-white truncate">Edit List Titles</h1>
-                    <p class="text-xs text-gray-400 truncate mt-0.5">Select movies &amp; series for <span id="list-picker-list-name" class="text-marvel font-semibold"></span></p>
+                    <h1 id="list-picker-title" class="font-display text-xl font-medium text-[#ededf0] truncate">Edit List Titles</h1>
+                    <p class="text-xs text-[#868692] truncate mt-0.5">Select movies &amp; series for <span id="list-picker-list-name" class="text-[#ededf0] font-medium"></span></p>
                 </div>
                 <div class="flex items-center gap-2.5 flex-shrink-0">
-                    <span id="list-picker-selected-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-marvel/20 border border-marvel/40 text-marvel">0 selected</span>
-                    <button type="button" id="close-list-picker-btn" aria-label="Close modal" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-gray-800 transition">
-                        <i class="fas fa-times text-base"></i>
+                    <span id="list-picker-selected-count" class="font-mono-meta text-xs font-medium px-2.5 py-1 rounded-md bg-[#1e1e26] border border-[var(--border-hairline)] text-[#ededf0]">0 selected</span>
+                    <button type="button" id="close-list-picker-btn" aria-label="Close modal" class="text-[#868692] hover:text-[#ededf0] p-1.5 rounded-lg hover:bg-white/[0.06] transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
                     </button>
                 </div>
             </div>
 
             <!-- Picker Controls -->
-            <div class="px-5 py-3 bg-darkbg/80 border-b border-gray-800 flex flex-col gap-2.5">
+            <div class="px-5 py-3 bg-[#0b0b0e] border-b border-[var(--border-hairline)] flex flex-col gap-3">
                 <div class="relative">
-                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <svg class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#868692] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
                     <input id="list-picker-search" type="text" autocomplete="off" spellcheck="false" autofocus
-                           placeholder="Filter catalog by title or year..."
-                           class="w-full pl-8 pr-3 py-2 bg-cardbg border border-gray-800 rounded-lg text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-marvel">
+                           aria-label="Filter catalog by title or year"
+                           placeholder="Filter by title or year"
+                           class="w-full h-9 pl-9 pr-3 bg-[#121216] border border-[var(--border-hairline)] rounded-lg text-xs sm:text-sm text-[#ededf0] placeholder-[#868692] focus:outline-none focus:border-[#e23636]/75 transition-colors">
                 </div>
                 <div class="flex items-center justify-between flex-wrap gap-2">
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" data-picker-type="all" class="picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-marvel text-white border-marvel">All</button>
-                        <button type="button" data-picker-type="movie" class="picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-cardbg text-gray-400 border-gray-800 hover:text-white">Movies</button>
-                        <button type="button" data-picker-type="series" class="picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-cardbg text-gray-400 border-gray-800 hover:text-white">Series</button>
+                    <div class="flex items-center gap-1 p-1 rounded-lg bg-[#121216] border border-[var(--border-hairline)]">
+                        <button type="button" data-picker-type="all" class="picker-type-btn">All</button>
+                        <button type="button" data-picker-type="movie" class="picker-type-btn">Movies</button>
+                        <button type="button" data-picker-type="series" class="picker-type-btn">Series</button>
                     </div>
                     <div class="flex items-center gap-2 text-xs">
-                        <button type="button" id="picker-select-visible-btn" class="text-gray-300 hover:text-white font-semibold px-2 py-1 rounded bg-gray-800/80 hover:bg-gray-700 transition">Select Visible</button>
-                        <button type="button" id="picker-clear-visible-btn" class="text-gray-400 hover:text-red-300 font-semibold px-2 py-1 rounded bg-gray-800/80 hover:bg-gray-700 transition">Clear Visible</button>
+                        <button type="button" id="picker-select-visible-btn" class="btn-secondary h-8 px-2.5 rounded-md font-medium">Select Visible</button>
+                        <button type="button" id="picker-clear-visible-btn" class="btn-secondary h-8 px-2.5 rounded-md font-medium text-[#a4a4b0] hover:text-[#fca5a5]">Clear Visible</button>
                     </div>
                 </div>
             </div>
 
             <!-- Scrollable Catalog Body -->
-            <div id="list-picker-body" class="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-5 bg-darkbg/40">
+            <div id="list-picker-body" class="custom-scroll flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-5 bg-[#0b0b0e]/60">
                 <!-- Populated dynamically from window.mcuData -->
             </div>
 
             <!-- Footer -->
-            <div class="px-5 py-3.5 border-t border-gray-800 bg-cardbg flex items-center justify-end gap-2.5">
-                <button type="button" id="cancel-list-picker-btn" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold transition">Cancel</button>
-                <button type="button" id="save-list-picker-btn" class="px-4 py-2 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">Save Changes</button>
+            <div class="px-5 py-3.5 border-t border-[var(--border-hairline)] bg-[#121216] flex items-center justify-end gap-2">
+                <button type="button" id="cancel-list-picker-btn" class="btn-secondary h-9 px-4 rounded-lg text-xs font-medium">Cancel</button>
+                <button type="button" id="save-list-picker-btn" class="btn-primary h-9 px-4 rounded-lg text-xs font-medium">Save Changes</button>
             </div>
         </div>
     </dialog>
 
     <!-- Quick Add/Remove Title to Custom Lists Modal (Native Dialog) -->
-    <dialog id="quick-list-modal" closedby="any" aria-labelledby="quick-list-title" class="m-auto w-[calc(100%-2rem)] max-w-sm bg-cardbg border border-gray-800 rounded-2xl p-0 shadow-2xl text-gray-200 overflow-hidden">
+    <dialog id="quick-list-modal" closedby="any" aria-labelledby="quick-list-title" class="m-auto w-[calc(100%-2rem)] max-w-sm bg-[#121216] border border-[var(--border-strong)] rounded-2xl p-0 shadow-2xl text-[#ededf0] overflow-hidden">
         <div class="flex flex-col max-h-[82vh]">
             <!-- Header -->
-            <div class="flex items-center justify-between px-5 py-4 border-b border-gray-800">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border-hairline)]">
                 <div class="min-w-0 pr-2">
-                    <h1 id="quick-list-title" class="text-base font-bold text-white truncate">Save to Watchlist</h1>
-                    <p id="quick-list-movie-meta" class="text-xs text-gray-400 truncate mt-0.5"></p>
+                    <h1 id="quick-list-title" class="font-display text-lg font-medium text-[#ededf0] truncate">Save to Watchlist</h1>
+                    <p id="quick-list-movie-meta" class="font-mono-meta text-xs text-[#868692] truncate mt-0.5"></p>
                 </div>
-                <button type="button" id="close-quick-list-btn" aria-label="Close modal" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-gray-800 transition flex-shrink-0">
-                    <i class="fas fa-times"></i>
+                <button type="button" id="close-quick-list-btn" aria-label="Close modal" class="text-[#868692] hover:text-[#ededf0] p-1.5 rounded-lg hover:bg-white/[0.06] transition-colors flex-shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
             </div>
 
             <!-- List Checkboxes -->
-            <div id="quick-list-options" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2 max-h-64">
+            <div id="quick-list-options" class="custom-scroll flex-1 overflow-y-auto p-4 flex flex-col gap-2 max-h-64">
                 <!-- Populated dynamically -->
             </div>
 
             <!-- Inline Quick-Create Form -->
-            <form id="quick-list-create-form" class="p-4 border-t border-gray-800 bg-darkbg/70 flex items-center gap-2">
+            <form id="quick-list-create-form" class="p-4 border-t border-[var(--border-hairline)] bg-[#0b0b0e] flex items-center gap-2">
                 <input id="quick-list-new-name" type="text" maxlength="60" autocomplete="off"
-                       placeholder="New list name..."
-                       class="flex-1 min-w-0 px-3 py-2 bg-cardbg border border-gray-700 rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-marvel">
-                <button type="submit" class="px-3 py-2 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold transition whitespace-nowrap">
-                    <i class="fas fa-plus mr-1"></i>Add
+                       aria-label="New list name"
+                       placeholder="New list name"
+                       class="flex-1 min-w-0 h-9 px-3 bg-[#121216] border border-[var(--border-hairline)] rounded-lg text-xs text-[#ededf0] placeholder-[#868692] focus:outline-none focus:border-[#e23636]/75 transition-colors">
+                <button type="submit" class="btn-primary h-9 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1 whitespace-nowrap">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Add</span>
                 </button>
             </form>
         </div>
     </dialog>
 
     <!-- Toast Notification for Cloud Sync, Backup, and Status Updates -->
-    <div id="sync-toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-cardbg border border-marvel/50 text-gray-200 px-4 py-3 rounded-lg shadow-2xl transition-all duration-300 transform translate-y-8 opacity-0 pointer-events-none max-w-sm" role="alert" aria-live="assertive">
-        <i id="sync-toast-icon" class="fas fa-exclamation-circle text-marvel text-lg flex-shrink-0"></i>
-        <span id="sync-toast-msg" class="text-sm font-medium">Couldn't sync your progress to the cloud. It's saved locally.</span>
+    <div id="sync-toast" class="hidden fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#16161b] border border-[#e23636]/45 text-[#ededf0] px-4 py-3 rounded-xl shadow-2xl transition-[transform,opacity] duration-200 translate-y-8 opacity-0 pointer-events-none max-w-sm" role="alert" aria-live="assertive">
+        <span id="sync-toast-icon" class="w-5 h-5 flex items-center justify-center flex-shrink-0 text-[#e23636]" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+        </span>
+        <span id="sync-toast-msg" class="text-sm font-medium leading-snug">Couldn't sync your progress to the cloud. It's saved locally.</span>
     </div>
 
     <!-- STAGE 1: Synchronous Standalone Master Dataset -->
@@ -484,6 +620,61 @@
         const MEDIA_TAB_KEY = 'mcu_tracker_media_tab';
         const LISTS_STORAGE_KEY = 'mcu_tracker_lists';
         const ACTIVE_LIST_KEY = 'mcu_tracker_active_list';
+
+        // Unified 16px Lucide-style inline SVG icon set (zero font-flash)
+        const ICONS = {
+            google: '<svg class="w-4 h-4 text-[#e23636] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"></path></svg>',
+            signOut: '<svg class="w-4 h-4 text-[#868692] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>',
+            clock: '<svg class="w-3.5 h-3.5 text-[#868692] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+            bookmarkOutline: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>',
+            bookmarkFilled: '<svg class="w-4 h-4 text-[#e23636]" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>',
+            checkCircle: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>',
+            infoCircle: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>',
+            alertCircle: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>',
+            alertTriangle: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+            star: '<svg class="w-3 h-3 text-[#e0b043] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
+            check: '<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+            spinner: '<svg class="w-6 h-6 text-[#343440] icon-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>',
+            pickerWatched: '<svg class="w-3.5 h-3.5 text-[#e23636] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>'
+        };
+
+        // Top-layer dialog close transition helper (with discrete display fallback)
+        let supportsDisplayTransition;
+        function canTransitionDisplay() {
+            if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+            if (!window.CSS || !window.CSS.supports || !window.CSS.supports('transition-behavior', 'allow-discrete') || !document.body) {
+                return false;
+            }
+            const probe = document.createElement('div');
+            probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+            document.body.appendChild(probe);
+            getComputedStyle(probe).display;
+            probe.style.display = 'none';
+            supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+            probe.remove();
+            return supportsDisplayTransition;
+        }
+
+        function supportsTopLayerExit() {
+            return !!(window.CSS && window.CSS.supports && window.CSS.supports('overlay', 'auto') && canTransitionDisplay());
+        }
+
+        async function closeDialogAnimated(dialog) {
+            if (!dialog || !dialog.open) return;
+            if (!supportsTopLayerExit()) {
+                dialog.setAttribute('data-closing', '');
+                const animations = typeof dialog.getAnimations === 'function' ? dialog.getAnimations({ subtree: true }) : [];
+                if (animations.length > 0) {
+                    await Promise.race([
+                        Promise.allSettled(animations.map(a => a.finished)),
+                        new Promise(r => setTimeout(r, 400))
+                    ]);
+                }
+                if (!dialog.hasAttribute('data-closing')) return;
+                dialog.removeAttribute('data-closing');
+            }
+            dialog.close();
+        }
 
         // Single Source of Truth catalog index derived from window.mcuData
         const validTitleIds = new Set();
@@ -574,35 +765,52 @@
 
         // Centralized Toast Notification
         let toastTimeout = null;
+        let toastHideTimeout = null;
         function showToast(message, type = 'error', duration = 4000) {
             const toast = document.getElementById('sync-toast');
             const msgEl = document.getElementById('sync-toast-msg');
             const iconEl = document.getElementById('sync-toast-icon');
             if (!toast || !msgEl) return;
 
+            if (toastTimeout) clearTimeout(toastTimeout);
+            if (toastHideTimeout) clearTimeout(toastHideTimeout);
+
             msgEl.textContent = message;
 
-            // Reset accents
-            toast.classList.remove('border-marvel/50', 'border-emerald-500/60', 'border-gray-600/60');
-            
+            toast.classList.remove('border-[#e23636]/45', 'border-[#3fb984]/50', 'border-[#60a5fa]/45');
+
             if (type === 'success') {
-                toast.classList.add('border-emerald-500/60');
-                if (iconEl) iconEl.className = 'fas fa-check-circle text-emerald-400 text-lg flex-shrink-0';
+                toast.classList.add('border-[#3fb984]/50');
+                if (iconEl) {
+                    iconEl.className = 'w-5 h-5 flex items-center justify-center flex-shrink-0 text-[#3fb984]';
+                    iconEl.innerHTML = ICONS.checkCircle;
+                }
             } else if (type === 'info') {
-                toast.classList.add('border-gray-600/60');
-                if (iconEl) iconEl.className = 'fas fa-info-circle text-cyan-400 text-lg flex-shrink-0';
+                toast.classList.add('border-[#60a5fa]/45');
+                if (iconEl) {
+                    iconEl.className = 'w-5 h-5 flex items-center justify-center flex-shrink-0 text-[#60a5fa]';
+                    iconEl.innerHTML = ICONS.infoCircle;
+                }
             } else {
-                toast.classList.add('border-marvel/50');
-                if (iconEl) iconEl.className = 'fas fa-exclamation-circle text-marvel text-lg flex-shrink-0';
+                toast.classList.add('border-[#e23636]/45');
+                if (iconEl) {
+                    iconEl.className = 'w-5 h-5 flex items-center justify-center flex-shrink-0 text-[#e23636]';
+                    iconEl.innerHTML = ICONS.alertCircle;
+                }
             }
 
-            toast.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
-            toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            toast.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
+                toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            });
 
-            if (toastTimeout) clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
                 toast.classList.add('opacity-0', 'translate-y-8', 'pointer-events-none');
+                toastHideTimeout = setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 220);
             }, duration);
         };
 
@@ -700,7 +908,7 @@
             const container = document.getElementById('movies-container');
             const loading = document.getElementById('loading-state');
             if (!container || !window.mcuData) return;
-            
+
             let html = '';
             let gIndex = 0;
 
@@ -708,100 +916,108 @@
                 html += `
                     <section class="saga-section flex flex-col gap-8" id="saga-${sagaIdx}">
                         <!-- Saga Header -->
-                        <div class="flex items-center gap-3 border-b-2 border-marvel pb-3 pt-2">
-                            <span class="w-2.5 h-8 bg-marvel rounded-sm shadow-md shadow-marvel/30"></span>
+                        <div class="flex items-start gap-3.5 border-b border-[var(--border-hairline)] pb-4">
+                            <span class="w-0.5 h-7 bg-[#e23636] rounded-full mt-1 flex-shrink-0" aria-hidden="true"></span>
                             <div>
-                                <h2 class="text-2xl sm:text-3xl font-black text-white uppercase tracking-wider">${saga.saga}</h2>
-                                ${saga.subtitle ? `<p class="text-gray-400 text-xs sm:text-sm font-semibold tracking-wide uppercase mt-0.5">${saga.subtitle}</p>` : ''}
+                                <h2 class="font-display text-2xl sm:text-3xl font-medium text-[#ededf0] tracking-[-0.015em] leading-tight">${escapeHtml(saga.saga)}</h2>
+                                ${saga.subtitle ? `<p class="text-[#868692] text-xs sm:text-sm font-normal mt-1">${escapeHtml(saga.subtitle)}</p>` : ''}
                             </div>
                         </div>
-                        
+
                         <div class="flex flex-col gap-10">
                 `;
 
                 saga.groups.forEach((groupObj) => {
                     html += `
                         <div class="group-section" id="group-${gIndex}">
-                            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 border-b border-gray-800 pb-2">
-                                <div>
-                                    <h3 class="text-xl md:text-2xl font-black text-white tracking-tight">${groupObj.phase}</h3>
-                                    <p class="text-marvel font-semibold tracking-wide text-xs md:text-sm mt-1 uppercase">${groupObj.title}</p>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5 pb-3 border-b border-[var(--border-hairline)]">
+                                <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                                    <h3 class="font-display text-xl sm:text-2xl font-medium text-[#ededf0] tracking-[-0.01em]">${escapeHtml(groupObj.phase)}</h3>
+                                    <span class="text-[#343440]" aria-hidden="true">/</span>
+                                    <p class="text-[#a4a4b0] text-xs sm:text-sm font-normal">${escapeHtml(groupObj.title)}</p>
                                 </div>
-                                <div class="text-gray-400 text-sm font-semibold mt-2 md:mt-0 bg-gray-900 px-3 py-1 rounded-full border border-gray-800" id="group-progress-${gIndex}">
-                                    0 / ${groupObj.movies.length} Watched
+                                <div class="font-mono-meta text-xs text-[#868692] self-start sm:self-auto px-2.5 py-1 rounded-md bg-[#121216] border border-[var(--border-hairline)]" id="group-progress-${gIndex}">
+                                    0 / ${groupObj.movies.length} watched
                                 </div>
                             </div>
-                            
-                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
                     `;
 
                     groupObj.movies.forEach(movie => {
                         const fallbackUrl = 'images/placeholder.svg';
                         const imageSrc = movie.poster ? movie.poster : fallbackUrl;
-                        
+                        const safeTitle = escapeHtml(movie.title);
+
                         // Series badge
                         const badgeHtml = movie.badge
-                            ? `<span class="absolute top-2 left-2 z-20 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-black/80 border border-gray-700 text-marvel backdrop-blur-sm shadow-md">${movie.badge}</span>`
+                            ? `<span class="absolute top-2 left-2 z-20 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#0b0b0e]/90 border border-white/10 text-[#ededf0] backdrop-blur-sm inline-flex items-center gap-1.5 max-w-[calc(100%-4.5rem)] truncate"><span class="w-1.5 h-1.5 rounded-full bg-[#e23636] flex-shrink-0" aria-hidden="true"></span><span class="truncate">${escapeHtml(movie.badge)}</span></span>`
                             : '';
 
                         // IMDb Badge
-                        const imdbBadge = movie.imdb && movie.imdb !== "N/A" 
-                            ? `<div class="absolute top-2 right-2 bg-black/80 text-yellow-500 text-xs font-bold px-2 py-1 rounded-md z-30 backdrop-blur-sm border border-yellow-500/30 shadow-lg flex items-center gap-1"><i class="fas fa-star"></i> ${movie.imdb}</div>` 
+                        const imdbBadge = movie.imdb && movie.imdb !== "N/A"
+                            ? `<div class="absolute top-2 right-2 z-30 px-2 py-0.5 rounded-md bg-[#0b0b0e]/90 border border-white/10 text-[#ededf0] font-mono-meta text-[11px] font-medium backdrop-blur-sm inline-flex items-center gap-1">${ICONS.star}<span>${escapeHtml(movie.imdb)}</span></div>`
                             : '';
-                        
+
                         html += `
-                            <div class="movie-card relative bg-cardbg rounded-xl overflow-hidden cursor-pointer group border border-gray-800 flex flex-col h-full shadow-md" 
+                            <div class="movie-card relative overflow-hidden cursor-pointer group flex flex-col h-full"
+                                 role="button"
+                                 tabindex="0"
+                                 aria-pressed="false"
+                                 aria-label="${safeTitle} (${escapeHtml(movie.year)}), toggle watched"
                                  onclick="toggleMovie('${movie.id}')"
+                                 onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleMovie('${movie.id}'); }"
                                  id="card-${movie.id}"
                                  data-id="${movie.id}"
                                  data-type="${movie.type || 'movie'}"
                                  data-title="${movie.title.toLowerCase().replace(/"/g, '&quot;')}"
                                  data-year="${movie.year}">
-                                
-                                <!-- Poster Area -->
-                                <div class="relative aspect-[2/3] w-full bg-gray-900 overflow-hidden flex items-center justify-center">
+
+                                <!-- Poster Area (Strict 2:3 Aspect Ratio) -->
+                                <div class="poster-frame w-full flex items-center justify-center">
                                     ${badgeHtml}
                                     ${imdbBadge}
                                     <!-- Quick Watchlist Bookmark Button -->
                                     <button type="button"
                                             onclick="event.stopPropagation(); openQuickListModal('${movie.id}')"
+                                            onkeydown="event.stopPropagation()"
                                             id="list-btn-${movie.id}"
-                                            aria-label="Add or remove ${escapeHtml(movie.title)} from custom lists"
-                                            title="Add to / remove from custom lists"
-                                            class="absolute bottom-2 right-2 z-30 w-8 h-8 rounded-lg bg-black/80 hover:bg-marvel text-gray-300 hover:text-white border border-gray-700/80 backdrop-blur-sm shadow-lg flex items-center justify-center transition duration-150">
-                                        <i class="far fa-bookmark text-xs" id="list-icon-${movie.id}"></i>
+                                            aria-label="Save ${safeTitle} to custom lists"
+                                            title="Add to or remove from custom lists"
+                                            class="absolute bottom-2 right-2 z-30 w-8 h-8 rounded-lg bg-[#0b0b0e]/90 hover:bg-[#1e1e26] text-[#a4a4b0] hover:text-white border border-white/15 hover:border-white/30 backdrop-blur-sm flex items-center justify-center transition-colors">
+                                        <span id="list-icon-${movie.id}" class="flex items-center justify-center" aria-hidden="true">${ICONS.bookmarkOutline}</span>
                                     </button>
-                                    <!-- Image Tag with lazy loading & explicit dimensions to prevent layout shift -->
-                                    <img src="${imageSrc}" 
+                                    <!-- Poster Image -->
+                                    <img src="${imageSrc}"
                                          loading="lazy"
                                          width="400"
                                          height="600"
                                          onerror="this.onerror=null; this.src='images/placeholder.svg';"
                                          onload="const sp = document.getElementById('spinner-${movie.id}'); if (sp) sp.style.display='none';"
-                                         alt="${movie.title} poster" 
-                                         class="poster-image w-full h-full object-cover opacity-80 group-hover:opacity-100 z-10 relative" 
+                                         alt="${safeTitle} poster"
+                                         class="poster-image w-full h-full object-cover z-10 relative"
                                          id="img-${movie.id}">
-                                    
+
                                     <!-- Loading Spinner -->
-                                    <div id="spinner-${movie.id}" class="absolute inset-0 flex items-center justify-center bg-gray-900 z-0 pointer-events-none">
-                                        <i class="fas fa-spinner fa-spin text-gray-700 text-2xl"></i>
+                                    <div id="spinner-${movie.id}" class="absolute inset-0 flex items-center justify-center bg-[#0f0f13] z-0 pointer-events-none">
+                                        ${ICONS.spinner}
                                     </div>
-                                    
-                                    <!-- Check Overlay -->
-                                    <div id="overlay-${movie.id}" class="check-overlay absolute inset-0 bg-black/65 flex items-center justify-center opacity-0 z-20 backdrop-blur-[2px]">
-                                        <div class="bg-marvel text-white rounded-full w-14 h-14 flex items-center justify-center transform scale-50 transition-transform duration-300 shadow-[0_0_15px_rgba(226,54,54,0.7)]" id="check-icon-${movie.id}">
-                                            <i class="fas fa-check text-2xl"></i>
+
+                                    <!-- Tactile Watched Overlay -->
+                                    <div id="overlay-${movie.id}" class="check-overlay absolute inset-0 flex items-center justify-center opacity-0 z-20 pointer-events-none">
+                                        <div class="check-medallion rounded-full w-12 h-12 flex items-center justify-center transform scale-75" id="check-icon-${movie.id}">
+                                            ${ICONS.check}
                                         </div>
                                     </div>
                                 </div>
-                                
-                                <!-- Details Area -->
-                                <div class="p-4 flex-grow flex flex-col justify-between bg-gradient-to-t from-cardbg to-gray-900 border-t border-gray-800">
-                                    <h4 class="font-bold text-sm md:text-base text-gray-100 leading-tight mb-3">${movie.title}</h4>
-                                    
-                                    <div class="flex justify-between items-center text-xs font-semibold text-gray-400">
-                                        <span class="bg-darkbg px-2 py-1 rounded shadow-inner border border-gray-800"><i class="far fa-calendar-alt text-marvel/80 mr-1"></i>${movie.year}</span>
-                                        <span class="bg-darkbg px-2 py-1 rounded shadow-inner border border-gray-800"><i class="far fa-clock text-marvel/80 mr-1"></i>${movie.duration}</span>
+
+                                <!-- Card Details Footer -->
+                                <div class="p-3 flex-grow flex flex-col justify-between gap-2 bg-[#16161b] border-t border-[var(--border-hairline)]">
+                                    <h4 class="font-medium text-sm text-[#ededf0] leading-snug line-clamp-2">${safeTitle}</h4>
+
+                                    <div class="flex justify-between items-center gap-2 text-xs font-mono-meta text-[#868692]">
+                                        <span class="truncate">${escapeHtml(movie.year)}</span>
+                                        <span class="whitespace-nowrap flex-shrink-0">${escapeHtml(movie.duration)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -861,7 +1077,7 @@
 
             if (window.userLists.length === 0) {
                 const hint = document.createElement('span');
-                hint.className = 'text-xs text-gray-400 font-medium';
+                hint.className = 'text-xs text-[#868692] font-normal px-1';
                 hint.textContent = 'Create a custom watchlist to track specific MCU marathons.';
                 pillsEl.appendChild(hint);
             } else {
@@ -870,13 +1086,15 @@
                     const pill = document.createElement('button');
                     pill.type = 'button';
                     pill.className = isActive
-                        ? 'px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 bg-marvel/20 text-white border-marvel shadow-sm'
-                        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-darkbg text-gray-400 border-gray-800 hover:text-gray-200 hover:border-gray-600';
+                        ? 'h-8 px-3 rounded-lg text-xs font-medium border transition-colors flex items-center gap-2 bg-[#1e1e26] text-[#ededf0] border-[#e23636]/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                        : 'h-8 px-3 rounded-lg text-xs font-medium border transition-colors flex items-center gap-2 bg-[#0b0b0e] text-[#a4a4b0] border-[var(--border-hairline)] hover:text-[#ededf0] hover:border-[var(--border-strong)]';
 
                     const nameSpan = document.createElement('span');
                     nameSpan.textContent = list.name;
                     const countSpan = document.createElement('span');
-                    countSpan.className = 'text-[10px] px-1.5 py-0.5 rounded-full bg-black/40 text-gray-300';
+                    countSpan.className = isActive
+                        ? 'font-mono-meta text-[11px] px-1.5 py-0.5 rounded bg-[#e23636]/20 text-[#ededf0]'
+                        : 'font-mono-meta text-[11px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#868692]';
                     countSpan.textContent = String(list.items.length);
 
                     pill.appendChild(nameSpan);
@@ -958,34 +1176,34 @@
                         const membershipCount = listMembershipCount.get(movie.id) || 0;
                         if (listBtn && listIcon) {
                             if (membershipCount > 0) {
-                                listIcon.className = 'fas fa-bookmark text-xs text-marvel';
-                                listBtn.classList.add('border-marvel/70');
-                                listBtn.classList.remove('border-gray-700/80');
+                                listIcon.innerHTML = ICONS.bookmarkFilled;
+                                listBtn.classList.add('border-[#e23636]/60');
+                                listBtn.classList.remove('border-white/15');
                                 listBtn.title = `In ${membershipCount} custom list(s)`;
                             } else {
-                                listIcon.className = 'far fa-bookmark text-xs';
-                                listBtn.classList.remove('border-marvel/70');
-                                listBtn.classList.add('border-gray-700/80');
-                                listBtn.title = 'Add to / remove from custom lists';
+                                listIcon.innerHTML = ICONS.bookmarkOutline;
+                                listBtn.classList.remove('border-[#e23636]/60');
+                                listBtn.classList.add('border-white/15');
+                                listBtn.title = 'Add to or remove from custom lists';
                             }
                         }
 
                         if (isWatched) {
                             if (card && overlay && checkIcon) {
-                                card.classList.add('border-marvel');
-                                card.classList.remove('border-gray-800');
+                                card.classList.add('is-watched');
+                                card.setAttribute('aria-pressed', 'true');
                                 overlay.classList.remove('opacity-0');
                                 overlay.classList.add('opacity-100');
-                                checkIcon.classList.remove('scale-50');
+                                checkIcon.classList.remove('scale-75');
                                 checkIcon.classList.add('scale-100');
                             }
                         } else {
                             if (card && overlay && checkIcon) {
-                                card.classList.remove('border-marvel');
-                                card.classList.add('border-gray-800');
+                                card.classList.remove('is-watched');
+                                card.setAttribute('aria-pressed', 'false');
                                 overlay.classList.add('opacity-0');
                                 overlay.classList.remove('opacity-100');
-                                checkIcon.classList.add('scale-50');
+                                checkIcon.classList.add('scale-75');
                                 checkIcon.classList.remove('scale-100');
                             }
                         }
@@ -1007,7 +1225,8 @@
                     // Update Group Progress badge
                     const groupProgressEl = document.getElementById(`group-progress-${gIndex}`);
                     if (groupProgressEl) {
-                        groupProgressEl.innerHTML = `<span class="${groupWatched === groupTotal && groupTotal > 0 ? 'text-marvel font-bold' : 'text-gray-200'}">${groupWatched}</span> / ${groupTotal} Watched`;
+                        const isComplete = groupWatched === groupTotal && groupTotal > 0;
+                        groupProgressEl.innerHTML = `<span class="${isComplete ? 'text-[#e23636] font-medium' : 'text-[#ededf0] font-medium'}">${groupWatched}</span> / ${groupTotal} watched`;
                     }
                     gIndex++;
                 });
@@ -1033,7 +1252,7 @@
             if (progressBar) progressBar.style.width = `${progressPercent}%`;
             if (progressText) progressText.innerText = `${progressPercent}% (${scopedWatched}/${scopedTotal})`;
             if (watchtimeEl) {
-                watchtimeEl.innerHTML = `<i class="far fa-clock mr-1"></i>${formatMinutes(scopedWatchedMins)} watched of ${formatMinutes(scopedTotalMins)}`;
+                watchtimeEl.innerHTML = `${ICONS.clock}<span>${formatMinutes(scopedWatchedMins)} watched of ${formatMinutes(scopedTotalMins)}</span>`;
             }
             if (progressLabel) {
                 if (currentMediaTab === 'movies') {
@@ -1055,7 +1274,7 @@
             const searchInput = document.getElementById('search-input');
             const searchQuery = (searchInput ? searchInput.value : '').trim().toLowerCase();
             const clearBtn = document.getElementById('search-clear-btn');
-            
+
             if (clearBtn) {
                 if (searchQuery.length > 0) {
                     clearBtn.classList.remove('hidden');
@@ -1168,11 +1387,16 @@
         function applyTabStyles() {
             ['all', 'movies', 'series', 'lists'].forEach(tab => {
                 const btn = document.getElementById(`tab-${tab}`);
+                const countEl = document.getElementById(`count-tab-${tab}`);
                 if (!btn) return;
-                if (tab === currentMediaTab) {
-                    btn.className = 'media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-marvel text-white border-marvel shadow-sm';
+                const isActive = (tab === currentMediaTab);
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                if (isActive) {
+                    btn.className = 'media-tab h-9 px-3 sm:px-3.5 rounded-lg text-xs sm:text-sm font-medium border transition-colors flex items-center justify-center gap-2 bg-[#1e1e26] text-[#ededf0] border-[#e23636]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]';
+                    if (countEl) countEl.className = 'font-mono-meta text-[11px] px-1.5 py-0.5 rounded bg-[#e23636]/20 text-[#ededf0]';
                 } else {
-                    btn.className = 'media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200';
+                    btn.className = 'media-tab h-9 px-3 sm:px-3.5 rounded-lg text-xs sm:text-sm font-medium border transition-colors flex items-center justify-center gap-2 bg-transparent text-[#868692] border-transparent hover:text-[#ededf0] hover:bg-white/[0.04]';
+                    if (countEl) countEl.className = 'font-mono-meta text-[11px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#868692]';
                 }
             });
         }
@@ -1182,10 +1406,12 @@
             ['all', 'unwatched', 'watched'].forEach(st => {
                 const btn = document.getElementById(`status-filter-${st}`);
                 if (!btn) return;
-                if (st === currentStatusFilter) {
-                    btn.className = 'status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-gray-800 text-white border-marvel/60 shadow-sm';
+                const isActive = (st === currentStatusFilter);
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                if (isActive) {
+                    btn.className = 'status-filter-btn flex-1 md:flex-none h-9 px-3 rounded-lg text-xs font-medium border transition-colors bg-[#1e1e26] text-[#ededf0] border-[var(--border-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]';
                 } else {
-                    btn.className = 'status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200';
+                    btn.className = 'status-filter-btn flex-1 md:flex-none h-9 px-3 rounded-lg text-xs font-medium border transition-colors bg-transparent text-[#868692] border-transparent hover:text-[#ededf0] hover:bg-white/[0.04]';
                 }
             });
         }
@@ -1219,6 +1445,7 @@
                 if (saveBtn) saveBtn.textContent = 'Create & Pick Titles';
                 inputEl.value = '';
             }
+            dialog.removeAttribute('data-closing');
             dialog.showModal();
             inputEl.focus();
             inputEl.select();
@@ -1231,6 +1458,7 @@
             if (!dialog || !target) return;
             deleteTargetListId = listId;
             if (nameEl) nameEl.textContent = `"${target.name}"`;
+            dialog.removeAttribute('data-closing');
             dialog.showModal();
         }
 
@@ -1267,8 +1495,13 @@
                     groupWrap.className = 'flex flex-col gap-1.5';
 
                     const groupHeading = document.createElement('div');
-                    groupHeading.className = 'text-[11px] font-bold uppercase tracking-wider text-marvel px-1 pt-1';
-                    groupHeading.textContent = `${saga.saga} • ${groupObj.phase}`;
+                    groupHeading.className = 'text-xs font-medium text-[#a4a4b0] px-1 pt-1 pb-0.5 flex items-center gap-2';
+                    const dot = document.createElement('span');
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-[#e23636] flex-shrink-0';
+                    const headingText = document.createElement('span');
+                    headingText.textContent = `${saga.saga} · ${groupObj.phase}`;
+                    groupHeading.appendChild(dot);
+                    groupHeading.appendChild(headingText);
                     groupWrap.appendChild(groupHeading);
 
                     matchedMovies.forEach(movie => {
@@ -1276,7 +1509,7 @@
                         const isWatched = !!window.userProgress[movie.id];
 
                         const label = document.createElement('label');
-                        label.className = 'flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-cardbg/90 hover:bg-gray-800/80 border border-gray-800 cursor-pointer transition select-none';
+                        label.className = 'flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-[#121216] hover:bg-[#1e1e26] border border-[var(--border-hairline)] cursor-pointer transition-colors select-none';
 
                         const left = document.createElement('div');
                         left.className = 'flex items-center gap-3 min-w-0';
@@ -1296,20 +1529,22 @@
                         textWrap.className = 'min-w-0';
 
                         const titleRow = document.createElement('div');
-                        titleRow.className = 'text-xs sm:text-sm font-semibold text-gray-100 truncate flex items-center gap-1.5';
+                        titleRow.className = 'text-xs sm:text-sm font-medium text-[#ededf0] truncate flex items-center gap-1.5';
                         const titleSpan = document.createElement('span');
+                        titleSpan.className = 'truncate';
                         titleSpan.textContent = movie.title;
                         titleRow.appendChild(titleSpan);
                         if (isWatched) {
-                            const watchedBadge = document.createElement('i');
-                            watchedBadge.className = 'fas fa-check-circle text-marvel text-[11px] flex-shrink-0';
+                            const watchedBadge = document.createElement('span');
+                            watchedBadge.className = 'inline-flex items-center flex-shrink-0';
                             watchedBadge.title = 'Watched';
+                            watchedBadge.innerHTML = ICONS.pickerWatched;
                             titleRow.appendChild(watchedBadge);
                         }
 
                         const metaRow = document.createElement('div');
-                        metaRow.className = 'text-[11px] text-gray-400 flex items-center gap-2';
-                        metaRow.textContent = `${movie.year} • ${movie.type === 'series' ? 'Series' : 'Movie'} • ${movie.duration}`;
+                        metaRow.className = 'font-mono-meta text-[11px] text-[#868692] flex items-center gap-2';
+                        metaRow.textContent = `${movie.year} · ${movie.type === 'series' ? 'Series' : 'Movie'} · ${movie.duration}`;
 
                         textWrap.appendChild(titleRow);
                         textWrap.appendChild(metaRow);
@@ -1327,11 +1562,20 @@
 
             if (matchCount === 0) {
                 const emptyMsg = document.createElement('p');
-                emptyMsg.className = 'text-center text-sm text-gray-500 py-8';
+                emptyMsg.className = 'text-center text-sm text-[#868692] py-8';
                 emptyMsg.textContent = 'No catalog titles match your filter.';
                 body.appendChild(emptyMsg);
             }
             updatePickerCountBadge();
+        }
+
+        function applyPickerTypeStyles() {
+            document.querySelectorAll('.picker-type-btn').forEach(btn => {
+                const isActive = (btn.dataset.pickerType || 'all') === pickerTypeFilter;
+                btn.className = isActive
+                    ? 'picker-type-btn h-7 px-2.5 rounded-md text-xs font-medium border transition-colors bg-[#1e1e26] text-[#ededf0] border-[#e23636]/60'
+                    : 'picker-type-btn h-7 px-2.5 rounded-md text-xs font-medium border transition-colors bg-transparent text-[#868692] border-transparent hover:text-[#ededf0]';
+            });
         }
 
         function openListPickerModal(listId) {
@@ -1347,14 +1591,9 @@
             if (listNameEl) listNameEl.textContent = target.name;
             if (searchEl) searchEl.value = '';
 
-            document.querySelectorAll('.picker-type-btn').forEach(btn => {
-                const isAll = btn.dataset.pickerType === 'all';
-                btn.className = isAll
-                    ? 'picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-marvel text-white border-marvel'
-                    : 'picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-cardbg text-gray-400 border-gray-800 hover:text-white';
-            });
-
+            applyPickerTypeStyles();
             renderPickerBody();
+            dialog.removeAttribute('data-closing');
             dialog.showModal();
         }
 
@@ -1365,8 +1604,8 @@
 
             if (window.userLists.length === 0) {
                 const empty = document.createElement('p');
-                empty.className = 'text-xs text-gray-400 text-center py-4';
-                empty.textContent = 'No custom watchlists yet. Create one below to save this title!';
+                empty.className = 'text-xs text-[#868692] text-center py-4';
+                empty.textContent = 'No custom watchlists yet. Create one below to save this title.';
                 optionsEl.appendChild(empty);
                 return;
             }
@@ -1374,7 +1613,7 @@
             window.userLists.forEach(list => {
                 const isInList = list.items.includes(quickTargetMovieId);
                 const label = document.createElement('label');
-                label.className = 'flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-darkbg/90 hover:bg-gray-800/80 border border-gray-800 cursor-pointer transition select-none';
+                label.className = 'flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-[#0b0b0e] hover:bg-[#1e1e26] border border-[var(--border-hairline)] cursor-pointer transition-colors select-none';
 
                 const left = document.createElement('div');
                 left.className = 'flex items-center gap-2.5 min-w-0';
@@ -1402,11 +1641,11 @@
                 });
 
                 const nameSpan = document.createElement('span');
-                nameSpan.className = 'text-xs sm:text-sm font-semibold text-gray-100 truncate';
+                nameSpan.className = 'text-xs sm:text-sm font-medium text-[#ededf0] truncate';
                 nameSpan.textContent = list.name;
 
                 const countSpan = document.createElement('span');
-                countSpan.className = 'text-[11px] px-2 py-0.5 rounded-full bg-cardbg border border-gray-800 text-gray-400 flex-shrink-0';
+                countSpan.className = 'font-mono-meta text-xs px-2 py-0.5 rounded bg-[#16161b] border border-[var(--border-hairline)] text-[#868692] flex-shrink-0';
                 countSpan.textContent = `${list.items.length}`;
 
                 left.appendChild(checkbox);
@@ -1428,6 +1667,7 @@
             if (metaEl) metaEl.textContent = `${movie.title} (${movie.year})`;
             if (newNameEl) newNameEl.value = '';
             renderQuickListOptions();
+            dialog.removeAttribute('data-closing');
             dialog.showModal();
         }
         window.openQuickListModal = openQuickListModal;
@@ -1441,17 +1681,17 @@
 
             const restore = () => {
                 pending = false;
-                btn.classList.add('bg-red-950/60', 'text-red-200');
-                btn.classList.remove('bg-marvel', 'text-white', 'border-red-600');
+                btn.classList.add('bg-[#e23636]/15', 'text-[#fca5a5]', 'border-[#e23636]/35');
+                btn.classList.remove('bg-[#c92a2a]', 'text-white', 'border-[#c92a2a]');
                 btn.innerHTML = originalHtml;
             };
 
             btn.addEventListener('click', async () => {
                 if (!pending) {
                     pending = true;
-                    btn.classList.remove('bg-red-950/60', 'text-red-200');
-                    btn.classList.add('bg-marvel', 'text-white', 'border-red-600');
-                    btn.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <span>${confirmLabel}</span>`;
+                    btn.classList.remove('bg-[#e23636]/15', 'text-[#fca5a5]', 'border-[#e23636]/35');
+                    btn.classList.add('bg-[#c92a2a]', 'text-white', 'border-[#c92a2a]');
+                    btn.innerHTML = `${ICONS.alertTriangle}<span>${confirmLabel}</span>`;
                     timer = setTimeout(restore, 4000);
                 } else {
                     if (timer) clearTimeout(timer);
@@ -1463,6 +1703,14 @@
 
         // Bind DOM event listeners
         function setupEventListeners() {
+            // Animate cancel / light-dismiss cleanly on native <dialog>
+            document.querySelectorAll('dialog').forEach(dialog => {
+                dialog.addEventListener('cancel', (e) => {
+                    e.preventDefault();
+                    closeDialogAnimated(dialog);
+                });
+            });
+
             // Light-dismiss fallback for native <dialog closedby="any">
             if (!('closedBy' in HTMLDialogElement.prototype)) {
                 const outside = (e, dialog) => {
@@ -1472,7 +1720,7 @@
                 document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
                     let pressedOutside = false;
                     dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
-                    dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+                    dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) closeDialogAnimated(dialog); });
                 });
             }
 
@@ -1525,8 +1773,8 @@
             const closeListCrudBtn = document.getElementById('close-list-crud-btn');
             const cancelListCrudBtn = document.getElementById('cancel-list-crud-btn');
 
-            if (closeListCrudBtn && listCrudModal) closeListCrudBtn.addEventListener('click', () => listCrudModal.close());
-            if (cancelListCrudBtn && listCrudModal) cancelListCrudBtn.addEventListener('click', () => listCrudModal.close());
+            if (closeListCrudBtn && listCrudModal) closeListCrudBtn.addEventListener('click', () => closeDialogAnimated(listCrudModal));
+            if (cancelListCrudBtn && listCrudModal) cancelListCrudBtn.addEventListener('click', () => closeDialogAnimated(listCrudModal));
             if (listCrudForm && listCrudModal && listCrudInput) {
                 listCrudForm.addEventListener('submit', async (e) => {
                     e.preventDefault();
@@ -1543,7 +1791,7 @@
                             renderListControls();
                             updateUIState();
                             filterUI();
-                            listCrudModal.close();
+                            await closeDialogAnimated(listCrudModal);
                             window.showToast(`Renamed watchlist to "${name}".`, 'success');
                             await triggerCloudSync();
                         }
@@ -1565,7 +1813,7 @@
                         updateUIState();
                         filterUI();
                         listCrudModal.close();
-                        window.showToast(`Created "${name}". Select titles below!`, 'success');
+                        window.showToast(`Created "${name}". Select titles below.`, 'success');
                         openListPickerModal(newList.id);
                         await triggerCloudSync();
                     }
@@ -1577,7 +1825,7 @@
             const cancelListDeleteBtn = document.getElementById('cancel-list-delete-btn');
             const confirmListDeleteBtn = document.getElementById('confirm-list-delete-btn');
 
-            if (cancelListDeleteBtn && listDeleteModal) cancelListDeleteBtn.addEventListener('click', () => listDeleteModal.close());
+            if (cancelListDeleteBtn && listDeleteModal) cancelListDeleteBtn.addEventListener('click', () => closeDialogAnimated(listDeleteModal));
             if (confirmListDeleteBtn && listDeleteModal) {
                 confirmListDeleteBtn.addEventListener('click', async () => {
                     const target = window.userLists.find(l => l.id === deleteTargetListId);
@@ -1588,7 +1836,7 @@
                     renderListControls();
                     updateUIState();
                     filterUI();
-                    listDeleteModal.close();
+                    await closeDialogAnimated(listDeleteModal);
                     window.showToast(`Deleted "${deletedName}".`, 'info');
                     await triggerCloudSync();
                 });
@@ -1603,19 +1851,14 @@
             const pickerSelectVisibleBtn = document.getElementById('picker-select-visible-btn');
             const pickerClearVisibleBtn = document.getElementById('picker-clear-visible-btn');
 
-            if (closeListPickerBtn && listPickerModal) closeListPickerBtn.addEventListener('click', () => listPickerModal.close());
-            if (cancelListPickerBtn && listPickerModal) cancelListPickerBtn.addEventListener('click', () => listPickerModal.close());
+            if (closeListPickerBtn && listPickerModal) closeListPickerBtn.addEventListener('click', () => closeDialogAnimated(listPickerModal));
+            if (cancelListPickerBtn && listPickerModal) cancelListPickerBtn.addEventListener('click', () => closeDialogAnimated(listPickerModal));
             if (pickerSearchEl) pickerSearchEl.addEventListener('input', () => renderPickerBody());
 
             document.querySelectorAll('.picker-type-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     pickerTypeFilter = btn.dataset.pickerType || 'all';
-                    document.querySelectorAll('.picker-type-btn').forEach(b => {
-                        const active = b === btn;
-                        b.className = active
-                            ? 'picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-marvel text-white border-marvel'
-                            : 'picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-cardbg text-gray-400 border-gray-800 hover:text-white';
-                    });
+                    applyPickerTypeStyles();
                     renderPickerBody();
                 });
             });
@@ -1644,7 +1887,7 @@
                 saveListPickerBtn.addEventListener('click', async () => {
                     const target = window.userLists.find(l => l.id === pickerTargetListId);
                     if (!target) {
-                        listPickerModal.close();
+                        await closeDialogAnimated(listPickerModal);
                         return;
                     }
                     target.items = Array.from(pickerSelectedSet).filter(id => validTitleIds.has(id));
@@ -1653,7 +1896,7 @@
                     renderListControls();
                     updateUIState();
                     filterUI();
-                    listPickerModal.close();
+                    await closeDialogAnimated(listPickerModal);
                     window.showToast(`"${target.name}" saved (${target.items.length} titles).`, 'success');
                     await triggerCloudSync();
                 });
@@ -1665,7 +1908,7 @@
             const quickListCreateForm = document.getElementById('quick-list-create-form');
             const quickListNewName = document.getElementById('quick-list-new-name');
 
-            if (closeQuickListBtn && quickListModal) closeQuickListBtn.addEventListener('click', () => quickListModal.close());
+            if (closeQuickListBtn && quickListModal) closeQuickListBtn.addEventListener('click', () => closeDialogAnimated(quickListModal));
             if (quickListCreateForm && quickListNewName) {
                 quickListCreateForm.addEventListener('submit', async (e) => {
                     e.preventDefault();
@@ -1723,17 +1966,32 @@
                 });
             }
 
+            // Data Modal Controls
+            const settingsBtn = document.getElementById('settings-btn');
+            const closeSettingsBtn = document.getElementById('close-settings-btn');
+            const settingsModal = document.getElementById('settings-modal');
+            const exportBtn = document.getElementById('export-json-btn');
+            const importBtn = document.getElementById('import-json-btn');
+            const importFile = document.getElementById('import-json-file');
+            const resetBtn = document.getElementById('reset-progress-btn');
+            const resetListsBtn = document.getElementById('reset-lists-btn');
+
+            function closeSettingsModal() {
+                if (!settingsModal) return;
+                settingsModal.classList.add('hidden');
+                if (settingsBtn) settingsBtn.focus();
+            }
+
             // Keyboard shortcut '/' and 'Escape'
             window.addEventListener('keydown', (e) => {
-                const modal = document.getElementById('settings-modal');
-                const isSettingsModalOpen = modal && !modal.classList.contains('hidden');
+                const isSettingsModalOpen = settingsModal && !settingsModal.classList.contains('hidden');
                 const isNativeDialogOpen = !!document.querySelector('dialog[open]');
                 const isAnyModalOpen = isSettingsModalOpen || isNativeDialogOpen;
 
                 if (e.key === 'Escape') {
-                    if (isNativeDialogOpen) return; // Native <dialog> handles Escape cleanly
+                    if (isNativeDialogOpen) return;
                     if (isSettingsModalOpen) {
-                        modal.classList.add('hidden');
+                        closeSettingsModal();
                         return;
                     }
                     if (searchInput && (document.activeElement === searchInput || searchInput.value)) {
@@ -1746,8 +2004,10 @@
                     if (tag !== 'input' && tag !== 'textarea' && !document.activeElement?.isContentEditable) {
                         e.preventDefault();
                         if (searchInput) {
-                            searchInput.focus();
-                            searchInput.select();
+                            requestAnimationFrame(() => {
+                                searchInput.focus();
+                                searchInput.select();
+                            });
                         }
                     }
                 }
@@ -1772,32 +2032,23 @@
                 });
             }
 
-            // Data Modal Controls
-            const settingsBtn = document.getElementById('settings-btn');
-            const closeSettingsBtn = document.getElementById('close-settings-btn');
-            const settingsModal = document.getElementById('settings-modal');
-            const exportBtn = document.getElementById('export-json-btn');
-            const importBtn = document.getElementById('import-json-btn');
-            const importFile = document.getElementById('import-json-file');
-            const resetBtn = document.getElementById('reset-progress-btn');
-            const resetListsBtn = document.getElementById('reset-lists-btn');
-
             if (settingsBtn && settingsModal) {
                 settingsBtn.addEventListener('click', () => {
                     settingsModal.classList.remove('hidden');
+                    if (closeSettingsBtn) closeSettingsBtn.focus();
                 });
             }
 
             if (closeSettingsBtn && settingsModal) {
                 closeSettingsBtn.addEventListener('click', () => {
-                    settingsModal.classList.add('hidden');
+                    closeSettingsModal();
                 });
             }
 
             if (settingsModal) {
                 settingsModal.addEventListener('click', (e) => {
                     if (e.target === settingsModal) {
-                        settingsModal.classList.add('hidden');
+                        closeSettingsModal();
                     }
                 });
             }
@@ -1823,7 +2074,7 @@
                         a.click();
                         document.body.removeChild(a);
                         URL.revokeObjectURL(url);
-                        window.showToast('Backup exported successfully!', 'success');
+                        window.showToast('Backup exported.', 'success');
                     } catch (err) {
                         console.error('Export error:', err);
                         window.showToast('Failed to export backup.', 'error');
@@ -1881,7 +2132,7 @@
                             await triggerCloudSync();
 
                             const listMsg = listsSource.length > 0 ? ` and ${newListsCount} new list(s)` : '';
-                            window.showToast(`Backup restored! ${newItemsMerged} title(s)${listMsg} merged.`, 'success');
+                            window.showToast(`Backup restored: ${newItemsMerged} title(s)${listMsg} merged.`, 'success');
                         } catch (err) {
                             console.error('Import parsing error:', err);
                             window.showToast('Error reading backup JSON file.', 'error');
@@ -1894,18 +2145,18 @@
             }
 
             // Double-confirmation Reset Watch Progress (preserves custom lists)
-            bindDoubleConfirmReset(resetBtn, 'Click again to confirm reset', async () => {
+            bindDoubleConfirmReset(resetBtn, 'Confirm reset', async () => {
                 window.userProgress = {};
                 saveProgress();
                 updateUIState();
                 filterUI();
                 await triggerCloudSync();
-                if (settingsModal) settingsModal.classList.add('hidden');
+                closeSettingsModal();
                 window.showToast('Watch progress has been reset.', 'info');
             });
 
             // Double-confirmation Clear Custom Lists (preserves watch progress)
-            bindDoubleConfirmReset(resetListsBtn, 'Click again to clear lists', async () => {
+            bindDoubleConfirmReset(resetListsBtn, 'Confirm clear lists', async () => {
                 window.userLists = [];
                 ensureActiveListId();
                 saveLists();
@@ -1913,7 +2164,7 @@
                 updateUIState();
                 filterUI();
                 await triggerCloudSync();
-                if (settingsModal) settingsModal.classList.add('hidden');
+                closeSettingsModal();
                 window.showToast('All custom watchlists have been cleared.', 'info');
             });
         }
@@ -1942,7 +2193,7 @@
             });
         }
     </script>
-    
+
     <!-- STAGE 3: Deferred Firebase Auth & Cloud Firestore Module -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1998,9 +2249,8 @@
             currentUser = user;
             if (user) {
                 const displayName = user.displayName ? user.displayName.split(' ')[0] : 'User';
-                authBtn.innerHTML = `<i class="fas fa-sign-out-alt text-gray-400"></i> ${displayName}`;
-                authBtn.classList.add('bg-cardbg');
-                
+                authBtn.innerHTML = `${ICONS.signOut}<span>${escapeHtml(displayName)}</span>`;
+
                 try {
                     const docRef = doc(db, "users", user.uid);
                     const docSnap = await getDoc(docRef);
@@ -2050,9 +2300,8 @@
                     if (typeof window.filterUI === 'function') window.filterUI();
                 }
             } else {
-                authBtn.innerHTML = `<i class="fab fa-google text-marvel"></i> Sign In`;
-                authBtn.classList.remove('bg-cardbg');
-                
+                authBtn.innerHTML = `${ICONS.google}<span>Sign In</span>`;
+
                 const stored = localStorage.getItem('mcu_tracker_progress');
                 const storedLists = localStorage.getItem('mcu_tracker_lists');
                 window.userProgress = stored ? JSON.parse(stored) : {};

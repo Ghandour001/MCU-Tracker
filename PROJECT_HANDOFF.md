@@ -456,15 +456,17 @@ function showToast(message, type = 'error', duration = 4000) {
 ## 6. UI / Design & User Interaction
 
 ### 6.1 Visual Design System
-- **Background Palette:** `#0f0f13` (Main background `darkbg`), `#1a1a24` (Card container `cardbg`), `#272733` (Card borders).
-- **Brand Accents:** `#e23636` (Marvel Red), hover state `#c52b2b`, and emerald accent `#10b981` for successful backups.
-- **Typography:** Google Fonts *Inter* with weights 400 (Body), 500/600 (Meta), 700 (Headings), and 900 (Logo and badges).
+- **Editorial Archive Direction:** Designed as a refined, Criterion Channel / Letterboxd-inspired obsidian cinema archive using shared CSS tokens in `public/css/styles.css` alongside Tailwind CSS Play CDN.
+- **Background & Surface Ramp:** `#0b0b0e` (`--bg-canvas` obsidian canvas), `#121216` (`--bg-surface` sticky header, filter controls, modals), `#16161b` (`--bg-card` card footers), `#1e1e26` (`--bg-raised` active controls), and quiet `rgba(237, 237, 240, 0.08)` hairline borders (`--border-hairline`).
+- **Text & Brand Accents:** `#ededf0` primary text, `#a4a4b0` secondary text, `#868692` muted metadata (WCAG AA contrast-checked), `#e23636` Marvel Crimson reserved for progress rail, watched states, and active list markers, `#c92a2a` accessible button fill (`>= 4.5:1` contrast with white text), `#e0b043` cinema gold for IMDb stars, and `#3fb984` emerald for backup success.
+- **Typography:** Google Fonts pairing **Newsreader** (`400, 500, 600`) for editorial hero, Saga, Phase, and modal titles, **Instrument Sans** (`400, 500, 600`) for UI controls and descriptions, and **JetBrains Mono** (`400, 500` with `tabular-nums`) for years, runtimes, IMDb scores, counts, and keyboard shortcut keycaps.
+- **Icons & Motion:** Crisp unified 16px/18px inline SVG icons (1.5px stroke) eliminating webfont flash; restrained `cubic-bezier(0.22, 1, 0.36, 1)` transitions, native `<dialog>` top-layer `@starting-style` + `overscroll-behavior: contain` scroll containment, and `prefers-reduced-motion` support.
 - **Component Geometry:** 
-  - Cards: 2:3 aspect ratio (`aspect-[2/3]`), `rounded-xl`, subtle border (`border-gray-800`).
-  - Series Badges: High-contrast black/80 overlay with red text (`text-marvel`) in the top-left corner.
-  - IMDb Badges: Gold star icon and text on a backdrop-blurred dark pill in the top-right corner.
-  - Overlay: Dark vignette (`bg-black/65`), central red circular badge with animated checkmark (`w-14 h-14`).
-  - Progress bar: Pill-shaped (`rounded-full`), smooth transition (`duration-700 ease-out`).
+  - Cards: Strict 2:3 poster aspect ratio (`aspect-ratio: 2 / 3`, `loading="lazy"`), `rounded-xl` (`12px`), hairline border, and clean `year` / `duration` mono footer that avoids wrapping on narrow mobile viewports.
+  - Series Badges: Compact top-left dark tag (`#0b0b0e/88`) with a `6px` crimson indicator dot and sentence-case episode metadata.
+  - IMDb Badges: Compact top-right dark tag with `#e0b043` gold star and `tabular-nums` rating.
+  - Watched Overlay: Deep film veil (`rgba(11, 11, 14, 0.62)`) with a centered tactile crimson check medallion (`w-12 h-12`) and `.is-watched` crimson hairline border (no neon glow).
+  - Progress Bar: Slim `4px` architectural crimson rail integrated at the base of the sticky header with live scoped completion percentage and watch-time telemetry.
 
 ### 6.2 User Interaction Flow
 1. **Landing & Offline Shell:** The app shell and cached posters load instantly via the Service Worker.

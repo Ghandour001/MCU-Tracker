@@ -1,8 +1,9 @@
-const CACHE_NAME = 'mcu-tracker-cache-v6';
+const CACHE_NAME = 'mcu-tracker-cache-v11';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/404.html',
+  '/css/styles.css',
   '/js/data.js',
   '/manifest.json',
   '/assets/icons8-avengers.svg',

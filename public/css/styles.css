@@ -1,0 +1,343 @@
+/* ==========================================================================
+   MCU Universe Tracker — Cinematic Editorial Archive Design System
+   Zero-Build Static CSS Tokens, Typography, Modals & Motion
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Obsidian & Graphite Neutral Ramp */
+  --bg-canvas: #0b0b0e;
+  --bg-surface: #121216;
+  --bg-card: #16161b;
+  --bg-raised: #1e1e26;
+  --bg-hover: #25252f;
+
+  /* Hairlines & Borders */
+  --border-hairline: rgba(237, 237, 240, 0.08);
+  --border-strong: rgba(237, 237, 240, 0.16);
+
+  /* Text Hierarchy (WCAG AA compliant on #0b0b0e and #16161b) */
+  --text-primary: #ededf0;
+  --text-secondary: #a4a4b0;
+  --text-muted: #868692;
+
+  /* Brand & Semantic Accents */
+  --accent: #e23636;
+  --accent-fill: #c92a2a;       /* >= 4.5:1 contrast with #ffffff */
+  --accent-fill-hover: #b32424;
+  --accent-subtle: rgba(226, 54, 54, 0.14);
+  --accent-border: rgba(226, 54, 54, 0.55);
+  --gold: #e0b043;
+  --positive: #3fb984;
+  --info: #60a5fa;
+
+  /* Typography */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-panel: 220ms;
+
+  /* Scrollbar Tokens */
+  --scrollbar-thumb: #2c2c36;
+  --scrollbar-track: #0b0b0e;
+}
+
+/* Base Document */
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  accent-color: var(--accent);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial Type Helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible Focus Ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Scrollbar Fallback for Legacy WebKit without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  html,
+  .custom-scroll {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #444452;
+  }
+}
+
+.custom-scroll {
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+/* Tactile Buttons & Controls */
+.btn-primary {
+  background-color: var(--accent-fill);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: background-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-fill-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: var(--bg-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Poster Card Architecture */
+.movie-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.movie-card:hover {
+  border-color: var(--border-strong);
+  background-color: #1a1a21;
+  transform: translateY(-2px);
+}
+
+.movie-card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.movie-card.is-watched {
+  border-color: var(--accent-border);
+}
+
+.movie-card.is-watched:hover {
+  border-color: var(--accent);
+}
+
+.poster-frame {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background-color: #0f0f13;
+  overflow: hidden;
+}
+
+.poster-image {
+  transition: transform 280ms var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.movie-card:hover .poster-image {
+  transform: scale(1.02);
+}
+
+.check-overlay {
+  background-color: rgba(11, 11, 14, 0.62);
+  backdrop-filter: blur(2px);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.check-medallion {
+  background-color: var(--accent-fill);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 220ms var(--ease-out);
+}
+
+/* Scoped Progress Rail */
+.progress-track {
+  background-color: rgba(237, 237, 240, 0.08);
+}
+
+.progress-fill {
+  background-color: var(--accent);
+  transition: transform 450ms var(--ease-out), width 450ms var(--ease-out);
+}
+
+/* Native <dialog> Top-Layer Containment & Entry/Exit Animations */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(5, 5, 8, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: var(--duration-panel);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--duration-panel);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+:is(dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  :is(dialog[open]):where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(dialog[open]):where(:not([data-closing])) {
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    :is(dialog[open]):where(:not([data-closing])) {
+      transform: translateY(8px) scale(0.985);
+    }
+  }
+}
+
+:is(dialog[open]):where(:not([data-closing]))::backdrop {
+  background-color: rgba(5, 5, 8, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  :is(dialog[open]):where(:not([data-closing]))::backdrop {
+    background-color: rgba(5, 5, 8, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 90ms;
+  }
+
+  .movie-card,
+  .poster-image,
+  .check-overlay,
+  .check-medallion,
+  .progress-fill,
+  .btn-primary,
+  .btn-secondary {
+    transition-duration: 60ms !important;
+  }
+
+  .movie-card:hover,
+  .movie-card:hover .poster-image {
+    transform: none;
+  }
+}
+
+/* Windows Forced Colors (High Contrast) Support */
+@media (forced-colors: active) {
+  .movie-card,
+  .btn-primary,
+  .btn-secondary,
+  dialog {
+    border: 1px solid CanvasText;
+  }
+
+  .movie-card.is-watched {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Spinner Keyframes (for loading indicator without Font Awesome) */
+@keyframes mcu-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.icon-spin {
+  animation: mcu-spin 900ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-spin {
+    animation-duration: 2400ms;
+  }
+}
