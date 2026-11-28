@@ -1,6 +1,6 @@
 # MCU Universe Tracker — Project Handoff Document
 
-> **Document Version:** 2.1.0 (Updated November 28, 2026)  
+> **Document Version:** 2.2.0 (Updated November 28, 2026)  
 > **Workspace Path:** `c:\D Folder\Mohamed\Projects\MCU Tracker`  
 > **Target Audience:** Incoming AI Assistants & Developers (Zero Prior Knowledge Required)  
 > **Primary Technology:** Vanilla JavaScript (ES6+), HTML5, Tailwind CSS, Google Firebase v10.12.2 (Auth & Cloud Firestore), Service Worker (PWA), Firebase Hosting  
@@ -16,12 +16,13 @@
 
 The application allows users to:
 1. Browse a comprehensive, chronological catalogue of **77 Marvel titles** (65 feature films + 12 essential television series entries) organized by Saga and Phase/Group.
-2. Filter the catalogue dynamically across media types (**All**, **Movies**, **Series**) and watch statuses (**All Status**, **Unwatched**, **Watched**).
-3. Search instantly across titles and release years with real-time DOM filtering and keyboard shortcuts (`/` to focus, `Escape` to clear).
-4. Track watch progress with real-time completion percentages, visual card checkmarks, and dynamically scoped runtime calculations (`Xh Ym watched of Zh Zm`), automatically omitting unreleased or unannounced ("TBD") titles.
-5. Manage data backup and restore via a dedicated **Data Management Modal**, supporting timestamped JSON exports, non-destructive JSON backup imports, and double-confirmation progress resets.
-6. Seamlessly run as an installable, offline-capable Progressive Web App (PWA) powered by a customized Service Worker and web manifest.
-7. Operate immediately in guest mode via browser `localStorage` (`mcu_tracker_progress`) or synchronize across devices to Google Cloud Firestore with 1-click Google Sign-In (`signInWithPopup`), using a non-destructive smart union merge algorithm that guarantees progress is never overwritten or lost.
+2. Filter the catalogue dynamically across media types (**All**, **Movies**, **Series**, **My Lists**) and watch statuses (**All Status**, **Unwatched**, **Watched**).
+3. Create and manage **Custom Watchlists ("My Lists")** referencing valid catalog IDs with a searchable bulk title picker, quick per-card bookmark popovers, shared watched states, and list-scoped runtime statistics.
+4. Search instantly across titles and release years with real-time DOM filtering and keyboard shortcuts (`/` to focus, `Escape` to clear).
+5. Track watch progress with real-time completion percentages, visual card checkmarks, and dynamically scoped runtime calculations (`Xh Ym watched of Zh Zm`), automatically omitting unreleased or unannounced ("TBD") titles.
+6. Manage data backup and restore via a dedicated **Data Management Modal**, supporting timestamped JSON exports (v2 format with `progress` + `lists`), non-destructive v1/v2 JSON imports, and independent double-confirmation resets.
+7. Seamlessly run as an installable, offline-capable Progressive Web App (PWA) powered by a customized Service Worker and web manifest.
+8. Operate immediately in guest mode via browser `localStorage` (`mcu_tracker_progress`, `mcu_tracker_lists`) or synchronize across devices to Google Cloud Firestore with 1-click Google Sign-In (`signInWithPopup`), using non-destructive smart union merge algorithms for both watched statuses and custom watchlists.
 
 ### 1.2 Target Users
 - Marvel fans conducting comprehensive rewatches or preparing for upcoming cinema and streaming releases.
@@ -31,14 +32,19 @@ The application allows users to:
 ### 1.3 Key Features
 - **Curated 77-Title Multiverse Catalogue:** Divided into 4 Sagas and 8 Phases/Groups spanning the Infinity Saga, Legacy Era (Raimi/Webb *Spider-Man*, classic *Fantastic Four*, Fox *X-Men*/*Deadpool*/*Wolverine*), Multiverse Saga, and announced Future Films.
 - **Chronological Television Series Interleaving:** Essential Marvel Television and Disney+ series seasons (*Daredevil* S1–S3, *The Punisher* S1–S2, *WandaVision*, *Loki* Seasons 1–2, *Hawkeye*, *Moon Knight*, *Daredevil: Born Again* S1–S2, and *Vision Quest*) are placed exactly where they occur in the timeline, with *Loki* (Seasons 1–2) unified as a single 12-episode arc in Phase 4.
-- **Media Type Tab Navigation with Scoped Statistics:** Dedicated tabs for **All (77)**, **Movies (65)**, and **Series (12)** with persistent selection in `localStorage`. Completion percentages, progress bar width, and watch times recalculate dynamically to match the active tab. Empty groups or sagas automatically hide when filtered.
-- **Instant Search & Status Filters:** Substring search on title and year with `/` hotkey, quick status pills (**All Status**, **Unwatched**, **Watched**), and an empty state card with a 1-click **Reset Filters** button.
+- **Media Type Tab Navigation with Scoped Statistics:** Dedicated tabs for **All (77)**, **Movies (65)**, **Series (12)**, and **My Lists** with persistent selection in `localStorage`. Completion percentages, progress bar width, and watch times recalculate dynamically to match the active tab or active custom list. Empty groups or sagas automatically hide when filtered.
+- **Custom Watchlists ("My Lists"):**
+  - Single-source-of-truth custom lists referencing valid `window.mcuData` title IDs, sharing global `window.userProgress` watched state seamlessly.
+  - Full list CRUD (Create, Rename, Delete with confirmation) via accessible native `<dialog>` modals.
+  - **Bulk Picker Modal (`Edit List Titles`):** Searchable, type-filterable multi-select modal grouped by Saga/Phase with *Select Visible* and *Clear Visible* actions.
+  - **Quick Card Bookmark Button:** Per-card `z-30` bookmark toggle (`event.stopPropagation()`) opening a lightweight list checklist with inline quick-list creation.
+- **Instant Search & Status Filters:** Substring search on title and year with `/` hotkey, quick status pills (**All Status**, **Unwatched**, **Watched**), and empty state cards with 1-click **Reset Filters** or list creation actions.
 - **Data Management & Backup Modal:** 
-  - **Export JSON Backup:** Downloads timestamped watch state (`mcu-tracker-backup-YYYY-MM-DD.json`).
-  - **Import JSON Backup:** Non-destructively merges uploaded JSON data with current local and cloud progress.
-  - **Double-Confirmation Reset:** 2-step button with a 4-second safety countdown (`Click again to confirm reset`).
+  - **Export JSON Backup (v2):** Downloads timestamped backup containing `{ version: 2, exportedAt, progress, lists }` (`mcu-tracker-backup-YYYY-MM-DD.json`).
+  - **Import JSON Backup:** Non-destructively merges both v2 structured backups and legacy v1 progress maps (`{ [id]: boolean }`) with local and cloud data.
+  - **Independent Double-Confirmation Resets:** Separate 2-step reset buttons (with 4-second safety countdowns) for Watch Progress and Custom Lists so resetting watched statuses never wipes custom lists.
 - **Progressive Web App (PWA) & Service Worker:** Standalone display support via `manifest.json`. `sw.js` caches static assets and posters (cache-first) while network-fetching core logic (network-first), explicitly bypassing Firebase Auth and Firestore network requests.
-- **Dual-Layer Persistence & Smart Merge:** Works offline or as guest in `localStorage` (`mcu_tracker_progress`). When signing in with Google, guest progress and Firestore cloud documents (`users/{userId}`) are union-merged non-destructively.
+- **Dual-Layer Persistence & Smart Merge:** Works offline or as guest in `localStorage` (`mcu_tracker_progress`, `mcu_tracker_lists`). When signing in with Google, guest progress and custom lists are union-merged non-destructively with Firestore cloud documents (`users/{userId}`).
 - **Multi-Tone Toast Notification System:** Non-blocking floating alerts for errors (red Marvel accent), backup successes (emerald accent), and status notices (slate accent).
 - **Zero-Build Architecture & Performance:** No bundlers, compilers, or npm scripts required. Local Pillow-compressed WebP posters (<80KB each) with lazy loading (`loading="lazy"`), explicit 2:3 aspect ratios, and immutable HTTP caching headers.
 - **SEO & Web Standards Compliant:** Pre-rendered static semantic intro, Open Graph, Twitter Cards, JSON-LD `WebApplication` schema, `robots.txt`, XML sitemap (`sitemap.xml`), and custom 404 page (`404.html` - *"Lost in the Multiverse"*).
@@ -46,9 +52,10 @@ The application allows users to:
 ### 1.4 Current State
 - **Working & Production Ready:** 
   - Complete catalogue rendering of 77 items across 4 sagas from `public/js/data.js`.
-  - Media tabs (**All**, **Movies**, **Series**) with persistent local storage and dynamically scoped statistics.
+  - Media tabs (**All**, **Movies**, **Series**, **My Lists**) with persistent local storage and dynamically scoped statistics.
+  - Custom Watchlists ("My Lists") with CRUD modals, Bulk Picker modal, per-card quick bookmark button, and shared watched state.
   - Instant search input with `/` shortcut and status filter pills.
-  - Data management modal: JSON export, non-destructive JSON import, and 2-step safety reset.
+  - Data management modal: JSON v2 export, non-destructive v1/v2 JSON import, and independent 2-step resets for progress and custom lists.
   - PWA web app manifest and Service Worker (`sw.js`) with cache-first poster caching and cloud API bypass.
   - Google Authentication via popup (`signInWithPopup`) and Cloud Firestore synchronization.
   - Non-destructive union merge between guest state, imported state, and cloud state.
@@ -177,9 +184,9 @@ MCU-Tracker/
 flowchart TD
     User["User Browser / Mobile PWA"]
     ServiceWorker["Service Worker (sw.js)\n- Cache-First (Images/Assets)\n- Network-First (App Shell/JS)\n- Bypass (Firebase/Google APIs)"]
-    LocalStorage[("Browser LocalStorage\n- 'mcu_tracker_progress'\n- 'mcu_tracker_media_tab'")]
+    LocalStorage[("Browser LocalStorage\n- 'mcu_tracker_progress'\n- 'mcu_tracker_lists'\n- 'mcu_tracker_media_tab'\n- 'mcu_tracker_active_list'")]
     DataJS["Master Dataset (public/js/data.js)\nwindow.mcuData (77 Titles)"]
-    DataModal["Data Management Modal\n- JSON Export\n- JSON Import (Union Merge)\n- Double-Confirm Reset"]
+    DataModal["Data Management Modal\n- JSON v2 Export\n- v1/v2 Import (Union Merge)\n- Independent Resets"]
     FirebaseCDN["Firebase Hosting CDN\n(Static Assets, WebP, SW, Manifest)"]
     FirebaseAuth["Google Firebase Auth\n(GoogleAuthProvider & signInWithPopup)"]
     Firestore[("Google Cloud Firestore\nDocument: users/{userId}")]
@@ -221,12 +228,12 @@ sequenceDiagram
     S1->>S1: Populates window.mcuData (77 titles)
     
     Browser->>S2: Synchronously executes core script
-    S2->>LS: loadProgress() retrieves 'mcu_tracker_progress'
-    S2->>DOM: renderUI() builds all 77 title cards, badges, spinners
-    S2->>DOM: applyTabStyles() & applyStatusStyles()
+    S2->>LS: loadProgress() & loadLists() hydrate state
+    S2->>DOM: renderUI() builds all 77 title cards, bookmark buttons, spinners
+    S2->>DOM: applyTabStyles(), applyStatusStyles(), renderListControls()
     S2->>DOM: updateUIState() computes scoped percentages, counts, watch times
-    S2->>DOM: filterUI() filters by media tab, status, and search query
-    S2->>DOM: setupEventListeners() binds search, tabs, shortcuts, modal
+    S2->>DOM: filterUI() filters by media tab/list, status, and search query
+    S2->>DOM: setupEventListeners() binds search, tabs, lists, dialogs, shortcuts
     
     Browser->>S3: Executes deferred Firebase ES Module
     S3->>FB: initializeApp(firebaseConfig)
@@ -238,10 +245,10 @@ sequenceDiagram
         S3->>FB: signInWithPopup(auth, provider)
         FB-->>S3: user credentials (UID, displayName)
         S3->>FB: getDoc(users/{uid})
-        S3->>S3: Non-destructive union merge (local + cloud)
-        S3->>FB: setDoc(users/{uid}, mergedProgress)
-        S3->>LS: Updates local storage
-        S3->>DOM: updateUIState() & filterUI()
+        S3->>S3: Non-destructive union merge (progress & lists)
+        S3->>FB: setDoc(users/{uid}, { progress, lists })
+        S3->>LS: Updates local storage ('mcu_tracker_progress' & 'mcu_tracker_lists')
+        S3->>DOM: renderListControls(), updateUIState() & filterUI()
     end
 ```
 
@@ -273,14 +280,25 @@ interface Saga {
 }
 ```
 
-#### 2. Local Storage Schemas
+#### 2. Custom Watchlist Object & Local Storage Schemas
+```typescript
+interface CustomWatchlist {
+  id: string;          // Unique list slug e.g. "list_1764295000000_a1b2"
+  name: string;        // User-defined name (max 60 chars)
+  items: string[];     // Deduplicated array of valid window.mcuData title IDs
+  createdAt: number;   // Epoch milliseconds
+  updatedAt: number;   // Epoch milliseconds
+}
+```
 - **Watch Progress:** Key `'mcu_tracker_progress'` -> JSON object `{ [id: string]: boolean }`
-- **Active Media Tab:** Key `'mcu_tracker_media_tab'` -> String `'all' | 'movies' | 'series'`
+- **Custom Watchlists:** Key `'mcu_tracker_lists'` -> JSON array `CustomWatchlist[]` (filtered against `validTitleIds`)
+- **Active Media Tab:** Key `'mcu_tracker_media_tab'` -> String `'all' | 'movies' | 'series' | 'lists'`
+- **Active Custom List:** Key `'mcu_tracker_active_list'` -> String `listId`
 
 #### 3. Cloud Firestore Schema
 - **Collection:** `users`
 - **Document Path:** `users/{userId}` (where `userId` == `request.auth.uid`)
-- **Document Payload:**
+- **Document Payload (Backwards-Compatible with progress-only docs):**
   ```json
   {
     "progress": {
@@ -290,9 +308,22 @@ interface Saga {
       "s_wv": true,
       "s_loki_s1": true,
       "logan": true
-    }
+    },
+    "lists": [
+      {
+        "id": "list_1764295000000_a1b2",
+        "name": "Road to Doomsday",
+        "items": ["av4", "s_loki_s1", "ff", "sm4"],
+        "createdAt": 1764295000000,
+        "updatedAt": 1764295100000
+      }
+    ]
   }
   ```
+
+#### 4. JSON Backup Format (v2)
+- **v2 Export Payload:** `{ "version": 2, "exportedAt": "<ISO-8601>", "progress": { ... }, "lists": [ ... ] }`
+- **v1 Legacy Support:** Importing a flat `{ "im1": true, ... }` object continues to merge cleanly into `progress`.
 
 ---
 
@@ -355,101 +386,40 @@ self.addEventListener('fetch', (event) => {
 
 ### 5.2 Dynamically Scoped Statistics (`updateUIState`)
 
-When a user switches between **All**, **Movies**, or **Series**, `updateUIState()` dynamically computes progress scoped to that active tab:
+When a user switches between **All**, **Movies**, **Series**, or **My Lists**, `updateUIState()` dynamically computes progress scoped to that active tab or active custom watchlist:
 
 ```javascript
-// Lines 544-588
 const isItemInScope = (
     currentMediaTab === 'all' ||
     (currentMediaTab === 'movies' && isMovie) ||
-    (currentMediaTab === 'series' && isSeries)
+    (currentMediaTab === 'series' && isSeries) ||
+    (currentMediaTab === 'lists' && activeListSet.has(movie.id))
 );
-
-// Scoped calculations
-if (isItemInScope) {
-    groupTotal++;
-    if (isWatched) groupWatched++;
-
-    scopedTotal++;
-    if (mins) scopedTotalMins += mins;
-    if (isWatched) {
-        scopedWatched++;
-        if (mins) scopedWatchedMins += mins;
-    }
-}
 ```
 
 - Progress percentage and bar width: `Math.round((scopedWatched / scopedTotal) * 100)`.
 - Watch time label: `${formatMinutes(scopedWatchedMins)} watched of ${formatMinutes(scopedTotalMins)}`.
-- Dynamic header title: switches between `Overall Progress`, `Movies Progress`, or `Series Progress`.
+- Dynamic header title: switches between `Overall Progress`, `Movies Progress`, `Series Progress`, or `List: <activeList.name>`.
 
 ### 5.3 Live Search & Status Filtering (`filterUI`)
 
 `filterUI()` evaluates three criteria simultaneously:
-1. **Media Tab:** Checks `movie.type === 'movie'` or `'series'`.
+1. **Media Tab / Active List:** Checks `movie.type === 'movie'` / `'series'` or membership in `activeListSet` when `My Lists` is selected.
 2. **Watch Status:** Checks `isWatched` vs `currentStatusFilter` (`'watched'` or `'unwatched'`).
 3. **Search Query:** Performs case-insensitive matching on `movie.title` and `movie.year`.
 
-Sections and groups with 0 visible cards are cleanly hidden (`style.display = 'none'`). If the entire catalog yields 0 matches, `#empty-filter-state` is displayed with a **Reset Filters** button.
+Sections and groups with 0 visible cards are cleanly hidden (`style.display = 'none'`). Dedicated empty states handle 0 created lists (`#empty-lists-state`), an empty active list (`#empty-list-items-state`), and 0 filter matches (`#empty-filter-state`).
 
 ### 5.4 Data Management Modal Logic
 
-#### 1. JSON Export
-```javascript
-// Lines 871-889
-const dateStr = new Date().toISOString().split('T')[0];
-const dataStr = JSON.stringify(window.userProgress, null, 2);
-const blob = new Blob([dataStr], { type: 'application/json' });
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-a.href = url;
-a.download = `mcu-tracker-backup-${dateStr}.json`;
-document.body.appendChild(a);
-a.click();
-document.body.removeChild(a);
-URL.revokeObjectURL(url);
-window.showToast('Backup exported successfully!', 'success');
-```
+#### 1. JSON Export (v2 Schema)
+Exports `{ version: 2, exportedAt, progress: window.userProgress, lists: window.userLists }` to `mcu-tracker-backup-YYYY-MM-DD.json`.
 
-#### 2. Non-Destructive JSON Import
-```javascript
-// Lines 911-928
-let newItemsMerged = 0;
-Object.keys(importedData).forEach(key => {
-    if (importedData[key]) {
-        if (!window.userProgress[key]) newItemsMerged++;
-        window.userProgress[key] = true;
-    }
-});
-saveProgress();
-updateUIState();
-filterUI();
-if (typeof window.syncToCloud === 'function') {
-    await window.syncToCloud();
-}
-window.showToast(`Backup restored! ${newItemsMerged} title(s) merged.`, 'success');
-```
+#### 2. Non-Destructive JSON Import (v1 & v2 Compatible)
+Detects whether the uploaded JSON is a v2 backup (`version === 2` or has `progress`/`lists` keys) or a legacy v1 flat map (`{ [id]: boolean }`). Progress statuses are union-merged into `window.userProgress` and custom lists are union-merged by `id` via `mergeListsNonDestructive()`, then synced to `localStorage` and Firestore.
 
-#### 3. Double-Confirmation Reset Progress
-```javascript
-// Lines 946-977
-if (!resetPending) {
-    resetPending = true;
-    resetBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <span>Click again to confirm reset</span>';
-    resetTimer = setTimeout(() => {
-        resetPending = false;
-        resetBtn.innerHTML = originalHtml;
-    }, 4000);
-} else {
-    clearTimeout(resetTimer);
-    window.userProgress = {};
-    saveProgress();
-    updateUIState();
-    filterUI();
-    if (typeof window.syncToCloud === 'function') await window.syncToCloud();
-    window.showToast('Watch progress has been reset.', 'info');
-}
-```
+#### 3. Independent Double-Confirmation Resets
+Uses a shared `bindDoubleConfirmReset(btn, confirmLabel, onConfirm)` helper for both **Reset Watch Progress** (`window.userProgress = {}`, preserving custom lists) and **Clear Custom Lists** (`window.userLists = []`, preserving watched statuses).
 
 ### 5.5 Multi-Tone Toast Notification System (`showToast`)
 
@@ -524,10 +494,12 @@ The Firebase credentials in `public/index.html` are standard client identifiers 
 > 2. **Firebase Console Authorized Domains:** Only whitelisted domains can execute OAuth sign-in.
 
 ### 7.2 Application Constants
-- `SITE_DOMAIN` (`public/index.html`, line 290): Base canonical domain string (`"https://mcu-tracker-4cfc3.web.app"`).
-- `STORAGE_KEY` (`public/index.html`, line 291): Key for browser progress storage (`'mcu_tracker_progress'`).
-- `MEDIA_TAB_KEY` (`public/index.html`, line 292): Key for active tab persistence (`'mcu_tracker_media_tab'`).
-- `CACHE_NAME` (`public/sw.js`, line 1): Cache version identifier (`'mcu-tracker-cache-v5'`).
+- `SITE_DOMAIN` (`public/index.html`): Base canonical domain string (`"https://mcu-tracker-4cfc3.web.app"`).
+- `STORAGE_KEY` (`public/index.html`): Key for browser progress storage (`'mcu_tracker_progress'`).
+- `MEDIA_TAB_KEY` (`public/index.html`): Key for active tab persistence (`'mcu_tracker_media_tab'`).
+- `LISTS_STORAGE_KEY` (`public/index.html`): Key for custom watchlists array (`'mcu_tracker_lists'`).
+- `ACTIVE_LIST_KEY` (`public/index.html`): Key for selected custom list ID (`'mcu_tracker_active_list'`).
+- `CACHE_NAME` (`public/sw.js`, line 1): Cache version identifier (`'mcu-tracker-cache-v6'`).
 
 ### 7.3 Firebase Hosting Configuration (`firebase.json`)
 ```json
@@ -658,6 +630,12 @@ firebase deploy --only hosting
      - Updated **Vision Quest** (`s_vq`) from `"TBD"` to confirmed metadata (`Season 1 • 8 Eps`, `7h 8m`, IMDb `7.8`).
      - Adjusted chronological placement of *The Punisher* Seasons 1–2 in Phase 3 (`s_pun_s1` moved after *Thor: Ragnarok*; `s_pun_s2` moved before *Captain Marvel*) and refreshed IMDb ratings across 13 titles.
      - Bumped Service Worker cache version in `public/sw.js` from `mcu-tracker-cache-v2` to `mcu-tracker-cache-v5` and deployed to Firebase Hosting (`2026-11-19`).
+9. **November 28, 2026 Custom Watchlists ("My Lists") Feature & Schema Upgrade (`v2.2.0`):**
+   - Added **My Lists** tab alongside All/Movies/Series with list CRUD (**Create**, **Rename**, **Delete**), searchable **Bulk Picker Modal (`Edit List Titles`)**, and per-card quick bookmark button (`openQuickListModal`).
+   - Strictly bound custom lists to valid `window.mcuData` IDs (`validTitleIds`) so watched progress remains globally shared across lists and main catalog views.
+   - Persisted lists in `localStorage` (`mcu_tracker_lists`, `mcu_tracker_active_list`) and extended Firestore `users/{userId}` sync (`{ progress, lists }`) with non-destructive list union merge on sign-in.
+   - Upgraded Data Management JSON backups to v2 (`{ version: 2, exportedAt, progress, lists }`) with full legacy v1 import compatibility and independent double-confirm resets.
+   - Bumped Service Worker cache version in `public/sw.js` to `'mcu-tracker-cache-v6'`.
 
 ---
 
@@ -715,10 +693,10 @@ firebase deploy --only hosting
 2. Stack: Vanilla JS (ES6+), HTML5, Tailwind CSS (Play CDN), Font Awesome 6.4.0, Google Fonts Inter.
 3. Dataset: 77 titles (65 movies + 12 essential series entries) across 4 Sagas in 'public/js/data.js'.
 4. Cloud & DB: Firebase Auth (Google Sign-In popup) and Cloud Firestore ('users/{userId}'), Firebase Hosting.
-5. PWA & Offline: Service Worker ('public/sw.js', cache 'mcu-tracker-cache-v5') + 'manifest.json' (cache-first posters, network-first shell).
-6. UI Controls: Media Tabs (All/Movies/Series), Status Pills (All/Unwatched/Watched), Search with '/' shortcut.
-7. Data Management: Settings modal for timestamped JSON export, non-destructive import, and 2-step reset.
-8. State Sync: Dual persistence ('localStorage' + Firestore cloud sync with non-destructive union merge).
+5. PWA & Offline: Service Worker ('public/sw.js', cache 'mcu-tracker-cache-v6') + 'manifest.json' (cache-first posters, network-first shell).
+6. UI Controls: Media Tabs (All/Movies/Series/My Lists), Custom Watchlists (CRUD, Bulk Picker, Quick Bookmark), Status Pills, Search with '/' shortcut.
+7. Data Management: Settings modal for v2 JSON export (progress + lists), v1/v2 non-destructive import, and independent 2-step resets.
+8. State Sync: Dual persistence ('localStorage' + Firestore cloud sync with non-destructive union merge for progress and lists).
 9. Run Locally: 'python -m http.server 5000 --directory public' then open http://localhost:5000.
 10. Deploy: 'firebase deploy --only hosting,firestore:rules'.
 ```
@@ -731,9 +709,9 @@ firebase deploy --only hosting
   - `README.md` (Fully read and verified against working tree)
   - `firebase.json` (Fully read and verified with updated cache headers)
   - `public/manifest.json` (Fully read and verified)
-  - `public/sw.js` (Fully read and verified - cache version `mcu-tracker-cache-v5`)
+  - `public/sw.js` (Fully read and verified - cache version `mcu-tracker-cache-v6`)
   - `public/js/data.js` (Fully read, validated via Node script: 77 titles = 65 movies + 12 series; 0 duplicate IDs; 0 malformed durations; 71 active posters + 6 blank future posters)
-  - `public/index.html` (Fully read and verified - 1,113 lines)
+  - `public/index.html` (Updated with Custom Watchlists & verified - 2,082 lines)
   - `firestore.rules` (Fully read and verified)
   - `public/images/*.webp` (72 `.webp` files verified on disk: 71 referenced in `data.js` including untracked `daredevil-born-again-s2.webp`, plus 1 unused `loki-s2.webp`)
   - `_backup/` (Verified as historical archive; binary JPEGs in `_backup/images-original/` not read as text)

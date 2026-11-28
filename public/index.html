@@ -77,6 +77,8 @@
         ::-webkit-scrollbar-track { background: #0f0f13; }
         ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #e23636; }
+        dialog:modal { overscroll-behavior: contain; }
+        dialog::backdrop { background-color: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
@@ -141,18 +143,23 @@
             <!-- Controls Row: Tabs & Status Pills -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                 <!-- Media Type Tabs -->
-                <div class="flex items-center gap-1.5 p-1 bg-darkbg rounded-xl border border-gray-800/80 w-fit">
-                    <button id="tab-all" data-tab="all" class="media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-marvel text-white border-marvel shadow-sm">
+                <div class="flex items-center flex-wrap gap-1.5 p-1 bg-darkbg rounded-xl border border-gray-800/80 w-fit">
+                    <button id="tab-all" data-tab="all" class="media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-marvel text-white border-marvel shadow-sm">
                         <span>All</span>
                         <span id="count-tab-all" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
                     </button>
-                    <button id="tab-movies" data-tab="movies" class="media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                    <button id="tab-movies" data-tab="movies" class="media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
                         <span>Movies</span>
                         <span id="count-tab-movies" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
                     </button>
-                    <button id="tab-series" data-tab="series" class="media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                    <button id="tab-series" data-tab="series" class="media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
                         <span>Series</span>
                         <span id="count-tab-series" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
+                    </button>
+                    <button id="tab-lists" data-tab="lists" class="media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
+                        <i class="fas fa-bookmark text-[11px]"></i>
+                        <span>My Lists</span>
+                        <span id="count-tab-lists" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/40">0</span>
                     </button>
                 </div>
 
@@ -167,6 +174,27 @@
                     </button>
                     <button id="status-filter-watched" data-status="watched" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition duration-150 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200">
                         Watched
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom Watchlists Control Bar (Shown when My Lists tab is active) -->
+            <div id="my-lists-bar" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-cardbg/90 border border-gray-800 rounded-xl shadow-inner">
+                <div id="my-lists-pills" class="flex items-center gap-2 flex-wrap">
+                    <!-- Dynamic list pills rendered by JS -->
+                </div>
+                <div id="my-lists-actions" class="flex items-center gap-2 flex-wrap">
+                    <button id="create-list-btn" type="button" class="px-3 py-1.5 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                        <i class="fas fa-plus"></i> New List
+                    </button>
+                    <button id="edit-list-titles-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i class="fas fa-list-check text-marvel"></i> Edit Titles
+                    </button>
+                    <button id="rename-list-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i class="fas fa-pen text-gray-400"></i> Rename
+                    </button>
+                    <button id="delete-list-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-red-950/50 hover:bg-marvel border border-red-900/60 hover:border-marvel text-red-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i class="fas fa-trash-alt"></i> Delete
                     </button>
                 </div>
             </div>
@@ -210,6 +238,30 @@
                 Reset Filters
             </button>
         </div>
+
+        <!-- Empty My Lists State (No lists created yet) -->
+        <div id="empty-lists-state" class="hidden text-center py-16 px-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cardbg border border-gray-800 text-marvel mb-4 shadow-lg">
+                <i class="fas fa-bookmark text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-200 mb-2">No Custom Watchlists Yet</h3>
+            <p class="text-gray-400 text-sm max-w-md mx-auto mb-6">Create custom watchlists like <span class="text-gray-200 font-medium">"Road to Doomsday"</span> or <span class="text-gray-200 font-medium">"Spider-Man Marathon"</span> using titles from the catalog.</p>
+            <button id="empty-create-list-btn" type="button" class="px-5 py-2.5 rounded-lg bg-marvel hover:bg-red-700 text-white font-semibold text-sm transition shadow-md inline-flex items-center gap-2">
+                <i class="fas fa-plus"></i> Create Your First List
+            </button>
+        </div>
+
+        <!-- Empty Active List State (List exists but has 0 items) -->
+        <div id="empty-list-items-state" class="hidden text-center py-16 px-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cardbg border border-gray-800 text-gray-400 mb-4 shadow-lg">
+                <i class="fas fa-list-ul text-2xl"></i>
+            </div>
+            <h3 id="empty-list-items-title" class="text-xl font-bold text-gray-200 mb-2">This List Is Empty</h3>
+            <p class="text-gray-400 text-sm max-w-md mx-auto mb-6">Add movies and series from the catalog or use the bookmark icon on any card.</p>
+            <button id="empty-edit-list-titles-btn" type="button" class="px-5 py-2.5 rounded-lg bg-marvel hover:bg-red-700 text-white font-semibold text-sm transition shadow-md inline-flex items-center gap-2">
+                <i class="fas fa-list-check"></i> Edit List Titles
+            </button>
+        </div>
     </main>
 
     <!-- Settings & Data Management Modal -->
@@ -237,7 +289,7 @@
                 <div class="bg-darkbg p-4 rounded-xl border border-gray-800 flex items-center justify-between gap-4">
                     <div>
                         <h4 class="text-sm font-semibold text-white">Export Backup</h4>
-                        <p class="text-xs text-gray-400 mt-0.5">Download your progress as a JSON backup file</p>
+                        <p class="text-xs text-gray-400 mt-0.5">Download watched progress &amp; custom lists (JSON v2)</p>
                     </div>
                     <button id="export-json-btn" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-500 text-white font-medium text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
                         <i class="fas fa-download text-marvel"></i> Export
@@ -248,7 +300,7 @@
                 <div class="bg-darkbg p-4 rounded-xl border border-gray-800 flex items-center justify-between gap-4">
                     <div>
                         <h4 class="text-sm font-semibold text-white">Import Backup</h4>
-                        <p class="text-xs text-gray-400 mt-0.5">Merge progress from a JSON file (non-destructive)</p>
+                        <p class="text-xs text-gray-400 mt-0.5">Merge v1 or v2 JSON backup (non-destructive)</p>
                     </div>
                     <input type="file" id="import-json-file" accept=".json,application/json" class="hidden">
                     <button id="import-json-btn" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-500 text-white font-medium text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
@@ -259,11 +311,22 @@
                 <!-- Reset Progress -->
                 <div class="bg-darkbg p-4 rounded-xl border border-red-950/40 flex items-center justify-between gap-4">
                     <div>
-                        <h4 class="text-sm font-semibold text-red-300">Reset Progress</h4>
-                        <p class="text-xs text-gray-400 mt-0.5">Clear all marked movies and series</p>
+                        <h4 class="text-sm font-semibold text-red-300">Reset Watch Progress</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">Clear watched statuses (keeps custom lists)</p>
                     </div>
                     <button id="reset-progress-btn" class="px-3.5 py-2 rounded-lg bg-red-950/60 hover:bg-marvel border border-red-800/80 hover:border-marvel text-red-200 hover:text-white font-semibold text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
                         <i class="fas fa-trash-alt"></i> <span>Reset Progress</span>
+                    </button>
+                </div>
+
+                <!-- Clear Custom Lists -->
+                <div class="bg-darkbg p-4 rounded-xl border border-red-950/40 flex items-center justify-between gap-4">
+                    <div>
+                        <h4 class="text-sm font-semibold text-red-300">Clear Custom Lists</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">Delete all custom watchlists (keeps watched statuses)</p>
+                    </div>
+                    <button id="reset-lists-btn" class="px-3.5 py-2 rounded-lg bg-red-950/60 hover:bg-marvel border border-red-800/80 hover:border-marvel text-red-200 hover:text-white font-semibold text-xs flex items-center gap-2 transition whitespace-nowrap shadow-sm">
+                        <i class="fas fa-bookmark"></i> <span>Clear Lists</span>
                     </button>
                 </div>
             </div>
@@ -275,6 +338,135 @@
             </div>
         </div>
     </div>
+
+    <!-- Custom List Create / Rename Modal (Native Dialog) -->
+    <dialog id="list-crud-modal" closedby="any" aria-labelledby="list-crud-title" class="m-auto w-[calc(100%-2rem)] max-w-md bg-cardbg border border-gray-800 rounded-2xl p-0 shadow-2xl text-gray-200">
+        <form id="list-crud-form" class="p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-marvel/20 border border-marvel/40 flex items-center justify-center text-marvel">
+                        <i class="fas fa-bookmark"></i>
+                    </div>
+                    <h1 id="list-crud-title" class="text-lg font-bold text-white">Create Watchlist</h1>
+                </div>
+                <button type="button" id="close-list-crud-btn" aria-label="Close modal" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-gray-800 transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div>
+                <label for="list-crud-input" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Watchlist Name</label>
+                <input id="list-crud-input" type="text" maxlength="60" required autofocus autocomplete="off"
+                       placeholder="e.g., Road to Doomsday"
+                       class="w-full px-3.5 py-2.5 bg-darkbg border border-gray-700 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-marvel focus:ring-1 focus:ring-marvel transition">
+            </div>
+            <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button type="button" id="cancel-list-crud-btn" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold transition">Cancel</button>
+                <button type="submit" id="save-list-crud-btn" class="px-4 py-2 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">Save List</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Custom List Delete Confirmation Modal (Native Dialog) -->
+    <dialog id="list-delete-modal" closedby="any" aria-labelledby="list-delete-title" class="m-auto w-[calc(100%-2rem)] max-w-md bg-cardbg border border-gray-800 rounded-2xl p-0 shadow-2xl text-gray-200">
+        <div class="p-6 flex flex-col gap-5">
+            <div class="flex items-center gap-3 border-b border-gray-800 pb-3.5">
+                <div class="w-9 h-9 rounded-lg bg-red-950/80 border border-red-800/80 flex items-center justify-center text-marvel">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div>
+                    <h1 id="list-delete-title" class="text-lg font-bold text-white">Delete Watchlist?</h1>
+                    <p class="text-xs text-gray-400">Your global watched progress will remain intact.</p>
+                </div>
+            </div>
+            <p class="text-sm text-gray-300">Are you sure you want to delete <strong id="list-delete-name" class="text-white">this list</strong>?</p>
+            <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button type="button" id="cancel-list-delete-btn" autofocus class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold transition">Cancel</button>
+                <button type="button" id="confirm-list-delete-btn" class="px-4 py-2 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">Delete List</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Bulk Picker Modal: Edit List Titles (Native Dialog) -->
+    <dialog id="list-picker-modal" closedby="any" aria-labelledby="list-picker-title" class="m-auto w-[calc(100%-1.5rem)] max-w-2xl max-h-[88vh] bg-cardbg border border-gray-800 rounded-2xl p-0 shadow-2xl text-gray-200 overflow-hidden">
+        <div class="flex flex-col max-h-[88vh]">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-5 py-4 border-b border-gray-800 bg-cardbg">
+                <div class="min-w-0 pr-3">
+                    <h1 id="list-picker-title" class="text-lg font-bold text-white truncate">Edit List Titles</h1>
+                    <p class="text-xs text-gray-400 truncate mt-0.5">Select movies &amp; series for <span id="list-picker-list-name" class="text-marvel font-semibold"></span></p>
+                </div>
+                <div class="flex items-center gap-2.5 flex-shrink-0">
+                    <span id="list-picker-selected-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-marvel/20 border border-marvel/40 text-marvel">0 selected</span>
+                    <button type="button" id="close-list-picker-btn" aria-label="Close modal" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-gray-800 transition">
+                        <i class="fas fa-times text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Picker Controls -->
+            <div class="px-5 py-3 bg-darkbg/80 border-b border-gray-800 flex flex-col gap-2.5">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input id="list-picker-search" type="text" autocomplete="off" spellcheck="false" autofocus
+                           placeholder="Filter catalog by title or year..."
+                           class="w-full pl-8 pr-3 py-2 bg-cardbg border border-gray-800 rounded-lg text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-marvel">
+                </div>
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" data-picker-type="all" class="picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-marvel text-white border-marvel">All</button>
+                        <button type="button" data-picker-type="movie" class="picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-cardbg text-gray-400 border-gray-800 hover:text-white">Movies</button>
+                        <button type="button" data-picker-type="series" class="picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-cardbg text-gray-400 border-gray-800 hover:text-white">Series</button>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <button type="button" id="picker-select-visible-btn" class="text-gray-300 hover:text-white font-semibold px-2 py-1 rounded bg-gray-800/80 hover:bg-gray-700 transition">Select Visible</button>
+                        <button type="button" id="picker-clear-visible-btn" class="text-gray-400 hover:text-red-300 font-semibold px-2 py-1 rounded bg-gray-800/80 hover:bg-gray-700 transition">Clear Visible</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrollable Catalog Body -->
+            <div id="list-picker-body" class="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-5 bg-darkbg/40">
+                <!-- Populated dynamically from window.mcuData -->
+            </div>
+
+            <!-- Footer -->
+            <div class="px-5 py-3.5 border-t border-gray-800 bg-cardbg flex items-center justify-end gap-2.5">
+                <button type="button" id="cancel-list-picker-btn" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold transition">Cancel</button>
+                <button type="button" id="save-list-picker-btn" class="px-4 py-2 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">Save Changes</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Quick Add/Remove Title to Custom Lists Modal (Native Dialog) -->
+    <dialog id="quick-list-modal" closedby="any" aria-labelledby="quick-list-title" class="m-auto w-[calc(100%-2rem)] max-w-sm bg-cardbg border border-gray-800 rounded-2xl p-0 shadow-2xl text-gray-200 overflow-hidden">
+        <div class="flex flex-col max-h-[82vh]">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-5 py-4 border-b border-gray-800">
+                <div class="min-w-0 pr-2">
+                    <h1 id="quick-list-title" class="text-base font-bold text-white truncate">Save to Watchlist</h1>
+                    <p id="quick-list-movie-meta" class="text-xs text-gray-400 truncate mt-0.5"></p>
+                </div>
+                <button type="button" id="close-quick-list-btn" aria-label="Close modal" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-gray-800 transition flex-shrink-0">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- List Checkboxes -->
+            <div id="quick-list-options" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2 max-h-64">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Inline Quick-Create Form -->
+            <form id="quick-list-create-form" class="p-4 border-t border-gray-800 bg-darkbg/70 flex items-center gap-2">
+                <input id="quick-list-new-name" type="text" maxlength="60" autocomplete="off"
+                       placeholder="New list name..."
+                       class="flex-1 min-w-0 px-3 py-2 bg-cardbg border border-gray-700 rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-marvel">
+                <button type="submit" class="px-3 py-2 rounded-lg bg-marvel hover:bg-red-700 text-white text-xs font-bold transition whitespace-nowrap">
+                    <i class="fas fa-plus mr-1"></i>Add
+                </button>
+            </form>
+        </div>
+    </dialog>
 
     <!-- Toast Notification for Cloud Sync, Backup, and Status Updates -->
     <div id="sync-toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-cardbg border border-marvel/50 text-gray-200 px-4 py-3 rounded-lg shadow-2xl transition-all duration-300 transform translate-y-8 opacity-0 pointer-events-none max-w-sm" role="alert" aria-live="assertive">
@@ -290,12 +482,95 @@
         const SITE_DOMAIN = "https://mcu-tracker-4cfc3.web.app";
         const STORAGE_KEY = 'mcu_tracker_progress';
         const MEDIA_TAB_KEY = 'mcu_tracker_media_tab';
+        const LISTS_STORAGE_KEY = 'mcu_tracker_lists';
+        const ACTIVE_LIST_KEY = 'mcu_tracker_active_list';
+
+        // Single Source of Truth catalog index derived from window.mcuData
+        const validTitleIds = new Set();
+        const titleMap = new Map();
+        if (window.mcuData) {
+            window.mcuData.forEach(saga => {
+                saga.groups.forEach(group => {
+                    group.movies.forEach(movie => {
+                        validTitleIds.add(movie.id);
+                        titleMap.set(movie.id, movie);
+                    });
+                });
+            });
+        }
 
         // State variables
         window.userProgress = {};
         var userProgress = window.userProgress;
+        window.userLists = [];
         let currentMediaTab = localStorage.getItem(MEDIA_TAB_KEY) || 'all';
+        if (!['all', 'movies', 'series', 'lists'].includes(currentMediaTab)) currentMediaTab = 'all';
+        let currentActiveListId = localStorage.getItem(ACTIVE_LIST_KEY) || '';
         let currentStatusFilter = 'all'; // 'all' | 'unwatched' | 'watched'
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Sanitize custom watchlists strictly against valid catalog IDs
+        function sanitizeLists(rawLists) {
+            if (!Array.isArray(rawLists)) return [];
+            const seenIds = new Set();
+            const result = [];
+            rawLists.forEach((raw, idx) => {
+                if (!raw || typeof raw !== 'object') return;
+                const id = typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : `list_${Date.now()}_${idx}`;
+                if (seenIds.has(id)) return;
+                seenIds.add(id);
+                const name = typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim().slice(0, 60) : 'Untitled List';
+                const rawItems = Array.isArray(raw.items) ? raw.items : [];
+                const items = Array.from(new Set(rawItems.filter(itemId => typeof itemId === 'string' && validTitleIds.has(itemId))));
+                const createdAt = Number(raw.createdAt) || Date.now();
+                const updatedAt = Number(raw.updatedAt) || createdAt;
+                result.push({ id, name, items, createdAt, updatedAt });
+            });
+            return result;
+        }
+        window.sanitizeLists = sanitizeLists;
+
+        // Non-destructive list union merge by ID (shared between Import and Cloud Sync)
+        function mergeListsNonDestructive(baseListsRaw, incomingListsRaw) {
+            const baseLists = sanitizeLists(baseListsRaw);
+            const incomingLists = sanitizeLists(incomingListsRaw);
+            const mergedMap = new Map();
+            let newListsCount = 0;
+
+            baseLists.forEach(list => mergedMap.set(list.id, { ...list, items: [...list.items] }));
+            incomingLists.forEach(inc => {
+                if (mergedMap.has(inc.id)) {
+                    const existing = mergedMap.get(inc.id);
+                    const unionItems = Array.from(new Set([...existing.items, ...inc.items])).filter(id => validTitleIds.has(id));
+                    mergedMap.set(inc.id, {
+                        id: existing.id,
+                        name: inc.updatedAt > existing.updatedAt ? inc.name : existing.name,
+                        items: unionItems,
+                        createdAt: Math.min(existing.createdAt, inc.createdAt),
+                        updatedAt: Math.max(existing.updatedAt, inc.updatedAt)
+                    });
+                } else {
+                    mergedMap.set(inc.id, inc);
+                    newListsCount++;
+                }
+            });
+            return { mergedLists: Array.from(mergedMap.values()), newListsCount };
+        }
+        window.mergeListsNonDestructive = mergeListsNonDestructive;
+
+        async function triggerCloudSync() {
+            if (typeof window.syncToCloud === 'function') {
+                await window.syncToCloud();
+            }
+        }
 
         // Centralized Toast Notification
         let toastTimeout = null;
@@ -379,6 +654,47 @@
             }
         }
 
+        // Ensure active custom list ID points to a valid list if any exist
+        function ensureActiveListId() {
+            if (!Array.isArray(window.userLists) || window.userLists.length === 0) {
+                currentActiveListId = '';
+            } else if (!window.userLists.some(l => l.id === currentActiveListId)) {
+                currentActiveListId = window.userLists[0].id;
+            }
+            try {
+                localStorage.setItem(ACTIVE_LIST_KEY, currentActiveListId || '');
+            } catch (_) {}
+        }
+        window.ensureActiveListId = ensureActiveListId;
+
+        function getActiveList() {
+            ensureActiveListId();
+            return window.userLists.find(l => l.id === currentActiveListId) || null;
+        }
+
+        // Load custom watchlists from localStorage
+        function loadLists() {
+            try {
+                const stored = localStorage.getItem(LISTS_STORAGE_KEY);
+                window.userLists = stored ? sanitizeLists(JSON.parse(stored)) : [];
+            } catch (error) {
+                console.error("Error loading lists:", error);
+                window.userLists = [];
+            }
+            ensureActiveListId();
+        }
+
+        // Save custom watchlists to localStorage
+        function saveLists() {
+            try {
+                window.userLists = sanitizeLists(window.userLists);
+                ensureActiveListId();
+                localStorage.setItem(LISTS_STORAGE_KEY, JSON.stringify(window.userLists));
+            } catch (error) {
+                console.error("Error saving lists:", error);
+            }
+        }
+
         // Render Catalogue UI from window.mcuData
         function renderUI() {
             const container = document.getElementById('movies-container');
@@ -446,6 +762,15 @@
                                 <div class="relative aspect-[2/3] w-full bg-gray-900 overflow-hidden flex items-center justify-center">
                                     ${badgeHtml}
                                     ${imdbBadge}
+                                    <!-- Quick Watchlist Bookmark Button -->
+                                    <button type="button"
+                                            onclick="event.stopPropagation(); openQuickListModal('${movie.id}')"
+                                            id="list-btn-${movie.id}"
+                                            aria-label="Add or remove ${escapeHtml(movie.title)} from custom lists"
+                                            title="Add to / remove from custom lists"
+                                            class="absolute bottom-2 right-2 z-30 w-8 h-8 rounded-lg bg-black/80 hover:bg-marvel text-gray-300 hover:text-white border border-gray-700/80 backdrop-blur-sm shadow-lg flex items-center justify-center transition duration-150">
+                                        <i class="far fa-bookmark text-xs" id="list-icon-${movie.id}"></i>
+                                    </button>
                                     <!-- Image Tag with lazy loading & explicit dimensions to prevent layout shift -->
                                     <img src="${imageSrc}" 
                                          loading="lazy"
@@ -513,6 +838,68 @@
         };
         window.toggleMovie = toggleMovie;
 
+        // Render Custom Watchlists Bar & Pills
+        function renderListControls() {
+            const bar = document.getElementById('my-lists-bar');
+            const pillsEl = document.getElementById('my-lists-pills');
+            const editBtn = document.getElementById('edit-list-titles-btn');
+            const renameBtn = document.getElementById('rename-list-btn');
+            const deleteBtn = document.getElementById('delete-list-btn');
+            if (!bar || !pillsEl) return;
+
+            if (currentMediaTab === 'lists') {
+                bar.classList.remove('hidden');
+                bar.classList.add('flex');
+            } else {
+                bar.classList.add('hidden');
+                bar.classList.remove('flex');
+            }
+
+            ensureActiveListId();
+            const activeList = getActiveList();
+            pillsEl.innerHTML = '';
+
+            if (window.userLists.length === 0) {
+                const hint = document.createElement('span');
+                hint.className = 'text-xs text-gray-400 font-medium';
+                hint.textContent = 'Create a custom watchlist to track specific MCU marathons.';
+                pillsEl.appendChild(hint);
+            } else {
+                window.userLists.forEach(list => {
+                    const isActive = activeList && list.id === activeList.id;
+                    const pill = document.createElement('button');
+                    pill.type = 'button';
+                    pill.className = isActive
+                        ? 'px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 bg-marvel/20 text-white border-marvel shadow-sm'
+                        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-darkbg text-gray-400 border-gray-800 hover:text-gray-200 hover:border-gray-600';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.textContent = list.name;
+                    const countSpan = document.createElement('span');
+                    countSpan.className = 'text-[10px] px-1.5 py-0.5 rounded-full bg-black/40 text-gray-300';
+                    countSpan.textContent = String(list.items.length);
+
+                    pill.appendChild(nameSpan);
+                    pill.appendChild(countSpan);
+                    pill.addEventListener('click', () => {
+                        currentActiveListId = list.id;
+                        saveLists();
+                        renderListControls();
+                        updateUIState();
+                        filterUI();
+                    });
+                    pillsEl.appendChild(pill);
+                });
+            }
+
+            [editBtn, renameBtn, deleteBtn].forEach(btn => {
+                if (!btn) return;
+                if (activeList) btn.classList.remove('hidden');
+                else btn.classList.add('hidden');
+            });
+        }
+        window.renderListControls = renderListControls;
+
         // Update UI State & Dynamically Scoped Statistics
         function updateUIState() {
             if (!window.mcuData) return;
@@ -525,6 +912,17 @@
             let scopedWatched = 0;
             let scopedTotalMins = 0;
             let scopedWatchedMins = 0;
+
+            const activeList = getActiveList();
+            const activeListSet = activeList ? new Set(activeList.items) : new Set();
+
+            // Build membership count map so card bookmark buttons highlight saved items
+            const listMembershipCount = new Map();
+            window.userLists.forEach(list => {
+                list.items.forEach(id => {
+                    listMembershipCount.set(id, (listMembershipCount.get(id) || 0) + 1);
+                });
+            });
 
             let gIndex = 0;
 
@@ -544,7 +942,8 @@
                         const isItemInScope = (
                             currentMediaTab === 'all' ||
                             (currentMediaTab === 'movies' && isMovie) ||
-                            (currentMediaTab === 'series' && isSeries)
+                            (currentMediaTab === 'series' && isSeries) ||
+                            (currentMediaTab === 'lists' && activeListSet.has(movie.id))
                         );
 
                         const isWatched = !!window.userProgress[movie.id];
@@ -552,6 +951,24 @@
                         const overlay = document.getElementById(`overlay-${movie.id}`);
                         const checkIcon = document.getElementById(`check-icon-${movie.id}`);
                         const mins = parseDuration(movie.duration);
+
+                        // Update card bookmark state
+                        const listBtn = document.getElementById(`list-btn-${movie.id}`);
+                        const listIcon = document.getElementById(`list-icon-${movie.id}`);
+                        const membershipCount = listMembershipCount.get(movie.id) || 0;
+                        if (listBtn && listIcon) {
+                            if (membershipCount > 0) {
+                                listIcon.className = 'fas fa-bookmark text-xs text-marvel';
+                                listBtn.classList.add('border-marvel/70');
+                                listBtn.classList.remove('border-gray-700/80');
+                                listBtn.title = `In ${membershipCount} custom list(s)`;
+                            } else {
+                                listIcon.className = 'far fa-bookmark text-xs';
+                                listBtn.classList.remove('border-marvel/70');
+                                listBtn.classList.add('border-gray-700/80');
+                                listBtn.title = 'Add to / remove from custom lists';
+                            }
+                        }
 
                         if (isWatched) {
                             if (card && overlay && checkIcon) {
@@ -600,11 +1017,13 @@
             const tabAllCountEl = document.getElementById('count-tab-all');
             const tabMoviesCountEl = document.getElementById('count-tab-movies');
             const tabSeriesCountEl = document.getElementById('count-tab-series');
+            const tabListsCountEl = document.getElementById('count-tab-lists');
             if (tabAllCountEl) tabAllCountEl.textContent = allTotal;
             if (tabMoviesCountEl) tabMoviesCountEl.textContent = moviesTotal;
             if (tabSeriesCountEl) tabSeriesCountEl.textContent = seriesTotal;
+            if (tabListsCountEl) tabListsCountEl.textContent = window.userLists.length;
 
-            // Update Overall Progress Bar scoped to active Media Tab
+            // Update Overall Progress Bar scoped to active Media Tab / Custom List
             const progressPercent = scopedTotal === 0 ? 0 : Math.round((scopedWatched / scopedTotal) * 100);
             const progressBar = document.getElementById('progress-bar');
             const progressText = document.getElementById('progress-text');
@@ -617,12 +1036,20 @@
                 watchtimeEl.innerHTML = `<i class="far fa-clock mr-1"></i>${formatMinutes(scopedWatchedMins)} watched of ${formatMinutes(scopedTotalMins)}`;
             }
             if (progressLabel) {
-                progressLabel.textContent = currentMediaTab === 'movies' ? 'Movies Progress' : (currentMediaTab === 'series' ? 'Series Progress' : 'Overall Progress');
+                if (currentMediaTab === 'movies') {
+                    progressLabel.textContent = 'Movies Progress';
+                } else if (currentMediaTab === 'series') {
+                    progressLabel.textContent = 'Series Progress';
+                } else if (currentMediaTab === 'lists') {
+                    progressLabel.textContent = activeList ? `List: ${activeList.name}` : 'My Lists Progress';
+                } else {
+                    progressLabel.textContent = 'Overall Progress';
+                }
             }
         };
         window.updateUIState = updateUIState;
 
-        // Filter UI by Media Tab, Search Query, and Watch Status
+        // Filter UI by Media Tab / Active List, Search Query, and Watch Status
         function filterUI() {
             if (!window.mcuData) return;
             const searchInput = document.getElementById('search-input');
@@ -636,6 +1063,9 @@
                     clearBtn.classList.add('hidden');
                 }
             }
+
+            const activeList = getActiveList();
+            const activeListSet = activeList ? new Set(activeList.items) : new Set();
 
             let totalVisibleCards = 0;
             let gIndex = 0;
@@ -652,7 +1082,7 @@
                         const card = document.getElementById(`card-${movie.id}`);
                         if (!card) return;
 
-                        // Media Tab filtering by item type
+                        // Media Tab filtering by item type or active custom list
                         const isMovie = (movie.type === 'movie');
                         const isSeries = (movie.type === 'series');
                         let matchesTab = true;
@@ -660,6 +1090,8 @@
                             matchesTab = isMovie;
                         } else if (currentMediaTab === 'series') {
                             matchesTab = isSeries;
+                        } else if (currentMediaTab === 'lists') {
+                            matchesTab = activeListSet.has(movie.id);
                         }
 
                         if (!matchesTab) {
@@ -712,26 +1144,35 @@
                 }
             });
 
-            const emptyState = document.getElementById('empty-filter-state');
-            if (emptyState) {
-                if (totalVisibleCards === 0) {
-                    emptyState.classList.remove('hidden');
-                } else {
-                    emptyState.classList.add('hidden');
-                }
+            const emptyFilterState = document.getElementById('empty-filter-state');
+            const emptyListsState = document.getElementById('empty-lists-state');
+            const emptyListItemsState = document.getElementById('empty-list-items-state');
+            const emptyListItemsTitle = document.getElementById('empty-list-items-title');
+
+            if (emptyFilterState) emptyFilterState.classList.add('hidden');
+            if (emptyListsState) emptyListsState.classList.add('hidden');
+            if (emptyListItemsState) emptyListItemsState.classList.add('hidden');
+
+            if (currentMediaTab === 'lists' && window.userLists.length === 0) {
+                if (emptyListsState) emptyListsState.classList.remove('hidden');
+            } else if (currentMediaTab === 'lists' && activeList && activeList.items.length === 0) {
+                if (emptyListItemsTitle) emptyListItemsTitle.textContent = `"${activeList.name}" has no titles yet`;
+                if (emptyListItemsState) emptyListItemsState.classList.remove('hidden');
+            } else if (totalVisibleCards === 0) {
+                if (emptyFilterState) emptyFilterState.classList.remove('hidden');
             }
         };
         window.filterUI = filterUI;
 
         // Tab button styles
         function applyTabStyles() {
-            ['all', 'movies', 'series'].forEach(tab => {
+            ['all', 'movies', 'series', 'lists'].forEach(tab => {
                 const btn = document.getElementById(`tab-${tab}`);
                 if (!btn) return;
                 if (tab === currentMediaTab) {
-                    btn.className = 'media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-marvel text-white border-marvel shadow-sm';
+                    btn.className = 'media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-marvel text-white border-marvel shadow-sm';
                 } else {
-                    btn.className = 'media-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200';
+                    btn.className = 'media-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition duration-150 flex items-center gap-1.5 bg-cardbg text-gray-400 border-gray-800 hover:text-gray-200';
                 }
             });
         }
@@ -749,21 +1190,508 @@
             });
         }
 
+        // Custom Watchlists Modal Controllers
+        let crudMode = 'create';
+        let crudTargetListId = '';
+        let deleteTargetListId = '';
+        let pickerTargetListId = '';
+        let pickerSelectedSet = new Set();
+        let pickerTypeFilter = 'all';
+        let quickTargetMovieId = '';
+
+        function openListCrudModal(mode, listId = '') {
+            const dialog = document.getElementById('list-crud-modal');
+            const titleEl = document.getElementById('list-crud-title');
+            const inputEl = document.getElementById('list-crud-input');
+            const saveBtn = document.getElementById('save-list-crud-btn');
+            if (!dialog || !inputEl) return;
+
+            crudMode = mode;
+            crudTargetListId = listId;
+            if (mode === 'rename') {
+                const target = window.userLists.find(l => l.id === listId);
+                if (!target) return;
+                if (titleEl) titleEl.textContent = 'Rename Watchlist';
+                if (saveBtn) saveBtn.textContent = 'Rename';
+                inputEl.value = target.name;
+            } else {
+                if (titleEl) titleEl.textContent = 'Create Watchlist';
+                if (saveBtn) saveBtn.textContent = 'Create & Pick Titles';
+                inputEl.value = '';
+            }
+            dialog.showModal();
+            inputEl.focus();
+            inputEl.select();
+        }
+
+        function openDeleteListModal(listId) {
+            const dialog = document.getElementById('list-delete-modal');
+            const nameEl = document.getElementById('list-delete-name');
+            const target = window.userLists.find(l => l.id === listId);
+            if (!dialog || !target) return;
+            deleteTargetListId = listId;
+            if (nameEl) nameEl.textContent = `"${target.name}"`;
+            dialog.showModal();
+        }
+
+        function updatePickerCountBadge() {
+            const badge = document.getElementById('list-picker-selected-count');
+            if (badge) badge.textContent = `${pickerSelectedSet.size} selected`;
+        }
+
+        function renderPickerBody() {
+            const body = document.getElementById('list-picker-body');
+            const searchEl = document.getElementById('list-picker-search');
+            if (!body || !window.mcuData) return;
+
+            const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+            body.innerHTML = '';
+            let matchCount = 0;
+
+            window.mcuData.forEach(saga => {
+                const sagaFrag = document.createDocumentFragment();
+                let sagaMatches = 0;
+
+                saga.groups.forEach(groupObj => {
+                    const matchedMovies = groupObj.movies.filter(movie => {
+                        const typeOk = pickerTypeFilter === 'all' || (movie.type || 'movie') === pickerTypeFilter;
+                        const queryOk = !query || movie.title.toLowerCase().includes(query) || movie.year.toLowerCase().includes(query);
+                        return typeOk && queryOk;
+                    });
+
+                    if (matchedMovies.length === 0) return;
+                    sagaMatches += matchedMovies.length;
+                    matchCount += matchedMovies.length;
+
+                    const groupWrap = document.createElement('div');
+                    groupWrap.className = 'flex flex-col gap-1.5';
+
+                    const groupHeading = document.createElement('div');
+                    groupHeading.className = 'text-[11px] font-bold uppercase tracking-wider text-marvel px-1 pt-1';
+                    groupHeading.textContent = `${saga.saga} • ${groupObj.phase}`;
+                    groupWrap.appendChild(groupHeading);
+
+                    matchedMovies.forEach(movie => {
+                        const isChecked = pickerSelectedSet.has(movie.id);
+                        const isWatched = !!window.userProgress[movie.id];
+
+                        const label = document.createElement('label');
+                        label.className = 'flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-cardbg/90 hover:bg-gray-800/80 border border-gray-800 cursor-pointer transition select-none';
+
+                        const left = document.createElement('div');
+                        left.className = 'flex items-center gap-3 min-w-0';
+
+                        const checkbox = document.createElement('input');
+                        checkbox.type = 'checkbox';
+                        checkbox.checked = isChecked;
+                        checkbox.dataset.pickerId = movie.id;
+                        checkbox.className = 'w-4 h-4 rounded accent-[#e23636] cursor-pointer flex-shrink-0';
+                        checkbox.addEventListener('change', () => {
+                            if (checkbox.checked) pickerSelectedSet.add(movie.id);
+                            else pickerSelectedSet.delete(movie.id);
+                            updatePickerCountBadge();
+                        });
+
+                        const textWrap = document.createElement('div');
+                        textWrap.className = 'min-w-0';
+
+                        const titleRow = document.createElement('div');
+                        titleRow.className = 'text-xs sm:text-sm font-semibold text-gray-100 truncate flex items-center gap-1.5';
+                        const titleSpan = document.createElement('span');
+                        titleSpan.textContent = movie.title;
+                        titleRow.appendChild(titleSpan);
+                        if (isWatched) {
+                            const watchedBadge = document.createElement('i');
+                            watchedBadge.className = 'fas fa-check-circle text-marvel text-[11px] flex-shrink-0';
+                            watchedBadge.title = 'Watched';
+                            titleRow.appendChild(watchedBadge);
+                        }
+
+                        const metaRow = document.createElement('div');
+                        metaRow.className = 'text-[11px] text-gray-400 flex items-center gap-2';
+                        metaRow.textContent = `${movie.year} • ${movie.type === 'series' ? 'Series' : 'Movie'} • ${movie.duration}`;
+
+                        textWrap.appendChild(titleRow);
+                        textWrap.appendChild(metaRow);
+                        left.appendChild(checkbox);
+                        left.appendChild(textWrap);
+                        label.appendChild(left);
+                        groupWrap.appendChild(label);
+                    });
+
+                    sagaFrag.appendChild(groupWrap);
+                });
+
+                if (sagaMatches > 0) body.appendChild(sagaFrag);
+            });
+
+            if (matchCount === 0) {
+                const emptyMsg = document.createElement('p');
+                emptyMsg.className = 'text-center text-sm text-gray-500 py-8';
+                emptyMsg.textContent = 'No catalog titles match your filter.';
+                body.appendChild(emptyMsg);
+            }
+            updatePickerCountBadge();
+        }
+
+        function openListPickerModal(listId) {
+            const dialog = document.getElementById('list-picker-modal');
+            const listNameEl = document.getElementById('list-picker-list-name');
+            const searchEl = document.getElementById('list-picker-search');
+            const target = window.userLists.find(l => l.id === listId);
+            if (!dialog || !target) return;
+
+            pickerTargetListId = listId;
+            pickerSelectedSet = new Set(target.items.filter(id => validTitleIds.has(id)));
+            pickerTypeFilter = 'all';
+            if (listNameEl) listNameEl.textContent = target.name;
+            if (searchEl) searchEl.value = '';
+
+            document.querySelectorAll('.picker-type-btn').forEach(btn => {
+                const isAll = btn.dataset.pickerType === 'all';
+                btn.className = isAll
+                    ? 'picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-marvel text-white border-marvel'
+                    : 'picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-cardbg text-gray-400 border-gray-800 hover:text-white';
+            });
+
+            renderPickerBody();
+            dialog.showModal();
+        }
+
+        function renderQuickListOptions() {
+            const optionsEl = document.getElementById('quick-list-options');
+            if (!optionsEl) return;
+            optionsEl.innerHTML = '';
+
+            if (window.userLists.length === 0) {
+                const empty = document.createElement('p');
+                empty.className = 'text-xs text-gray-400 text-center py-4';
+                empty.textContent = 'No custom watchlists yet. Create one below to save this title!';
+                optionsEl.appendChild(empty);
+                return;
+            }
+
+            window.userLists.forEach(list => {
+                const isInList = list.items.includes(quickTargetMovieId);
+                const label = document.createElement('label');
+                label.className = 'flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-darkbg/90 hover:bg-gray-800/80 border border-gray-800 cursor-pointer transition select-none';
+
+                const left = document.createElement('div');
+                left.className = 'flex items-center gap-2.5 min-w-0';
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = isInList;
+                checkbox.className = 'w-4 h-4 rounded accent-[#e23636] cursor-pointer flex-shrink-0';
+                checkbox.addEventListener('change', async () => {
+                    const now = Date.now();
+                    if (checkbox.checked) {
+                        if (!list.items.includes(quickTargetMovieId) && validTitleIds.has(quickTargetMovieId)) {
+                            list.items.push(quickTargetMovieId);
+                        }
+                    } else {
+                        list.items = list.items.filter(id => id !== quickTargetMovieId);
+                    }
+                    list.updatedAt = now;
+                    saveLists();
+                    renderListControls();
+                    updateUIState();
+                    filterUI();
+                    renderQuickListOptions();
+                    await triggerCloudSync();
+                });
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'text-xs sm:text-sm font-semibold text-gray-100 truncate';
+                nameSpan.textContent = list.name;
+
+                const countSpan = document.createElement('span');
+                countSpan.className = 'text-[11px] px-2 py-0.5 rounded-full bg-cardbg border border-gray-800 text-gray-400 flex-shrink-0';
+                countSpan.textContent = `${list.items.length}`;
+
+                left.appendChild(checkbox);
+                left.appendChild(nameSpan);
+                label.appendChild(left);
+                label.appendChild(countSpan);
+                optionsEl.appendChild(label);
+            });
+        }
+
+        function openQuickListModal(movieId) {
+            const dialog = document.getElementById('quick-list-modal');
+            const metaEl = document.getElementById('quick-list-movie-meta');
+            const newNameEl = document.getElementById('quick-list-new-name');
+            const movie = titleMap.get(movieId);
+            if (!dialog || !movie) return;
+
+            quickTargetMovieId = movieId;
+            if (metaEl) metaEl.textContent = `${movie.title} (${movie.year})`;
+            if (newNameEl) newNameEl.value = '';
+            renderQuickListOptions();
+            dialog.showModal();
+        }
+        window.openQuickListModal = openQuickListModal;
+
+        // Shared double-confirmation reset helper
+        function bindDoubleConfirmReset(btn, confirmLabel, onConfirm) {
+            if (!btn) return;
+            let pending = false;
+            let timer = null;
+            const originalHtml = btn.innerHTML;
+
+            const restore = () => {
+                pending = false;
+                btn.classList.add('bg-red-950/60', 'text-red-200');
+                btn.classList.remove('bg-marvel', 'text-white', 'border-red-600');
+                btn.innerHTML = originalHtml;
+            };
+
+            btn.addEventListener('click', async () => {
+                if (!pending) {
+                    pending = true;
+                    btn.classList.remove('bg-red-950/60', 'text-red-200');
+                    btn.classList.add('bg-marvel', 'text-white', 'border-red-600');
+                    btn.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <span>${confirmLabel}</span>`;
+                    timer = setTimeout(restore, 4000);
+                } else {
+                    if (timer) clearTimeout(timer);
+                    restore();
+                    await onConfirm();
+                }
+            });
+        }
+
         // Bind DOM event listeners
         function setupEventListeners() {
+            // Light-dismiss fallback for native <dialog closedby="any">
+            if (!('closedBy' in HTMLDialogElement.prototype)) {
+                const outside = (e, dialog) => {
+                    const r = dialog.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
+                    let pressedOutside = false;
+                    dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+                    dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+                });
+            }
+
             // Media Type Tabs
-            ['all', 'movies', 'series'].forEach(tab => {
+            ['all', 'movies', 'series', 'lists'].forEach(tab => {
                 const btn = document.getElementById(`tab-${tab}`);
                 if (btn) {
                     btn.addEventListener('click', () => {
                         currentMediaTab = tab;
                         localStorage.setItem(MEDIA_TAB_KEY, tab);
                         applyTabStyles();
+                        renderListControls();
                         updateUIState();
                         filterUI();
                     });
                 }
             });
+
+            // My Lists Bar & Empty State Buttons
+            const createListBtn = document.getElementById('create-list-btn');
+            const emptyCreateListBtn = document.getElementById('empty-create-list-btn');
+            const editListTitlesBtn = document.getElementById('edit-list-titles-btn');
+            const emptyEditListTitlesBtn = document.getElementById('empty-edit-list-titles-btn');
+            const renameListBtn = document.getElementById('rename-list-btn');
+            const deleteListBtn = document.getElementById('delete-list-btn');
+
+            if (createListBtn) createListBtn.addEventListener('click', () => openListCrudModal('create'));
+            if (emptyCreateListBtn) emptyCreateListBtn.addEventListener('click', () => openListCrudModal('create'));
+            if (editListTitlesBtn) editListTitlesBtn.addEventListener('click', () => {
+                const active = getActiveList();
+                if (active) openListPickerModal(active.id);
+            });
+            if (emptyEditListTitlesBtn) emptyEditListTitlesBtn.addEventListener('click', () => {
+                const active = getActiveList();
+                if (active) openListPickerModal(active.id);
+            });
+            if (renameListBtn) renameListBtn.addEventListener('click', () => {
+                const active = getActiveList();
+                if (active) openListCrudModal('rename', active.id);
+            });
+            if (deleteListBtn) deleteListBtn.addEventListener('click', () => {
+                const active = getActiveList();
+                if (active) openDeleteListModal(active.id);
+            });
+
+            // Create / Rename List Dialog Listeners
+            const listCrudModal = document.getElementById('list-crud-modal');
+            const listCrudForm = document.getElementById('list-crud-form');
+            const listCrudInput = document.getElementById('list-crud-input');
+            const closeListCrudBtn = document.getElementById('close-list-crud-btn');
+            const cancelListCrudBtn = document.getElementById('cancel-list-crud-btn');
+
+            if (closeListCrudBtn && listCrudModal) closeListCrudBtn.addEventListener('click', () => listCrudModal.close());
+            if (cancelListCrudBtn && listCrudModal) cancelListCrudBtn.addEventListener('click', () => listCrudModal.close());
+            if (listCrudForm && listCrudModal && listCrudInput) {
+                listCrudForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const name = listCrudInput.value.trim().slice(0, 60);
+                    if (!name) return;
+                    const now = Date.now();
+
+                    if (crudMode === 'rename') {
+                        const target = window.userLists.find(l => l.id === crudTargetListId);
+                        if (target) {
+                            target.name = name;
+                            target.updatedAt = now;
+                            saveLists();
+                            renderListControls();
+                            updateUIState();
+                            filterUI();
+                            listCrudModal.close();
+                            window.showToast(`Renamed watchlist to "${name}".`, 'success');
+                            await triggerCloudSync();
+                        }
+                    } else {
+                        const newList = {
+                            id: `list_${now}_${Math.random().toString(36).slice(2, 6)}`,
+                            name,
+                            items: [],
+                            createdAt: now,
+                            updatedAt: now
+                        };
+                        window.userLists.push(newList);
+                        currentMediaTab = 'lists';
+                        currentActiveListId = newList.id;
+                        localStorage.setItem(MEDIA_TAB_KEY, 'lists');
+                        saveLists();
+                        applyTabStyles();
+                        renderListControls();
+                        updateUIState();
+                        filterUI();
+                        listCrudModal.close();
+                        window.showToast(`Created "${name}". Select titles below!`, 'success');
+                        openListPickerModal(newList.id);
+                        await triggerCloudSync();
+                    }
+                });
+            }
+
+            // Delete List Dialog Listeners
+            const listDeleteModal = document.getElementById('list-delete-modal');
+            const cancelListDeleteBtn = document.getElementById('cancel-list-delete-btn');
+            const confirmListDeleteBtn = document.getElementById('confirm-list-delete-btn');
+
+            if (cancelListDeleteBtn && listDeleteModal) cancelListDeleteBtn.addEventListener('click', () => listDeleteModal.close());
+            if (confirmListDeleteBtn && listDeleteModal) {
+                confirmListDeleteBtn.addEventListener('click', async () => {
+                    const target = window.userLists.find(l => l.id === deleteTargetListId);
+                    const deletedName = target ? target.name : 'Watchlist';
+                    window.userLists = window.userLists.filter(l => l.id !== deleteTargetListId);
+                    ensureActiveListId();
+                    saveLists();
+                    renderListControls();
+                    updateUIState();
+                    filterUI();
+                    listDeleteModal.close();
+                    window.showToast(`Deleted "${deletedName}".`, 'info');
+                    await triggerCloudSync();
+                });
+            }
+
+            // Bulk Picker Modal Listeners
+            const listPickerModal = document.getElementById('list-picker-modal');
+            const closeListPickerBtn = document.getElementById('close-list-picker-btn');
+            const cancelListPickerBtn = document.getElementById('cancel-list-picker-btn');
+            const saveListPickerBtn = document.getElementById('save-list-picker-btn');
+            const pickerSearchEl = document.getElementById('list-picker-search');
+            const pickerSelectVisibleBtn = document.getElementById('picker-select-visible-btn');
+            const pickerClearVisibleBtn = document.getElementById('picker-clear-visible-btn');
+
+            if (closeListPickerBtn && listPickerModal) closeListPickerBtn.addEventListener('click', () => listPickerModal.close());
+            if (cancelListPickerBtn && listPickerModal) cancelListPickerBtn.addEventListener('click', () => listPickerModal.close());
+            if (pickerSearchEl) pickerSearchEl.addEventListener('input', () => renderPickerBody());
+
+            document.querySelectorAll('.picker-type-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    pickerTypeFilter = btn.dataset.pickerType || 'all';
+                    document.querySelectorAll('.picker-type-btn').forEach(b => {
+                        const active = b === btn;
+                        b.className = active
+                            ? 'picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-marvel text-white border-marvel'
+                            : 'picker-type-btn px-2.5 py-1 rounded-md text-xs font-semibold border bg-cardbg text-gray-400 border-gray-800 hover:text-white';
+                    });
+                    renderPickerBody();
+                });
+            });
+
+            if (pickerSelectVisibleBtn) {
+                pickerSelectVisibleBtn.addEventListener('click', () => {
+                    document.querySelectorAll('#list-picker-body input[type="checkbox"]').forEach(cb => {
+                        cb.checked = true;
+                        if (cb.dataset.pickerId) pickerSelectedSet.add(cb.dataset.pickerId);
+                    });
+                    updatePickerCountBadge();
+                });
+            }
+
+            if (pickerClearVisibleBtn) {
+                pickerClearVisibleBtn.addEventListener('click', () => {
+                    document.querySelectorAll('#list-picker-body input[type="checkbox"]').forEach(cb => {
+                        cb.checked = false;
+                        if (cb.dataset.pickerId) pickerSelectedSet.delete(cb.dataset.pickerId);
+                    });
+                    updatePickerCountBadge();
+                });
+            }
+
+            if (saveListPickerBtn && listPickerModal) {
+                saveListPickerBtn.addEventListener('click', async () => {
+                    const target = window.userLists.find(l => l.id === pickerTargetListId);
+                    if (!target) {
+                        listPickerModal.close();
+                        return;
+                    }
+                    target.items = Array.from(pickerSelectedSet).filter(id => validTitleIds.has(id));
+                    target.updatedAt = Date.now();
+                    saveLists();
+                    renderListControls();
+                    updateUIState();
+                    filterUI();
+                    listPickerModal.close();
+                    window.showToast(`"${target.name}" saved (${target.items.length} titles).`, 'success');
+                    await triggerCloudSync();
+                });
+            }
+
+            // Quick Add/Remove List Modal Listeners
+            const quickListModal = document.getElementById('quick-list-modal');
+            const closeQuickListBtn = document.getElementById('close-quick-list-btn');
+            const quickListCreateForm = document.getElementById('quick-list-create-form');
+            const quickListNewName = document.getElementById('quick-list-new-name');
+
+            if (closeQuickListBtn && quickListModal) closeQuickListBtn.addEventListener('click', () => quickListModal.close());
+            if (quickListCreateForm && quickListNewName) {
+                quickListCreateForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const name = quickListNewName.value.trim().slice(0, 60);
+                    if (!name) return;
+                    const now = Date.now();
+                    const initialItems = validTitleIds.has(quickTargetMovieId) ? [quickTargetMovieId] : [];
+                    const newList = {
+                        id: `list_${now}_${Math.random().toString(36).slice(2, 6)}`,
+                        name,
+                        items: initialItems,
+                        createdAt: now,
+                        updatedAt: now
+                    };
+                    window.userLists.push(newList);
+                    if (!currentActiveListId) currentActiveListId = newList.id;
+                    quickListNewName.value = '';
+                    saveLists();
+                    renderListControls();
+                    updateUIState();
+                    filterUI();
+                    renderQuickListOptions();
+                    window.showToast(`Added to new list "${name}".`, 'success');
+                    await triggerCloudSync();
+                });
+            }
 
             // Status Filter Pills
             ['all', 'unwatched', 'watched'].forEach(st => {
@@ -798,10 +1726,13 @@
             // Keyboard shortcut '/' and 'Escape'
             window.addEventListener('keydown', (e) => {
                 const modal = document.getElementById('settings-modal');
-                const isModalOpen = modal && !modal.classList.contains('hidden');
+                const isSettingsModalOpen = modal && !modal.classList.contains('hidden');
+                const isNativeDialogOpen = !!document.querySelector('dialog[open]');
+                const isAnyModalOpen = isSettingsModalOpen || isNativeDialogOpen;
 
                 if (e.key === 'Escape') {
-                    if (isModalOpen) {
+                    if (isNativeDialogOpen) return; // Native <dialog> handles Escape cleanly
+                    if (isSettingsModalOpen) {
                         modal.classList.add('hidden');
                         return;
                     }
@@ -810,7 +1741,7 @@
                         searchInput.blur();
                         filterUI();
                     }
-                } else if (e.key === '/' && !isModalOpen) {
+                } else if (e.key === '/' && !isAnyModalOpen) {
                     const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
                     if (tag !== 'input' && tag !== 'textarea' && !document.activeElement?.isContentEditable) {
                         e.preventDefault();
@@ -826,12 +1757,16 @@
             const resetFiltersBtn = document.getElementById('reset-filters-btn');
             if (resetFiltersBtn) {
                 resetFiltersBtn.addEventListener('click', () => {
+                    const hadSearchOrStatus = (searchInput && searchInput.value.trim() !== '') || currentStatusFilter !== 'all';
                     if (searchInput) searchInput.value = '';
                     currentStatusFilter = 'all';
-                    currentMediaTab = 'all';
-                    localStorage.setItem(MEDIA_TAB_KEY, 'all');
+                    if (currentMediaTab !== 'lists' || !hadSearchOrStatus) {
+                        currentMediaTab = 'all';
+                        localStorage.setItem(MEDIA_TAB_KEY, 'all');
+                    }
                     applyTabStyles();
                     applyStatusStyles();
+                    renderListControls();
                     updateUIState();
                     filterUI();
                 });
@@ -845,6 +1780,7 @@
             const importBtn = document.getElementById('import-json-btn');
             const importFile = document.getElementById('import-json-file');
             const resetBtn = document.getElementById('reset-progress-btn');
+            const resetListsBtn = document.getElementById('reset-lists-btn');
 
             if (settingsBtn && settingsModal) {
                 settingsBtn.addEventListener('click', () => {
@@ -866,12 +1802,18 @@
                 });
             }
 
-            // Export JSON Backup
+            // Export JSON Backup (v2 schema: progress + lists)
             if (exportBtn) {
                 exportBtn.addEventListener('click', () => {
                     try {
                         const dateStr = new Date().toISOString().split('T')[0];
-                        const dataStr = JSON.stringify(window.userProgress, null, 2);
+                        const backupPayload = {
+                            version: 2,
+                            exportedAt: new Date().toISOString(),
+                            progress: window.userProgress,
+                            lists: window.userLists
+                        };
+                        const dataStr = JSON.stringify(backupPayload, null, 2);
                         const blob = new Blob([dataStr], { type: 'application/json' });
                         const url = URL.createObjectURL(blob);
                         const a = document.createElement('a');
@@ -889,7 +1831,7 @@
                 });
             }
 
-            // Import JSON Backup
+            // Import JSON Backup (supports v2 structured & legacy v1 flat map)
             if (importBtn && importFile) {
                 importBtn.addEventListener('click', () => {
                     importFile.click();
@@ -908,24 +1850,38 @@
                                 return;
                             }
 
-                            // Non-destructive union merge
+                            const isV2 = importedData.version === 2 ||
+                                ('progress' in importedData && typeof importedData.progress === 'object' && importedData.progress !== null && !Array.isArray(importedData.progress)) ||
+                                Array.isArray(importedData.lists);
+
+                            const progressSource = isV2
+                                ? ((importedData.progress && typeof importedData.progress === 'object' && !Array.isArray(importedData.progress)) ? importedData.progress : {})
+                                : importedData;
+                            const listsSource = isV2 && Array.isArray(importedData.lists) ? importedData.lists : [];
+
+                            // Non-destructive union merge for watched progress
                             let newItemsMerged = 0;
-                            Object.keys(importedData).forEach(key => {
-                                if (importedData[key]) {
+                            Object.keys(progressSource).forEach(key => {
+                                if (progressSource[key] === true) {
                                     if (!window.userProgress[key]) newItemsMerged++;
                                     window.userProgress[key] = true;
                                 }
                             });
 
+                            // Non-destructive union merge for custom watchlists
+                            const { mergedLists, newListsCount } = mergeListsNonDestructive(window.userLists, listsSource);
+                            window.userLists = mergedLists;
+
                             saveProgress();
+                            saveLists();
+                            renderListControls();
                             updateUIState();
                             filterUI();
 
-                            if (typeof window.syncToCloud === 'function') {
-                                await window.syncToCloud();
-                            }
+                            await triggerCloudSync();
 
-                            window.showToast(`Backup restored! ${newItemsMerged} title(s) merged.`, 'success');
+                            const listMsg = listsSource.length > 0 ? ` and ${newListsCount} new list(s)` : '';
+                            window.showToast(`Backup restored! ${newItemsMerged} title(s)${listMsg} merged.`, 'success');
                         } catch (err) {
                             console.error('Import parsing error:', err);
                             window.showToast('Error reading backup JSON file.', 'error');
@@ -937,54 +1893,39 @@
                 });
             }
 
-            // Double-confirmation Reset Progress
-            if (resetBtn) {
-                let resetPending = false;
-                let resetTimer = null;
-                const originalHtml = resetBtn.innerHTML;
+            // Double-confirmation Reset Watch Progress (preserves custom lists)
+            bindDoubleConfirmReset(resetBtn, 'Click again to confirm reset', async () => {
+                window.userProgress = {};
+                saveProgress();
+                updateUIState();
+                filterUI();
+                await triggerCloudSync();
+                if (settingsModal) settingsModal.classList.add('hidden');
+                window.showToast('Watch progress has been reset.', 'info');
+            });
 
-                resetBtn.addEventListener('click', async () => {
-                    if (!resetPending) {
-                        resetPending = true;
-                        resetBtn.classList.remove('bg-red-950/60', 'text-red-200');
-                        resetBtn.classList.add('bg-marvel', 'text-white', 'border-red-600');
-                        resetBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <span>Click again to confirm reset</span>';
-
-                        resetTimer = setTimeout(() => {
-                            resetPending = false;
-                            resetBtn.classList.add('bg-red-950/60', 'text-red-200');
-                            resetBtn.classList.remove('bg-marvel', 'text-white', 'border-red-600');
-                            resetBtn.innerHTML = originalHtml;
-                        }, 4000);
-                    } else {
-                        if (resetTimer) clearTimeout(resetTimer);
-                        resetPending = false;
-                        resetBtn.classList.add('bg-red-950/60', 'text-red-200');
-                        resetBtn.classList.remove('bg-marvel', 'text-white', 'border-red-600');
-                        resetBtn.innerHTML = originalHtml;
-
-                        window.userProgress = {};
-                        saveProgress();
-                        updateUIState();
-                        filterUI();
-
-                        if (typeof window.syncToCloud === 'function') {
-                            await window.syncToCloud();
-                        }
-
-                        if (settingsModal) settingsModal.classList.add('hidden');
-                        window.showToast('Watch progress has been reset.', 'info');
-                    }
-                });
-            }
+            // Double-confirmation Clear Custom Lists (preserves watch progress)
+            bindDoubleConfirmReset(resetListsBtn, 'Click again to clear lists', async () => {
+                window.userLists = [];
+                ensureActiveListId();
+                saveLists();
+                renderListControls();
+                updateUIState();
+                filterUI();
+                await triggerCloudSync();
+                if (settingsModal) settingsModal.classList.add('hidden');
+                window.showToast('All custom watchlists have been cleared.', 'info');
+            });
         }
 
         // Initialize Application
         function initApp() {
             loadProgress();
+            loadLists();
             renderUI();
             applyTabStyles();
             applyStatusStyles();
+            renderListControls();
             updateUIState();
             filterUI();
             setupEventListeners();
@@ -1025,12 +1966,13 @@
         const authBtn = document.getElementById('auth-btn');
         let currentUser = null;
 
-        // Expose syncToCloud so Data Management Modal (Import & Reset) can sync to Firestore
+        // Expose syncToCloud so toggles, custom lists, Import, and Reset can sync to Firestore
         window.syncToCloud = async function() {
             if (!currentUser) return;
             try {
                 await setDoc(doc(db, "users", currentUser.uid), {
-                    progress: window.userProgress
+                    progress: window.userProgress,
+                    lists: Array.isArray(window.userLists) ? window.userLists : []
                 }, { merge: true });
             } catch (error) {
                 console.error("Cloud synchronization error:", error);
@@ -1062,19 +2004,33 @@
                 try {
                     const docRef = doc(db, "users", user.uid);
                     const docSnap = await getDoc(docRef);
+                    const cloudData = docSnap.exists() ? docSnap.data() : {};
 
                     // Merge cloud progress with guest local storage (non-destructive union)
                     const localStored = localStorage.getItem('mcu_tracker_progress');
                     const localProgress = localStored ? JSON.parse(localStored) : {};
-                    const cloudProgress = docSnap.exists() ? (docSnap.data().progress || {}) : {};
+                    const cloudProgress = cloudData.progress || {};
                     const mergedProgress = { ...localProgress, ...cloudProgress };
                     Object.keys(localProgress).forEach(id => {
                         if (localProgress[id]) mergedProgress[id] = true;
                     });
 
+                    // Merge cloud custom lists with guest local lists (non-destructive union by ID)
+                    const localListsStored = localStorage.getItem('mcu_tracker_lists');
+                    const localLists = localListsStored ? JSON.parse(localListsStored) : [];
+                    const cloudLists = Array.isArray(cloudData.lists) ? cloudData.lists : [];
+                    const mergedLists = typeof window.mergeListsNonDestructive === 'function'
+                        ? window.mergeListsNonDestructive(cloudLists, localLists).mergedLists
+                        : (typeof window.sanitizeLists === 'function' ? window.sanitizeLists(localLists) : []);
+
                     window.userProgress = mergedProgress;
-                    await setDoc(docRef, { progress: mergedProgress }, { merge: true });
+                    window.userLists = mergedLists;
+                    if (typeof window.ensureActiveListId === 'function') window.ensureActiveListId();
+
+                    await setDoc(docRef, { progress: mergedProgress, lists: mergedLists }, { merge: true });
                     localStorage.setItem('mcu_tracker_progress', JSON.stringify(mergedProgress));
+                    localStorage.setItem('mcu_tracker_lists', JSON.stringify(mergedLists));
+                    if (typeof window.renderListControls === 'function') window.renderListControls();
                     if (typeof window.updateUIState === 'function') window.updateUIState();
                     if (typeof window.filterUI === 'function') window.filterUI();
                 } catch (error) {
@@ -1083,7 +2039,13 @@
                         window.showToast("Couldn't sync your progress to the cloud. It's saved locally.", 'error');
                     }
                     const localStored = localStorage.getItem('mcu_tracker_progress');
+                    const localListsStored = localStorage.getItem('mcu_tracker_lists');
                     window.userProgress = localStored ? JSON.parse(localStored) : (window.userProgress || {});
+                    if (localListsStored && typeof window.sanitizeLists === 'function') {
+                        window.userLists = window.sanitizeLists(JSON.parse(localListsStored));
+                    }
+                    if (typeof window.ensureActiveListId === 'function') window.ensureActiveListId();
+                    if (typeof window.renderListControls === 'function') window.renderListControls();
                     if (typeof window.updateUIState === 'function') window.updateUIState();
                     if (typeof window.filterUI === 'function') window.filterUI();
                 }
@@ -1092,7 +2054,13 @@
                 authBtn.classList.remove('bg-cardbg');
                 
                 const stored = localStorage.getItem('mcu_tracker_progress');
+                const storedLists = localStorage.getItem('mcu_tracker_lists');
                 window.userProgress = stored ? JSON.parse(stored) : {};
+                window.userLists = storedLists && typeof window.sanitizeLists === 'function'
+                    ? window.sanitizeLists(JSON.parse(storedLists))
+                    : [];
+                if (typeof window.ensureActiveListId === 'function') window.ensureActiveListId();
+                if (typeof window.renderListControls === 'function') window.renderListControls();
                 if (typeof window.updateUIState === 'function') window.updateUIState();
                 if (typeof window.filterUI === 'function') window.filterUI();
             }

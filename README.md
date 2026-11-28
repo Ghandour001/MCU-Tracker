@@ -28,17 +28,21 @@
   - **Future Releases** (5 announced future titles including *Black Panther 3*, *Armor Wars*, *Blade*, and upcoming mutant films)
   - **Chronological Interleaving:** Multi-season series (*Daredevil*, *The Punisher*, *Daredevil: Born Again*) are split into distinct season cards placed exactly where they occur in the timeline, with *Loki* (Seasons 1–2) unified as a complete 12-episode arc in Phase 4.
 - **🗂️ Media Type Tab Navigation & Dynamically Scoped Statistics:**
-  - Dedicated tabs for **All (77)**, **Movies (65)**, and **Series (12)** with persistent selection stored in `localStorage`.
-  - Progress bar, completion percentage, and watch-time runtime calculations dynamically scope to the active tab.
-  - Smart container hiding: When the **Series** tab is active, phases or sagas without series (such as Phase 1 or The Legacy Era) are cleanly and automatically hidden.
+  - Dedicated tabs for **All (77)**, **Movies (65)**, **Series (12)**, and **My Lists** with persistent selection stored in `localStorage`.
+  - Progress bar, completion percentage, and watch-time runtime calculations dynamically scope to the active tab or active custom list.
+  - Smart container hiding: When the **Series** or **My Lists** tab is active, phases or sagas without matching titles are cleanly and automatically hidden.
+- **🔖 Custom Watchlists ("My Lists"):**
+  - **Single Source of Truth:** Create, rename, and delete named custom watchlists (e.g., *"Road to Doomsday"*) referencing official catalog titles so watched states stay 100% synchronized globally.
+  - **Bulk Picker & Quick Card Bookmark:** Manage lists effortlessly via the searchable **Edit List Titles** modal or via the quick-bookmark icon on every card.
+  - **Chronological Ordering & Scoped Stats:** Custom lists preserve canonical MCU chronology, support live search (`/`) & status filters, and compute list-specific completion percentages and watch time.
 - **⚡ Instant Live Search & Status Filtering:**
   - Real-time instant title and year search with **`/` keyboard shortcut** to quick-focus and `Escape` to clear.
   - Quick watch-status pills (**All Status**, **Unwatched**, **Watched**).
   - Clean animated empty state with a single-click **Reset Filters** button when no titles match.
 - **💾 Complete Data Management & Backup Modal:**
-  - **Export JSON Backup:** Download your watch progress to a timestamped JSON file (`mcu-tracker-backup-YYYY-MM-DD.json`).
-  - **Import JSON Backup:** Non-destructive union merge seamlessly combines imported progress with existing local and cloud data.
-  - **Double-Confirmation Reset:** 2-step confirmation with a 4-second safety timer prevents accidental progress wiping.
+  - **Export JSON Backup (v2):** Download both your watch progress and custom lists to a timestamped JSON file (`mcu-tracker-backup-YYYY-MM-DD.json`).
+  - **Import JSON Backup:** Non-destructively merges both v2 (`{ version: 2, progress, lists }`) and legacy v1 backups into local and cloud data.
+  - **Independent Double-Confirmation Resets:** Separate 2-step safety resets for Watch Progress and Custom Lists with 4-second safety timers.
 - **📱 Progressive Web App (PWA) & Offline Shell:**
   - Full PWA support with `manifest.json` and standalone app display.
   - Service Worker (`sw.js`) provides offline caching for app shell and assets using cache-first for images and network-first for core code.
@@ -131,8 +135,8 @@ FUTURE FILMS — BEYOND THE MULTIVERSE (5 films)
 
 ## 🔒 Security & Data Model
 
-### Cloud Firestore Schema
-All user progress is stored under the `users` collection keyed by the authenticated user's Firebase Auth `UID`:
+### Cloud Firestore & LocalStorage Schema
+Guest data is persisted locally in `localStorage` under `'mcu_tracker_progress'` (watched map), `'mcu_tracker_lists'` (custom watchlists array), `'mcu_tracker_media_tab'`, and `'mcu_tracker_active_list'`. When signed in, data syncs to the `users` collection keyed by Firebase Auth `UID`:
 
 ```json
 // Collection: users/{userId}
@@ -140,10 +144,19 @@ All user progress is stored under the `users` collection keyed by the authentica
   "progress": {
     "im1": true,
     "ih": false,
-    "s_dd": true,
+    "s_dd_s1": true,
     "s_wv": true,
     "logan": true
-  }
+  },
+  "lists": [
+    {
+      "id": "list_1764295000000_a1b2",
+      "name": "Road to Doomsday",
+      "items": ["av4", "s_loki_s1", "ff", "sm4"],
+      "createdAt": 1764295000000,
+      "updatedAt": 1764295100000
+    }
+  ]
 }
 ```
 
