@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mcu-tracker-cache-v11';
+const CACHE_NAME = 'mcu-tracker-cache-v13';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

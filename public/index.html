@@ -192,43 +192,81 @@
                 </div>
             </div>
 
-            <!-- Custom Watchlists Bar (Shown when My Lists tab is active) -->
-            <div id="my-lists-bar" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-[#121216] border border-[var(--border-hairline)] rounded-xl">
-                <div id="my-lists-pills" class="flex items-center gap-2 flex-wrap">
-                    <!-- Dynamic list pills rendered by JS -->
+            <!-- Watchlists & Curated Guides Bar (Shown when My Lists tab is active) -->
+            <div id="my-lists-bar" class="hidden flex-col gap-3 p-3.5 sm:p-4 bg-[#121216] border border-[var(--border-hairline)] rounded-xl">
+                <!-- Curated Guides Row -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <div class="inline-flex items-center gap-2 text-xs font-medium text-[#a4a4b0] sm:w-32 flex-shrink-0">
+                        <svg class="w-3.5 h-3.5 text-[#e23636] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                        </svg>
+                        <span>Curated Guides</span>
+                    </div>
+                    <div id="curated-presets-pills" class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
+                        <!-- Dynamic preset pills rendered by JS -->
+                    </div>
                 </div>
-                <div id="my-lists-actions" class="flex items-center gap-2 flex-wrap">
-                    <button id="create-list-btn" type="button" class="btn-primary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                        <span>New List</span>
-                    </button>
-                    <button id="edit-list-titles-btn" type="button" class="hidden btn-secondary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-[#e23636]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m3 17 2 2 4-4"></path>
-                            <path d="m3 7 2 2 4-4"></path>
-                            <path d="M13 6h8"></path>
-                            <path d="M13 12h8"></path>
-                            <path d="M13 18h8"></path>
-                        </svg>
-                        <span>Edit Titles</span>
-                    </button>
-                    <button id="rename-list-btn" type="button" class="hidden btn-secondary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-[#a4a4b0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
-                        </svg>
-                        <span>Rename</span>
-                    </button>
-                    <button id="delete-list-btn" type="button" class="hidden h-8 px-3 rounded-lg bg-[#e23636]/10 hover:bg-[#c92a2a] border border-[#e23636]/30 hover:border-[#c92a2a] text-[#fca5a5] hover:text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M3 6h18"></path>
-                            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-                        </svg>
-                        <span>Delete</span>
-                    </button>
+
+                <!-- Your Lists & Actions Row -->
+                <div class="pt-3 border-t border-[var(--border-hairline)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 flex-1 min-w-0">
+                        <div class="inline-flex items-center gap-2 text-xs font-medium text-[#a4a4b0] sm:w-32 flex-shrink-0">
+                            <svg class="w-3.5 h-3.5 text-[#a4a4b0] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+                            </svg>
+                            <span>Your Lists</span>
+                        </div>
+                        <div id="my-lists-pills" class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
+                            <!-- Dynamic list pills rendered by JS -->
+                        </div>
+                    </div>
+                    <div id="my-lists-actions" class="flex items-center gap-2 flex-wrap flex-shrink-0">
+                        <button id="create-list-btn" type="button" class="btn-primary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span>New List</span>
+                        </button>
+                        <button id="clone-preset-btn" type="button" class="hidden btn-secondary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-[#e23636]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                            </svg>
+                            <span>Save Editable Copy</span>
+                        </button>
+                        <button id="edit-list-titles-btn" type="button" class="hidden btn-secondary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-[#e23636]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m3 17 2 2 4-4"></path>
+                                <path d="m3 7 2 2 4-4"></path>
+                                <path d="M13 6h8"></path>
+                                <path d="M13 12h8"></path>
+                                <path d="M13 18h8"></path>
+                            </svg>
+                            <span>Edit Titles</span>
+                        </button>
+                        <button id="rename-list-btn" type="button" class="hidden btn-secondary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-[#a4a4b0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                            </svg>
+                            <span>Rename</span>
+                        </button>
+                        <button id="delete-list-btn" type="button" class="hidden h-8 px-3 rounded-lg bg-[#e23636]/10 hover:bg-[#c92a2a] border border-[#e23636]/30 hover:border-[#c92a2a] text-[#fca5a5] hover:text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 6h18"></path>
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                            </svg>
+                            <span>Delete</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Guide Context Line (Shown when a read-only Curated Guide is selected) -->
+                <div id="active-preset-banner" class="hidden pt-2.5 border-t border-[var(--border-hairline)] flex-wrap items-center justify-between gap-2 text-xs">
+                    <p id="active-preset-desc" class="text-[#a4a4b0]"></p>
+                    <span class="font-mono-meta text-[11px] px-2 py-0.5 rounded bg-[#1e1e26] border border-[var(--border-hairline)] text-[#868692]">Read-only guide</span>
                 </div>
             </div>
 
@@ -690,6 +728,18 @@
             });
         }
 
+        // Built-in Curated Watchlist Presets (read-only guides from window.mcuPresets)
+        const builtInPresets = Array.isArray(window.mcuPresets)
+            ? window.mcuPresets.map(p => ({
+                id: String(p.id),
+                name: String(p.name),
+                description: p.description ? String(p.description) : '',
+                items: Array.isArray(p.items) ? Array.from(new Set(p.items.filter(id => validTitleIds.has(id)))) : [],
+                isPreset: true
+            }))
+            : [];
+        const presetMap = new Map(builtInPresets.map(p => [p.id, p]));
+
         // State variables
         window.userProgress = {};
         var userProgress = window.userProgress;
@@ -862,12 +912,18 @@
             }
         }
 
-        // Ensure active custom list ID points to a valid list if any exist
+        // Ensure active custom list or curated guide ID points to a valid collection
         function ensureActiveListId() {
-            if (!Array.isArray(window.userLists) || window.userLists.length === 0) {
-                currentActiveListId = '';
-            } else if (!window.userLists.some(l => l.id === currentActiveListId)) {
-                currentActiveListId = window.userLists[0].id;
+            const hasUserList = Array.isArray(window.userLists) && window.userLists.some(l => l.id === currentActiveListId);
+            const hasPreset = presetMap.has(currentActiveListId);
+            if (!hasUserList && !hasPreset) {
+                if (Array.isArray(window.userLists) && window.userLists.length > 0) {
+                    currentActiveListId = window.userLists[0].id;
+                } else if (builtInPresets.length > 0) {
+                    currentActiveListId = builtInPresets[0].id;
+                } else {
+                    currentActiveListId = '';
+                }
             }
             try {
                 localStorage.setItem(ACTIVE_LIST_KEY, currentActiveListId || '');
@@ -878,6 +934,20 @@
         function getActiveList() {
             ensureActiveListId();
             return window.userLists.find(l => l.id === currentActiveListId) || null;
+        }
+
+        function getActivePreset() {
+            ensureActiveListId();
+            return presetMap.get(currentActiveListId) || null;
+        }
+
+        function getActiveCollection() {
+            ensureActiveListId();
+            const userList = window.userLists.find(l => l.id === currentActiveListId);
+            if (userList) return { kind: 'user', list: userList };
+            const preset = presetMap.get(currentActiveListId);
+            if (preset) return { kind: 'preset', list: preset };
+            return null;
         }
 
         // Load custom watchlists from localStorage
@@ -1054,13 +1124,48 @@
         };
         window.toggleMovie = toggleMovie;
 
-        // Render Custom Watchlists Bar & Pills
+        // Build a pill button for either a Curated Guide or a User List
+        function createCollectionPill(collection, isActive) {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            pill.className = isActive
+                ? 'h-8 px-3 rounded-lg text-xs font-medium border transition-colors inline-flex items-center gap-2 bg-[#1e1e26] text-[#ededf0] border-[#e23636]/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                : 'h-8 px-3 rounded-lg text-xs font-medium border transition-colors inline-flex items-center gap-2 bg-[#0b0b0e] text-[#a4a4b0] border-[var(--border-hairline)] hover:text-[#ededf0] hover:border-[var(--border-strong)]';
+
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = collection.name;
+            const countSpan = document.createElement('span');
+            countSpan.className = isActive
+                ? 'font-mono-meta text-[11px] px-1.5 py-0.5 rounded bg-[#e23636]/20 text-[#ededf0]'
+                : 'font-mono-meta text-[11px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#868692]';
+            countSpan.textContent = String(collection.items.length);
+
+            pill.appendChild(nameSpan);
+            pill.appendChild(countSpan);
+            pill.addEventListener('click', () => {
+                currentActiveListId = collection.id;
+                try {
+                    localStorage.setItem(ACTIVE_LIST_KEY, currentActiveListId || '');
+                } catch (_) {}
+                renderListControls();
+                updateUIState();
+                filterUI();
+            });
+            return pill;
+        }
+
+        // Render Curated Guides & Custom Watchlists Bar
         function renderListControls() {
             const bar = document.getElementById('my-lists-bar');
+            const presetsEl = document.getElementById('curated-presets-pills');
             const pillsEl = document.getElementById('my-lists-pills');
+            const cloneBtn = document.getElementById('clone-preset-btn');
             const editBtn = document.getElementById('edit-list-titles-btn');
             const renameBtn = document.getElementById('rename-list-btn');
             const deleteBtn = document.getElementById('delete-list-btn');
+            const presetBanner = document.getElementById('active-preset-banner');
+            const presetDesc = document.getElementById('active-preset-desc');
             if (!bar || !pillsEl) return;
 
             if (currentMediaTab === 'lists') {
@@ -1072,49 +1177,52 @@
             }
 
             ensureActiveListId();
-            const activeList = getActiveList();
-            pillsEl.innerHTML = '';
+            const activeCollection = getActiveCollection();
+            const activeId = activeCollection ? activeCollection.list.id : '';
 
+            if (presetsEl) {
+                presetsEl.innerHTML = '';
+                builtInPresets.forEach(preset => {
+                    presetsEl.appendChild(createCollectionPill(preset, preset.id === activeId));
+                });
+            }
+
+            pillsEl.innerHTML = '';
             if (window.userLists.length === 0) {
                 const hint = document.createElement('span');
-                hint.className = 'text-xs text-[#868692] font-normal px-1';
-                hint.textContent = 'Create a custom watchlist to track specific MCU marathons.';
+                hint.className = 'text-xs text-[#868692] font-normal';
+                hint.textContent = 'No custom lists yet';
                 pillsEl.appendChild(hint);
             } else {
                 window.userLists.forEach(list => {
-                    const isActive = activeList && list.id === activeList.id;
-                    const pill = document.createElement('button');
-                    pill.type = 'button';
-                    pill.className = isActive
-                        ? 'h-8 px-3 rounded-lg text-xs font-medium border transition-colors flex items-center gap-2 bg-[#1e1e26] text-[#ededf0] border-[#e23636]/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                        : 'h-8 px-3 rounded-lg text-xs font-medium border transition-colors flex items-center gap-2 bg-[#0b0b0e] text-[#a4a4b0] border-[var(--border-hairline)] hover:text-[#ededf0] hover:border-[var(--border-strong)]';
-
-                    const nameSpan = document.createElement('span');
-                    nameSpan.textContent = list.name;
-                    const countSpan = document.createElement('span');
-                    countSpan.className = isActive
-                        ? 'font-mono-meta text-[11px] px-1.5 py-0.5 rounded bg-[#e23636]/20 text-[#ededf0]'
-                        : 'font-mono-meta text-[11px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#868692]';
-                    countSpan.textContent = String(list.items.length);
-
-                    pill.appendChild(nameSpan);
-                    pill.appendChild(countSpan);
-                    pill.addEventListener('click', () => {
-                        currentActiveListId = list.id;
-                        saveLists();
-                        renderListControls();
-                        updateUIState();
-                        filterUI();
-                    });
-                    pillsEl.appendChild(pill);
+                    pillsEl.appendChild(createCollectionPill(list, list.id === activeId));
                 });
+            }
+
+            const isUserActive = !!(activeCollection && activeCollection.kind === 'user');
+            const isPresetActive = !!(activeCollection && activeCollection.kind === 'preset');
+
+            if (cloneBtn) {
+                if (isPresetActive) cloneBtn.classList.remove('hidden');
+                else cloneBtn.classList.add('hidden');
             }
 
             [editBtn, renameBtn, deleteBtn].forEach(btn => {
                 if (!btn) return;
-                if (activeList) btn.classList.remove('hidden');
+                if (isUserActive) btn.classList.remove('hidden');
                 else btn.classList.add('hidden');
             });
+
+            if (presetBanner && presetDesc) {
+                if (isPresetActive && activeCollection.list.description) {
+                    presetDesc.textContent = activeCollection.list.description;
+                    presetBanner.classList.remove('hidden');
+                    presetBanner.classList.add('flex');
+                } else {
+                    presetBanner.classList.add('hidden');
+                    presetBanner.classList.remove('flex');
+                }
+            }
         }
         window.renderListControls = renderListControls;
 
@@ -1131,10 +1239,10 @@
             let scopedTotalMins = 0;
             let scopedWatchedMins = 0;
 
-            const activeList = getActiveList();
-            const activeListSet = activeList ? new Set(activeList.items) : new Set();
+            const activeCollection = getActiveCollection();
+            const activeListSet = activeCollection ? new Set(activeCollection.list.items) : new Set();
 
-            // Build membership count map so card bookmark buttons highlight saved items
+            // Build membership count map so card bookmark buttons highlight saved user list items
             const listMembershipCount = new Map();
             window.userLists.forEach(list => {
                 list.items.forEach(id => {
@@ -1214,10 +1322,10 @@
                             if (isWatched) groupWatched++;
 
                             scopedTotal++;
-                            if (mins) scopedTotalMins += mins;
+                            if (mins !== null && mins > 0) scopedTotalMins += mins;
                             if (isWatched) {
                                 scopedWatched++;
-                                if (mins) scopedWatchedMins += mins;
+                                if (mins !== null && mins > 0) scopedWatchedMins += mins;
                             }
                         }
                     });
@@ -1242,7 +1350,7 @@
             if (tabSeriesCountEl) tabSeriesCountEl.textContent = seriesTotal;
             if (tabListsCountEl) tabListsCountEl.textContent = window.userLists.length;
 
-            // Update Overall Progress Bar scoped to active Media Tab / Custom List
+            // Update Overall Progress Bar scoped to active Media Tab / Active List or Guide
             const progressPercent = scopedTotal === 0 ? 0 : Math.round((scopedWatched / scopedTotal) * 100);
             const progressBar = document.getElementById('progress-bar');
             const progressText = document.getElementById('progress-text');
@@ -1260,7 +1368,13 @@
                 } else if (currentMediaTab === 'series') {
                     progressLabel.textContent = 'Series Progress';
                 } else if (currentMediaTab === 'lists') {
-                    progressLabel.textContent = activeList ? `List: ${activeList.name}` : 'My Lists Progress';
+                    if (activeCollection) {
+                        progressLabel.textContent = activeCollection.kind === 'preset'
+                            ? `Guide: ${activeCollection.list.name}`
+                            : `List: ${activeCollection.list.name}`;
+                    } else {
+                        progressLabel.textContent = 'My Lists Progress';
+                    }
                 } else {
                     progressLabel.textContent = 'Overall Progress';
                 }
@@ -1268,7 +1382,7 @@
         };
         window.updateUIState = updateUIState;
 
-        // Filter UI by Media Tab / Active List, Search Query, and Watch Status
+        // Filter UI by Media Tab / Active List or Guide, Search Query, and Watch Status
         function filterUI() {
             if (!window.mcuData) return;
             const searchInput = document.getElementById('search-input');
@@ -1283,8 +1397,8 @@
                 }
             }
 
-            const activeList = getActiveList();
-            const activeListSet = activeList ? new Set(activeList.items) : new Set();
+            const activeCollection = getActiveCollection();
+            const activeListSet = activeCollection ? new Set(activeCollection.list.items) : new Set();
 
             let totalVisibleCards = 0;
             let gIndex = 0;
@@ -1372,10 +1486,10 @@
             if (emptyListsState) emptyListsState.classList.add('hidden');
             if (emptyListItemsState) emptyListItemsState.classList.add('hidden');
 
-            if (currentMediaTab === 'lists' && window.userLists.length === 0) {
+            if (currentMediaTab === 'lists' && !activeCollection) {
                 if (emptyListsState) emptyListsState.classList.remove('hidden');
-            } else if (currentMediaTab === 'lists' && activeList && activeList.items.length === 0) {
-                if (emptyListItemsTitle) emptyListItemsTitle.textContent = `"${activeList.name}" has no titles yet`;
+            } else if (currentMediaTab === 'lists' && activeCollection && activeCollection.list.items.length === 0) {
+                if (emptyListItemsTitle) emptyListItemsTitle.textContent = `"${activeCollection.list.name}" has no titles yet`;
                 if (emptyListItemsState) emptyListItemsState.classList.remove('hidden');
             } else if (totalVisibleCards === 0) {
                 if (emptyFilterState) emptyFilterState.classList.remove('hidden');
@@ -1741,6 +1855,7 @@
 
             // My Lists Bar & Empty State Buttons
             const createListBtn = document.getElementById('create-list-btn');
+            const clonePresetBtn = document.getElementById('clone-preset-btn');
             const emptyCreateListBtn = document.getElementById('empty-create-list-btn');
             const editListTitlesBtn = document.getElementById('edit-list-titles-btn');
             const emptyEditListTitlesBtn = document.getElementById('empty-edit-list-titles-btn');
@@ -1748,6 +1863,38 @@
             const deleteListBtn = document.getElementById('delete-list-btn');
 
             if (createListBtn) createListBtn.addEventListener('click', () => openListCrudModal('create'));
+            if (clonePresetBtn) {
+                clonePresetBtn.addEventListener('click', async () => {
+                    const preset = getActivePreset();
+                    if (!preset) return;
+                    const now = Date.now();
+                    let copyName = preset.name;
+                    const existingNames = new Set(window.userLists.map(l => l.name.toLowerCase()));
+                    if (existingNames.has(copyName.toLowerCase())) {
+                        let n = 2;
+                        let candidate = `${preset.name} (Copy)`;
+                        while (existingNames.has(candidate.toLowerCase())) {
+                            candidate = `${preset.name} (Copy ${n++})`;
+                        }
+                        copyName = candidate.slice(0, 60);
+                    }
+                    const clonedList = {
+                        id: `list_${now}_${Math.random().toString(36).slice(2, 6)}`,
+                        name: copyName,
+                        items: preset.items.filter(id => validTitleIds.has(id)),
+                        createdAt: now,
+                        updatedAt: now
+                    };
+                    window.userLists.push(clonedList);
+                    currentActiveListId = clonedList.id;
+                    saveLists();
+                    renderListControls();
+                    updateUIState();
+                    filterUI();
+                    window.showToast(`Saved "${copyName}" to Your Lists.`, 'success');
+                    await triggerCloudSync();
+                });
+            }
             if (emptyCreateListBtn) emptyCreateListBtn.addEventListener('click', () => openListCrudModal('create'));
             if (editListTitlesBtn) editListTitlesBtn.addEventListener('click', () => {
                 const active = getActiveList();

@@ -1,6 +1,6 @@
 # MCU Universe Tracker — Project Handoff Document
 
-> **Document Version:** 2.2.0 (Updated November 28, 2026)  
+> **Document Version:** 2.3.0 (Updated November 29, 2026)  
 > **Workspace Path:** `c:\D Folder\Mohamed\Projects\MCU Tracker`  
 > **Target Audience:** Incoming AI Assistants & Developers (Zero Prior Knowledge Required)  
 > **Primary Technology:** Vanilla JavaScript (ES6+), HTML5, Tailwind CSS, Google Firebase v10.12.2 (Auth & Cloud Firestore), Service Worker (PWA), Firebase Hosting  
@@ -15,9 +15,9 @@
 **MCU Universe Tracker** is a zero-build, responsive Progressive Web Application (PWA) designed as an interactive checklist, search engine, and watch-time monitor for fans and completionists following the Marvel Cinematic Universe (MCU) and related legacy Marvel cinematic franchises.
 
 The application allows users to:
-1. Browse a comprehensive, chronological catalogue of **77 Marvel titles** (65 feature films + 12 essential television series entries) organized by Saga and Phase/Group.
+1. Browse a comprehensive, chronological catalogue of **86 Marvel titles** (70 feature films/specials + 16 essential television series entries) organized by Saga and Phase/Group.
 2. Filter the catalogue dynamically across media types (**All**, **Movies**, **Series**, **My Lists**) and watch statuses (**All Status**, **Unwatched**, **Watched**).
-3. Create and manage **Custom Watchlists ("My Lists")** referencing valid catalog IDs with a searchable bulk title picker, quick per-card bookmark popovers, shared watched states, and list-scoped runtime statistics.
+3. Browse **3 Built-In Curated Guides ("Presets")** (*Infinity Saga Essentials*, *Street-Level & Defenders*, *Multiverse & X-Men Saga*) or create and manage **Custom Watchlists ("Your Lists")** referencing valid catalog IDs with a searchable bulk title picker, quick per-card bookmark popovers, 1-click **Save Editable Copy** cloning from guides, shared watched states, and list-scoped runtime statistics.
 4. Search instantly across titles and release years with real-time DOM filtering and keyboard shortcuts (`/` to focus, `Escape` to clear).
 5. Track watch progress with real-time completion percentages, visual card checkmarks, and dynamically scoped runtime calculations (`Xh Ym watched of Zh Zm`), automatically omitting unreleased or unannounced ("TBD") titles.
 6. Manage data backup and restore via a dedicated **Data Management Modal**, supporting timestamped JSON exports (v2 format with `progress` + `lists`), non-destructive v1/v2 JSON imports, and independent double-confirmation resets.
@@ -30,10 +30,11 @@ The application allows users to:
 - Casual viewers wanting an ad-free, blazing-fast reference checklist without forced account creation.
 
 ### 1.3 Key Features
-- **Curated 77-Title Multiverse Catalogue:** Divided into 4 Sagas and 8 Phases/Groups spanning the Infinity Saga, Legacy Era (Raimi/Webb *Spider-Man*, classic *Fantastic Four*, Fox *X-Men*/*Deadpool*/*Wolverine*), Multiverse Saga, and announced Future Films.
-- **Chronological Television Series Interleaving:** Essential Marvel Television and Disney+ series seasons (*Daredevil* S1–S3, *The Punisher* S1–S2, *WandaVision*, *Loki* Seasons 1–2, *Hawkeye*, *Moon Knight*, *Daredevil: Born Again* S1–S2, and *Vision Quest*) are placed exactly where they occur in the timeline, with *Loki* (Seasons 1–2) unified as a single 12-episode arc in Phase 4.
-- **Media Type Tab Navigation with Scoped Statistics:** Dedicated tabs for **All (77)**, **Movies (65)**, **Series (12)**, and **My Lists** with persistent selection in `localStorage`. Completion percentages, progress bar width, and watch times recalculate dynamically to match the active tab or active custom list. Empty groups or sagas automatically hide when filtered.
-- **Custom Watchlists ("My Lists"):**
+- **Curated 86-Title Multiverse Catalogue:** Divided into 4 Sagas and 10 Phases/Groups spanning the Infinity Saga, Legacy Era (*Blade*, Raimi/Webb *Spider-Man*, Sony *Venom* trilogy, classic *Fantastic Four*, Fox *X-Men*/*Deadpool*/*Wolverine*), Multiverse Saga, and announced Future Films.
+- **Chronological Television Series & Special Interleaving:** Essential Marvel Television and Disney+ series seasons (*Daredevil* S1–S3, *The Defenders*, *The Punisher* S1–S2, *WandaVision*, *The Falcon and the Winter Soldier*, *Loki* Seasons 1–2, *Hawkeye*, *Moon Knight*, *Ms. Marvel*, *The Guardians of the Galaxy Holiday Special*, *Agatha All Along*, *Daredevil: Born Again* S1–S2, and *Vision Quest*) are placed exactly where they occur in the timeline, with *Loki* (Seasons 1–2) unified as a single 12-episode arc in Phase 4.
+- **Media Type Tab Navigation with Scoped Statistics:** Dedicated tabs for **All (86)**, **Movies (70)**, **Series (16)**, and **My Lists** with persistent selection in `localStorage`. Completion percentages, progress bar width, and watch times recalculate dynamically to match the active tab, curated guide, or custom list. Empty groups or sagas automatically hide when filtered.
+- **Curated Guides & Custom Watchlists ("My Lists"):**
+  - **Built-In Curated Guides (`window.mcuPresets`):** Three read-only editorial watchlists (*Infinity Saga Essentials* — 18 titles, *Street-Level & Defenders* — 11 titles, *Multiverse & X-Men Saga* — 20 titles) that immediately filter the catalog chronologically, support search (`/`) and status filters, calculate guide-scoped progress/watch-time, and offer a **Save Editable Copy** action to clone into `Your Lists`.
   - Single-source-of-truth custom lists referencing valid `window.mcuData` title IDs, sharing global `window.userProgress` watched state seamlessly.
   - Full list CRUD (Create, Rename, Delete with confirmation) via accessible native `<dialog>` modals.
   - **Bulk Picker Modal (`Edit List Titles`):** Searchable, type-filterable multi-select modal grouped by Saga/Phase with *Select Visible* and *Clear Visible* actions.
@@ -51,9 +52,9 @@ The application allows users to:
 
 ### 1.4 Current State
 - **Working & Production Ready:** 
-  - Complete catalogue rendering of 77 items across 4 sagas from `public/js/data.js`.
+  - Complete catalogue rendering of 86 items across 4 sagas from `public/js/data.js`, plus 3 built-in Curated Guides (`window.mcuPresets`).
   - Media tabs (**All**, **Movies**, **Series**, **My Lists**) with persistent local storage and dynamically scoped statistics.
-  - Custom Watchlists ("My Lists") with CRUD modals, Bulk Picker modal, per-card quick bookmark button, and shared watched state.
+  - Built-in Curated Guides with 1-click **Save Editable Copy** cloning and Custom Watchlists (**Your Lists**) with CRUD modals, Bulk Picker modal, per-card quick bookmark button, and shared watched state.
   - Instant search input with `/` shortcut and status filter pills.
   - Data management modal: JSON v2 export, non-destructive v1/v2 JSON import, and independent 2-step resets for progress and custom lists.
   - PWA web app manifest and Service Worker (`sw.js`) with cache-first poster caching and cloud API bypass.
@@ -61,14 +62,14 @@ The application allows users to:
   - Non-destructive union merge between guest state, imported state, and cloud state.
   - Multi-type toast alerts (`showToast`).
   - Dark-mode responsive styling across mobile, tablet, and desktop.
-  - All 71 titles with configured posters have verified local WebP files on disk (including `daredevil-born-again-s2.webp`); 6 future titles (`av6`, `bp3`, `aw`, `bl`, `sc2`, `xm`) have empty poster paths and fall back cleanly to `placeholder.svg` (77 titles total; ~227.3 hours of released/scheduled runtime).
+  - All 80 titles with configured posters have verified local WebP files on disk (zero orphaned `.webp` files); 6 future titles (`av6`, `bp3`, `aw`, `bl`, `sc2`, `xm`) have empty poster paths and fall back cleanly to `placeholder.svg` (86 titles total; `258h 9m` / `258.1` hours of released/scheduled runtime).
   - Firebase Hosting (last deployed 2026-11-19 per `.firebase/hosting.cHVibGlj.cache`) and Firestore security rules active in production.
 - **Partially Done / Future Scope:**
-  - **Git Repo Sync Pending:** Local working tree contains uncommitted edits (`public/js/data.js`, `public/sw.js`, `README.md`, `PROJECT_HANDOFF.md`) and untracked `public/images/daredevil-born-again-s2.webp` that need to be staged and committed.
-  - Additional Marvel series (e.g., *Jessica Jones*, *Luke Cage*, *Agatha All Along*, *Ironheart*, *What If...?*) can be incorporated using the established `type: "series"` pattern.
+  - **Git Repo Sync Pending:** Local working tree contains uncommitted edits and new WebP posters that need to be staged and committed.
+  - Additional Marvel series (e.g., *Jessica Jones*, *Luke Cage*, *Ironheart*, *What If...?*) can be incorporated using the established `type: "series"` pattern.
   - Optional friend list comparison or social sharing.
 - **Broken / Missing:**
-  - None in runtime functionality (local and hosted app are operational). Note minor housekeeping debt: `public/images/loki-s2.webp` remains unreferenced on disk after merging *Loki* Seasons 1–2 into a single entry.
+  - None in runtime functionality (local and hosted app are operational; orphaned `public/images/loki-s2.webp` has been removed).
 
 ---
 
@@ -139,9 +140,9 @@ MCU-Tracker/
 │   │   └── icons8-avengers.svg     # Avengers SVG favicon & PWA app icon
 │   ├── images/
 │   │   ├── placeholder.svg         # Self-contained SVG clapperboard fallback for unreleased/missing posters
-│   │   └── *.webp                  # 72 local WebP files on disk (71 active posters + 1 unused legacy loki-s2.webp)
+│   │   └── *.webp                  # 80 verified local WebP posters (zero orphans)
 │   └── js/
-│       └── data.js                 # Standalone master dataset for 77 Marvel titles (window.mcuData)
+│       └── data.js                 # Master dataset for 86 Marvel titles (window.mcuData) + 3 Curated Guides (window.mcuPresets)
 └── _backup/                        # Historical development reference and raw asset archive
     ├── index.root.old.html         # Early monolithic prototype before modular refactor
     ├── mcuData.old.js              # Original raw array before saga groupings and series additions
@@ -164,8 +165,8 @@ MCU-Tracker/
 - **`public/sitemap.xml`**: XML document listing canonical URL `https://mcu-tracker-4cfc3.web.app/` with weekly change frequency and priority 1.0.
 - **`public/assets/icons8-avengers.svg`**: Vector graphic of the Avengers "A" insignia used as favicon and PWA app icon.
 - **`public/images/placeholder.svg`**: Standalone vector graphic of a Marvel-red clapperboard displaying *"Poster coming soon"*, used when movie artwork is unavailable.
-- **`public/images/*.webp` (72 files on disk)**: Optimized posters for released and officially previewed Marvel movies and series (71 actively referenced in `data.js`, including untracked `daredevil-born-again-s2.webp`, plus 1 unused legacy `loki-s2.webp`).
-- **`public/js/data.js`**: Synchronous JavaScript file declaring `window.mcuData` containing the complete 77-title dataset with metadata (`id`, `title`, `year`, `duration`, `imdb`, `poster`, `type`, `badge`).
+- **`public/images/*.webp` (80 files on disk)**: Optimized posters for released and officially previewed Marvel movies, specials, and series (all 80 actively referenced in `data.js`, zero orphans).
+- **`public/js/data.js`**: Synchronous JavaScript file declaring `window.mcuData` (complete 86-title dataset with `id`, `title`, `year`, `duration`, `imdb`, `poster`, `type`, `badge`) and `window.mcuPresets` (3 read-only Curated Guides: *Infinity Saga Essentials*, *Street-Level & Defenders*, *Multiverse & X-Men Saga*).
 - **`_backup/index.root.old.html`**: Archive of the initial codebase featuring legacy Wikipedia image hotlinks and unstable Firebase SDK imports.
 - **`_backup/mcuData.old.js`**: Archive of the original 27-movie MCU dataset before catalogue restructuring into 4 sagas.
 - **`_backup/images-original/*.jpg`**: Original uncompressed poster files retained for future asset regeneration.
@@ -501,7 +502,7 @@ The Firebase credentials in `public/index.html` are standard client identifiers 
 - `MEDIA_TAB_KEY` (`public/index.html`): Key for active tab persistence (`'mcu_tracker_media_tab'`).
 - `LISTS_STORAGE_KEY` (`public/index.html`): Key for custom watchlists array (`'mcu_tracker_lists'`).
 - `ACTIVE_LIST_KEY` (`public/index.html`): Key for selected custom list ID (`'mcu_tracker_active_list'`).
-- `CACHE_NAME` (`public/sw.js`, line 1): Cache version identifier (`'mcu-tracker-cache-v6'`).
+- `CACHE_NAME` (`public/sw.js`, line 1): Cache version identifier (`'mcu-tracker-cache-v13'`).
 
 ### 7.3 Firebase Hosting Configuration (`firebase.json`)
 ```json
@@ -639,31 +640,34 @@ firebase deploy --only hosting
    - Upgraded Data Management JSON backups to v2 (`{ version: 2, exportedAt, progress, lists }`) with full legacy v1 import compatibility and independent double-confirm resets.
    - Bumped Service Worker cache version in `public/sw.js` to `'mcu-tracker-cache-v6'`.
 
+10. **November 29, 2026 Catalog Expansion, Chronological Fixes & Curated Presets (`v2.3.0`):**
+   - Added 9 titles to `public/js/data.js` bringing the catalog to **86 titles** (**70 movies/specials** + **16 series**): *The Defenders* (`s_def`), *The Falcon and the Winter Soldier* (`s_fatws`), *Ms. Marvel* (`s_msmarvel`), *The Guardians of the Galaxy Holiday Special* (`gotg_hs`), *Agatha All Along* (`s_agatha`), the *Venom* trilogy (`ven1`, `ven2`, `ven3`), and *Blade* (1998, `blade1` under *Classic Marvel*).
+   - Fixed chronological placement of *Moon Knight* (`s_mk` before *Multiverse of Madness*) and *Daredevil: Born Again (Season 1)* (`s_ddba_s1` between *Brave New World* and *Thunderbolts**), aligned `s_ddba_s2` badge to `"Season 2 • 8 Eps"`, and removed orphaned `public/images/loki-s2.webp`.
+   - Generated 9 Pillow-optimized `400x600` (`2:3`, `<80KB`) WebP posters in `public/images/` (80 active posters total, zero orphans).
+   - Added `window.mcuPresets` (3 read-only Curated Guides: *Infinity Saga Essentials* — 18 titles, *Street-Level & Defenders* — 11 titles, *Multiverse & X-Men Saga* — 20 titles) inside the **My Lists** view with **Curated Guides** / **Your Lists** separation, guide-scoped progress/search/status filtering, and 1-click **Save Editable Copy** cloning.
+   - Bumped `CACHE_NAME` in `public/sw.js` to `'mcu-tracker-cache-v13'`.
+
 ---
 
 ## 10. Known Issues, Bugs & TODO
 
 ### 10.1 Known Limitations & Code Smells
-1. **Uncommitted Working Tree & Untracked Asset:**
-   - Changes deployed on 2026-11-19 (`public/js/data.js`, `public/sw.js`, `README.md`, `PROJECT_HANDOFF.md`) remain uncommitted in Git, and `public/images/daredevil-born-again-s2.webp` is currently **untracked**. A fresh `git clone` would miss the Season 2 poster until committed.
-2. **Orphaned Poster File (`public/images/loki-s2.webp`):**
-   - Merging *Loki* Seasons 1–2 into `s_loki_s1` left `public/images/loki-s2.webp` (25,940 bytes) unreferenced in `data.js`.
-3. **Legacy Progress Key (`s_loki_s2`):**
-   - Users who previously marked `s_loki_s2` as watched before the 2026-11-19 update retain `"s_loki_s2": true` in `localStorage` and Cloud Firestore. `updateUIState()` safely ignores unknown keys (counts remain accurate out of 77), though exported JSON backups may include the stale key.
-4. **Inconsistent Series Badge Wording:**
-   - 11 of 12 series entries use episode-count badges (e.g., `"Season 1 • 13 Eps"`, `"Miniseries • 9 Eps"`), whereas `s_ddba_s2` (*Daredevil: Born Again (Season 2)*) uses `"badge": "TV Series"`.
-5. **Global Variable Bridging:**
-   - To bridge the synchronous script with the deferred Firebase ES module, variables and helper functions (`window.mcuData`, `window.userProgress`, `window.toggleMovie`, `window.updateUIState`, `window.filterUI`, `window.syncToCloud`, `window.showToast`) are attached to the `window` object.
-6. **Single Firestore Document Scale:**
-   - All title IDs are stored in a single map in `users/{userId}`. At 77 items (~2.6 KB payload), this is well below Firestore's 1MB limit.
+1. **Uncommitted Working Tree & Untracked Assets:**
+   - Recent edits and newly generated `.webp` posters remain uncommitted in Git until staged and committed.
+2. **Legacy Progress Key (`s_loki_s2`):**
+   - Users who previously marked `s_loki_s2` as watched before the 2026-11-19 update retain `"s_loki_s2": true` in `localStorage` and Cloud Firestore. `updateUIState()` safely ignores unknown keys (counts remain accurate out of 86), though exported JSON backups may include the stale key.
+3. **Global Variable Bridging:**
+   - To bridge the synchronous script with the deferred Firebase ES module, variables and helper functions (`window.mcuData`, `window.mcuPresets`, `window.userProgress`, `window.toggleMovie`, `window.updateUIState`, `window.filterUI`, `window.syncToCloud`, `window.showToast`) are attached to the `window` object.
+4. **Single Firestore Document Scale:**
+   - All title IDs are stored in a single map in `users/{userId}`. At 86 items (~3 KB payload), this is well below Firestore's 1MB limit.
 
 ### 10.2 Prioritized Suggested Next Steps
 
 | Priority | Task | Description | File(s) Affected |
 | :---: | :--- | :--- | :--- |
-| **P1** | **Commit Working Tree & Clean Up Assets** | Stage and commit pending changes (including `public/images/daredevil-born-again-s2.webp`), delete orphaned `public/images/loki-s2.webp`, and align `s_ddba_s2` badge to `"Season 2 • X Eps"` if episode count is confirmed. | `public/js/data.js`, `public/images/*`, Git |
+| **P1** | **Commit Working Tree & Deploy** | Stage and commit pending changes (including new `.webp` posters) and deploy to Firebase Hosting. | `public/*`, Git |
 | **P2** | **Add PWA Install Banner** | Listen to `beforeinstallprompt` and display an in-app "Install App" button for mobile and desktop users. | `public/index.html` |
-| **P3** | **Expand Television Catalog (Optional)** | Add toggleable options for additional Marvel series (*Jessica Jones*, *Luke Cage*, *Agatha All Along*, *Ironheart*). | `public/js/data.js`, `public/index.html` |
+| **P3** | **Expand Television Catalog (Optional)** | Add toggleable options for additional Marvel series (*Jessica Jones*, *Luke Cage*, *Ironheart*). | `public/js/data.js`, `public/index.html` |
 | **P4** | **Add Sorting Controls** | Add a dropdown to sort cards by Release Date (Oldest/Newest), IMDb Rating, or Runtime. | `public/index.html` |
 | **P5** | **Automated CI/CD GitHub Action** | Create a GitHub Action workflow to automatically run linter/validation and deploy to Firebase Hosting on push to `main`. | `.github/workflows/deploy.yml` |
 
@@ -693,9 +697,9 @@ firebase deploy --only hosting
 ```markdown
 1. Project: MCU Universe Tracker (Zero-build PWA Marvel movie & series checklist & watch-time calculator).
 2. Stack: Vanilla JS (ES6+), HTML5, Tailwind CSS (Play CDN), Font Awesome 6.4.0, Google Fonts Inter.
-3. Dataset: 77 titles (65 movies + 12 essential series entries) across 4 Sagas in 'public/js/data.js'.
+3. Dataset: 86 titles (70 movies/specials + 16 essential series entries) + 3 Curated Guides (`window.mcuPresets`) across 4 Sagas in 'public/js/data.js'.
 4. Cloud & DB: Firebase Auth (Google Sign-In popup) and Cloud Firestore ('users/{userId}'), Firebase Hosting.
-5. PWA & Offline: Service Worker ('public/sw.js', cache 'mcu-tracker-cache-v6') + 'manifest.json' (cache-first posters, network-first shell).
+5. PWA & Offline: Service Worker ('public/sw.js', cache 'mcu-tracker-cache-v13') + 'manifest.json' (cache-first posters, network-first shell).
 6. UI Controls: Media Tabs (All/Movies/Series/My Lists), Custom Watchlists (CRUD, Bulk Picker, Quick Bookmark), Status Pills, Search with '/' shortcut.
 7. Data Management: Settings modal for v2 JSON export (progress + lists), v1/v2 non-destructive import, and independent 2-step resets.
 8. State Sync: Dual persistence ('localStorage' + Firestore cloud sync with non-destructive union merge for progress and lists).
@@ -708,14 +712,14 @@ firebase deploy --only hosting
 ## 13. Audit Verification & Uncertainties
 
 - **Files Read & Audited:**
-  - `README.md` (Fully read and verified against working tree)
+  - `README.md` (Fully read and updated for 86-title catalog & Curated Guides)
   - `firebase.json` (Fully read and verified with updated cache headers)
   - `public/manifest.json` (Fully read and verified)
-  - `public/sw.js` (Fully read and verified - cache version `mcu-tracker-cache-v6`)
-  - `public/js/data.js` (Fully read, validated via Node script: 77 titles = 65 movies + 12 series; 0 duplicate IDs; 0 malformed durations; 71 active posters + 6 blank future posters)
-  - `public/index.html` (Updated with Custom Watchlists & verified - 2,082 lines)
+  - `public/sw.js` (Updated and verified - cache version `mcu-tracker-cache-v13`)
+  - `public/js/data.js` (Updated and validated via Node script: 86 titles = 70 movies/specials + 16 series; 3 Curated Guides in `window.mcuPresets`; 0 duplicate IDs; 0 malformed durations; 80 active posters + 6 blank future posters)
+  - `public/index.html` (Updated with Curated Guides & `Save Editable Copy` support)
   - `firestore.rules` (Fully read and verified)
-  - `public/images/*.webp` (72 `.webp` files verified on disk: 71 referenced in `data.js` including untracked `daredevil-born-again-s2.webp`, plus 1 unused `loki-s2.webp`)
+  - `public/images/*.webp` (80 `.webp` files verified on disk via Pillow: 80 referenced in `data.js`, 0 orphans)
   - `_backup/` (Verified as historical archive; binary JPEGs in `_backup/images-original/` not read as text)
 - **Uncertainties / Clarifications:**
-  - None. All code paths, schemas, asset counts, and Git working tree state have been verified directly against disk and Git history as of November 28, 2026.
+  - None. All code paths, schemas, asset counts, and disk assets have been verified directly as of November 29, 2026.

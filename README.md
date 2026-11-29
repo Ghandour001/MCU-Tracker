@@ -21,20 +21,21 @@
 
 ## 🌟 Highlights & Features
 
-- **🎞️ Complete 77-Title Universe Catalogue (65 Movies + 12 Essential Series Entries):**
-  - **The Infinity Saga** (Phases 1–3: 23 movies + 5 series seasons interleaved in chronological watch order)
-  - **The Legacy Era — Foundations of the Multiverse** (20 films across the Raimi/Webb *Spider-Man* series, classic *Fantastic Four*, and the Fox *X-Men* universe)
-  - **The Multiverse Saga** (Phases 4–6: 17 movies + 7 series entries interleaved across the Post-Blip timeline through the Multiverse climax)
+- **🎞️ Complete 86-Title Universe Catalogue (70 Movies/Specials + 16 Essential Series Entries):**
+  - **The Infinity Saga** (Phases 1–3: 23 movies + 6 series seasons interleaved in chronological watch order, including *The Defenders*)
+  - **The Legacy Era — Foundations of the Multiverse** (24 films across *Blade* (1998), Raimi/Webb *Spider-Man* series, Sony *Venom* trilogy, classic *Fantastic Four*, and the Fox *X-Men* universe)
+  - **The Multiverse Saga** (Phases 4–6: 18 movies/specials + 10 series entries interleaved across the Post-Blip timeline through the Multiverse climax)
   - **Future Releases** (5 announced future titles including *Black Panther 3*, *Armor Wars*, *Blade*, and upcoming mutant films)
   - **Chronological Interleaving:** Multi-season series (*Daredevil*, *The Punisher*, *Daredevil: Born Again*) are split into distinct season cards placed exactly where they occur in the timeline, with *Loki* (Seasons 1–2) unified as a complete 12-episode arc in Phase 4.
 - **🗂️ Media Type Tab Navigation & Dynamically Scoped Statistics:**
-  - Dedicated tabs for **All (77)**, **Movies (65)**, **Series (12)**, and **My Lists** with persistent selection stored in `localStorage`.
-  - Progress bar, completion percentage, and watch-time runtime calculations dynamically scope to the active tab or active custom list.
+  - Dedicated tabs for **All (86)**, **Movies (70)**, **Series (16)**, and **My Lists** with persistent selection stored in `localStorage`.
+  - Progress bar, completion percentage, and watch-time runtime calculations dynamically scope to the active tab, curated guide, or custom list.
   - Smart container hiding: When the **Series** or **My Lists** tab is active, phases or sagas without matching titles are cleanly and automatically hidden.
-- **🔖 Custom Watchlists ("My Lists"):**
-  - **Single Source of Truth:** Create, rename, and delete named custom watchlists (e.g., *"Road to Doomsday"*) referencing official catalog titles so watched states stay 100% synchronized globally.
-  - **Bulk Picker & Quick Card Bookmark:** Manage lists effortlessly via the searchable **Edit List Titles** modal or via the quick-bookmark icon on every card.
-  - **Chronological Ordering & Scoped Stats:** Custom lists preserve canonical MCU chronology, support live search (`/`) & status filters, and compute list-specific completion percentages and watch time.
+- **🔖 Built-In Curated Guides & Custom Watchlists ("My Lists"):**
+  - **3 Built-In Curated Guides (`window.mcuPresets`):** Jump straight into *Infinity Saga Essentials* (18 titles), *Street-Level & Defenders* (11 titles), or *Multiverse & X-Men Saga* (20 titles) with 1-click **Save Editable Copy** cloning into your editable lists.
+  - **Single Source of Truth:** Create, rename, and delete named custom watchlists referencing official catalog titles so watched states stay 100% synchronized globally.
+  - **Bulk Picker & Quick Card Bookmark:** Manage lists effortlessly via the searchable **Edit Titles** modal or via the quick-bookmark icon on every card.
+  - **Chronological Ordering & Scoped Stats:** Guides and custom lists preserve canonical MCU chronology, support live search (`/`) & status filters, and compute scoped completion percentages and watch time.
 - **⚡ Instant Live Search & Status Filtering:**
   - Real-time instant title and year search with **`/` keyboard shortcut** to quick-focus and `Escape` to clear.
   - Quick watch-status pills (**All Status**, **Unwatched**, **Watched**).
@@ -81,10 +82,10 @@ MCU-Tracker/
 │   ├── assets/
 │   │   └── icons8-avengers.svg     # Avengers SVG favicon & PWA app icon
 │   ├── images/
-│   │   ├── *.webp                  # 72 optimized local WebP posters (<80KB each)
+│   │   ├── *.webp                  # 80 optimized local WebP posters (<80KB each)
 │   │   └── placeholder.svg         # Self-contained offline SVG placeholder
 │   └── js/
-│       └── data.js                 # Standalone master dataset for 77 Marvel titles (window.mcuData)
+│       └── data.js                 # Master dataset for 86 Marvel titles (window.mcuData) + 3 Curated Guides (window.mcuPresets)
 └── _backup/                        # Safe historical archive (preserves old datasets & original images)
     ├── index.root.old.html
     ├── mcuData.old.js
@@ -96,19 +97,21 @@ MCU-Tracker/
 ## 🗺️ Master Catalog Breakdown
 
 ```text
-THE INFINITY SAGA (23 films + 5 series seasons)
+THE INFINITY SAGA (23 films + 6 series seasons)
   ├── Phase 1 — Avengers Assembled (6 films)
   ├── Phase 2 — Age of Miracles (6 films + Daredevil S1)
-  └── Phase 3 — The Infinity War (11 films + Daredevil S2, Punisher S1, Daredevil S3, Punisher S2)
+  └── Phase 3 — The Infinity War (11 films + Daredevil S2, The Defenders, Punisher S1, Daredevil S3, Punisher S2)
 
-THE LEGACY ERA — FOUNDATIONS OF THE MULTIVERSE (20 films)
+THE LEGACY ERA — FOUNDATIONS OF THE MULTIVERSE (24 films)
+  ├── Classic Marvel (1 film: Blade 1998)
   ├── Spider-Man Series (5 films: Raimi Trilogy + The Amazing Spider-Man 1 & 2)
+  ├── Venom Series (3 films: Venom Trilogy)
   ├── Fantastic Four (2 films: Story duology)
   └── X-Men Universe (13 films: X-Men, Wolverine Trilogy, Prequels, Deadpool 1 & 2, Logan, New Mutants)
 
-THE MULTIVERSE SAGA (17 films + 7 series entries)
-  ├── Phase 4 — A New Universe (7 films + WandaVision, Loki Seasons 1–2, Hawkeye, Moon Knight)
-  ├── Phase 5 — The Multiverse Saga Begins (6 films + Daredevil: Born Again S1)
+THE MULTIVERSE SAGA (18 films/specials + 10 series entries)
+  ├── Phase 4 — A New Universe (8 films/specials + WandaVision, The Falcon and the Winter Soldier, Loki Seasons 1–2, Hawkeye, Moon Knight, Ms. Marvel)
+  ├── Phase 5 — The Multiverse Saga Begins (6 films + Agatha All Along, Daredevil: Born Again S1)
   └── Phase 6 — Climax of the Multiverse (4 films + Daredevil: Born Again S2, Vision Quest)
 
 FUTURE FILMS — BEYOND THE MULTIVERSE (5 films)

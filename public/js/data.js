@@ -197,6 +197,16 @@ window.mcuData = [
             "type": "movie"
           },
           {
+            "id": "s_def",
+            "type": "series",
+            "badge": "Miniseries • 8 Eps",
+            "title": "The Defenders",
+            "year": "2017",
+            "duration": "6h 40m",
+            "imdb": "7.2",
+            "poster": "images/the-defenders.webp"
+          },
+          {
             "id": "s_pun_s1",
             "type": "series",
             "badge": "Season 1 • 13 Eps",
@@ -286,8 +296,23 @@ window.mcuData = [
   },
   {
     "saga": "The Legacy Era",
-    "subtitle": "Spider-Man, X-Men & Multiverse Foundations",
+    "subtitle": "Blade, Spider-Man, Venom, X-Men & Multiverse Foundations",
     "groups": [
+      {
+        "phase": "Classic Marvel",
+        "title": "Legacy Foundations",
+        "movies": [
+          {
+            "id": "blade1",
+            "title": "Blade",
+            "year": "1998",
+            "duration": "2h 0m",
+            "imdb": "7.1",
+            "poster": "images/blade-1998.webp",
+            "type": "movie"
+          }
+        ]
+      },
       {
         "phase": "Spider-Man Series",
         "title": "Classic & Amazing",
@@ -335,6 +360,39 @@ window.mcuData = [
             "duration": "2h 22m",
             "imdb": "6.6",
             "poster": "images/the-amazing-spider-man-2-2014.webp",
+            "type": "movie"
+          }
+        ]
+      },
+      {
+        "phase": "Venom Series",
+        "title": "Symbiote Universe",
+        "movies": [
+          {
+            "id": "ven1",
+            "title": "Venom",
+            "year": "2018",
+            "duration": "1h 52m",
+            "imdb": "6.6",
+            "poster": "images/venom-2018.webp",
+            "type": "movie"
+          },
+          {
+            "id": "ven2",
+            "title": "Venom: Let There Be Carnage",
+            "year": "2021",
+            "duration": "1h 37m",
+            "imdb": "5.9",
+            "poster": "images/venom-2021.webp",
+            "type": "movie"
+          },
+          {
+            "id": "ven3",
+            "title": "Venom: The Last Dance",
+            "year": "2024",
+            "duration": "1h 49m",
+            "imdb": "6.0",
+            "poster": "images/venom-2024.webp",
             "type": "movie"
           }
         ]
@@ -507,6 +565,16 @@ window.mcuData = [
             "poster": "images/wandavision-s1.webp"
           },
           {
+            "id": "s_fatws",
+            "type": "series",
+            "badge": "Miniseries • 6 Eps",
+            "title": "The Falcon and the Winter Soldier",
+            "year": "2021",
+            "duration": "5h 15m",
+            "imdb": "7.1",
+            "poster": "images/falcon-winter-soldier.webp"
+          },
+          {
             "id": "s_loki_s1",
             "type": "series",
             "badge": "Seasons 1–2 • 12 Eps",
@@ -563,6 +631,16 @@ window.mcuData = [
             "poster": "images/hawkeye-s1.webp"
           },
           {
+            "id": "s_mk",
+            "type": "series",
+            "badge": "Season 1 • 6 Eps",
+            "title": "Moon Knight",
+            "year": "2022",
+            "duration": "4h 45m",
+            "imdb": "7.3",
+            "poster": "images/moon-knight-s1.webp"
+          },
+          {
             "id": "ds2",
             "title": "Doctor Strange in the Multiverse of Madness",
             "year": "2022",
@@ -570,6 +648,16 @@ window.mcuData = [
             "imdb": "6.8",
             "poster": "images/doctor-strange-in-the-multiverse-of-madness-2022.webp",
             "type": "movie"
+          },
+          {
+            "id": "s_msmarvel",
+            "type": "series",
+            "badge": "Miniseries • 6 Eps",
+            "title": "Ms. Marvel",
+            "year": "2022",
+            "duration": "4h 40m",
+            "imdb": "6.2",
+            "poster": "images/ms-marvel.webp"
           },
           {
             "id": "th4",
@@ -590,14 +678,14 @@ window.mcuData = [
             "type": "movie"
           },
           {
-            "id": "s_mk",
-            "type": "series",
-            "badge": "Season 1 • 6 Eps",
-            "title": "Moon Knight",
+            "id": "gotg_hs",
+            "title": "The Guardians of the Galaxy Holiday Special",
             "year": "2022",
-            "duration": "4h 45m",
-            "imdb": "7.3",
-            "poster": "images/moon-knight-s1.webp"
+            "duration": "0h 44m",
+            "imdb": "6.9",
+            "badge": "Special • 44m",
+            "poster": "images/gotg-holiday-special.webp",
+            "type": "movie"
           }
         ]
       },
@@ -642,21 +730,22 @@ window.mcuData = [
             "type": "movie"
           },
           {
+            "id": "s_agatha",
+            "type": "series",
+            "badge": "Miniseries • 9 Eps",
+            "title": "Agatha All Along",
+            "year": "2024",
+            "duration": "6h 15m",
+            "imdb": "7.2",
+            "poster": "images/agatha-all-along.webp"
+          },
+          {
             "id": "ca4",
             "title": "Captain America: Brave New World",
             "year": "2025",
             "duration": "1h 58m",
             "imdb": "5.7",
             "poster": "images/captain-america-brave-new-world-2025.webp",
-            "type": "movie"
-          },
-          {
-            "id": "tb",
-            "title": "Thunderbolts*",
-            "year": "2025",
-            "duration": "2h 7m",
-            "imdb": "7.1",
-            "poster": "images/thunderbolts-2025.webp",
             "type": "movie"
           },
           {
@@ -668,6 +757,15 @@ window.mcuData = [
             "duration": "7h 15m",
             "imdb": "8.5",
             "poster": "images/daredevil-born-again-s1.webp"
+          },
+          {
+            "id": "tb",
+            "title": "Thunderbolts*",
+            "year": "2025",
+            "duration": "2h 7m",
+            "imdb": "7.1",
+            "poster": "images/thunderbolts-2025.webp",
+            "type": "movie"
           }
         ]
       },
@@ -687,7 +785,7 @@ window.mcuData = [
           {
             "id": "s_ddba_s2",
             "type": "series",
-            "badge": "TV Series",
+            "badge": "Season 2 • 8 Eps",
             "title": "Daredevil: Born Again (Season 2)",
             "year": "2026",
             "duration": "6h 29m",
@@ -790,6 +888,40 @@ window.mcuData = [
           }
         ]
       }
+    ]
+  }
+];
+
+/**
+ * Built-In Curated Watchlist Presets (Read-Only Guides)
+ * References valid catalog IDs from window.mcuData
+ */
+window.mcuPresets = [
+  {
+    "id": "preset_infinity_essentials",
+    "name": "Infinity Saga Essentials",
+    "description": "Core Infinity Stones and Avengers arc from Iron Man to Spider-Man: Far From Home",
+    "items": [
+      "im1", "th1", "ca1", "av1", "th2", "ca2", "gotg1", "av2", "am1",
+      "ca3", "ds1", "th3", "bp1", "av3", "am2", "cm1", "av4", "sm2"
+    ]
+  },
+  {
+    "id": "preset_street_level",
+    "name": "Street-Level & Defenders",
+    "description": "Gritty New York City timeline from Hell's Kitchen and Spider-Man to Daredevil: Born Again",
+    "items": [
+      "s_dd_s1", "s_dd_s2", "sm1", "s_def", "s_pun_s1", "s_dd_s3",
+      "s_pun_s2", "s_hawkeye", "s_ddba_s1", "s_ddba_s2", "sm4"
+    ]
+  },
+  {
+    "id": "preset_multiverse_xmen",
+    "name": "Multiverse & X-Men Saga",
+    "description": "Key multiverse, symbiote, variant, and mutant crossover chapters through Secret Wars",
+    "items": [
+      "sm02", "sm04", "xmfc", "tasm1", "tasm2", "xmdofp", "dp1", "logan", "dp2",
+      "ven1", "ven2", "s_wv", "s_loki_s1", "sm3", "ds2", "am3", "dw", "ff", "av5", "av6"
     ]
   }
 ];
